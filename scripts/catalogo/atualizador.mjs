@@ -3,10 +3,12 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {parseCatalogo} from './fonte.mjs'
-import {SOURCE_URL, normalize, digest, readProducts, productId, regularPrice, latestBatches, applyBatches, validateProducts, writeProducts, assertRuntimeUnchanged} from './model.mjs'
+import {SOURCE_URL, normalize, digest, readProducts, productId, allocateProductSlug, regularPrice, latestBatches, applyBatches, validateProducts, writeProducts, assertRuntimeUnchanged} from './model.mjs'
 import {imageURL, persistentImageURL, requestBytes, inspectImage, newImagePath, validateImageFiles} from './imagens.mjs'
 import {createAnchor, locateFrontier, locateKnownFrontier, materialSignature, explicitType} from './fronteira.mjs'
 import {readVerifiedCatalog} from './diagnostico.mjs'
+import {executeReconciledUpdate} from './executar-reconciliado.mjs'
+import {validateSourceIdentities} from './identidades.mjs'
 
 const compact = value => normalize(value).replace(/[^a-z0-9]/g, '')
 function distance(a, b) {
@@ -48,7 +50,13 @@ export function knownProduct(group, products, history) {
     const item = group[0], code = item.codigoFornecedor
     if(code){
         const matches = products.filter(p => p.codigoFornecedor === code)
-        if(matches.length === 1 && group.every(i => i.categoria === matches[0].categoria && (sameName(i.nome, matches[0].nome) || distance(compact(i.nome), compact(matches[0].nome)) <= 2))) return matches[0]
+        if(matches.length === 1 && group.every(i => i.categoria === matches[0].categoria && (sameName(i.nome, matches[0].nome) || distance(compact(i.nome), compact(matches[0].nome)) <= 2))){
+            const photos=new Set(group.map(item=>item.imageSha256||safeImageURL(item.imageUrl)))
+            const record=history.products.find(record=>record.id===productId(matches[0],products))
+            const approved=new Set([record?.evidence.imageSha256,...(record?.evidence.imageSha256Alternatives||[]),...(record?.evidence.sourceImageFingerprints||[]).map(image=>image.sha256)])
+            if(photos.size>1&&!group.every(item=>item.imageSha256&&approved.has(item.imageSha256))) return {review:'Mesma referência com fotografias diferentes sem confirmação de foto alternativa ou variante.'}
+            return matches[0]
+        }
         if(matches.length) return {review: 'Código existente com identificação conflitante.'}
     }
     const urls = new Set(group.map(i => safeImageURL(i.imageUrl)).filter(Boolean))
@@ -56,6 +64,12 @@ export function knownProduct(group, products, history) {
     const matches = products.filter(p => records.some(r => r.id === productId(p, products)) && p.categoria === item.categoria && sameName(p.nome, item.nome))
     if(matches.length === 1) return matches[0]
     if(matches.length > 1) return {review: 'Imagem e nome correspondem a mais de um cadastro.'}
+    if(item.imageSha256){
+        const matching=history.products.filter(record=>[record.evidence.imageSha256,...(record.evidence.imageSha256Alternatives||[]),...(record.evidence.sourceImageFingerprints||[]).map(image=>image.sha256)].includes(item.imageSha256))
+        const exact=products.filter(p=>matching.some(record=>record.id===productId(p,products))&&p.categoria===item.categoria&&sameName(p.nome,item.nome))
+        if(exact.length===1)return exact[0]
+        if(exact.length>1)return {review:'Fingerprint corresponde a mais de uma identidade; revisão necessária.'}
+    }
     return null
 }
 
@@ -66,7 +80,7 @@ export function potentialDuplicates(item, products) {
 }
 
 function evidence(group, metadata) {
-    return {codigoFornecedor: group[0].codigoFornecedor, sourceKeys: [...new Set(group.map(i => i.sourceKey))], imageUrls: [...new Set(group.map(i => persistentImageURL(i.imageUrl)).filter(Boolean))], imageSha256: metadata.sha256}
+    return {codigoFornecedor: group[0].codigoFornecedor, sourceKeys: [...new Set(group.map(i => i.sourceKey))], imageUrls: [...new Set(group.map(i => persistentImageURL(i.imageUrl)).filter(Boolean))], imageSha256: metadata.sha256,sourceImageFingerprints:group.map(item=>({sha256:item.imageSha256||metadata.sha256,sourceKeys:[item.sourceKey],imageUrls:[]}))}
 }
 
 export function addBatch(products, history, additions, now, members = []) {
@@ -85,7 +99,7 @@ export function addBatch(products, history, additions, now, members = []) {
     return {products: applyBatches(nextProducts, nextHistory), history: nextHistory, batch}
 }
 
-export async function planUpdate({products, history, parsed, now = new Date(), loadImage}) {
+export async function planUpdate({products, history, parsed, now = new Date(), loadImage, restorable = []}) {
     guardSource(parsed, history)
     const latest = latestBatches(history).at(-1)
     assert.ok(history.source.frontier?.batchId === latest?.id, 'Falha segura: fronteira do catálogo não identificada. A assinatura não pertence ao último lote conhecido.')
@@ -106,14 +120,23 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
     for(const group of groups){
         const item = group[0], existing = knownProduct(group, products, history)
         const previouslyObserved = (history.source.observations || []).some(o => o.sourceKey === item.sourceKey && o.identityHash === occurrenceIdentity(item))
-        if(previouslyObserved){review(group, 'Bloco já observado no catálogo conhecido foi reposicionado; revisão necessária.'); continue}
         if(!explicitType(item.nome)){review(group, 'Tipo do produto não sustentado explicitamente pelo bloco.'); continue}
         if(existing && !existing.review){ known.push({product: existing, group}); continue }
         if(existing?.review){review(group, existing.review); continue}
+        if(new Set(group.map(item=>item.imageSha256||safeImageURL(item.imageUrl))).size>1){review(group,'Mesma referência com fotografias diferentes exige revisão de identidade.');continue}
+        const restoring=restorable.filter(row=>row.sourceKeys?.some(key=>group.some(item=>item.sourceKey===key)))
+        if(restoring.length===1){
+            const record=history.products.find(record=>record.id===restoring[0].id)
+            assert.ok(record?.archivedAt&&record.snapshot,'Restauração sem snapshot histórico.')
+            known.push({product:record.snapshot,group,restoring:true});continue
+        }
+        const archivedMatch=item.imageSha256&&history.products.some(record=>record.archivedAt&&sameName(record.nome,item.nome)&&record.snapshot?.categoria===item.categoria&&[record.evidence.imageSha256,...(record.evidence.imageSha256Alternatives||[]),...(record.evidence.sourceImageFingerprints||[]).map(image=>image.sha256)].includes(item.imageSha256))
+        if(archivedMatch)continue // A reconciliação restaura o snapshot, sem criar lançamento duplicado.
+        if(previouslyObserved){review(group, 'Bloco já observado no catálogo conhecido foi reposicionado; revisão necessária.'); continue}
         const conflicts = ['nome', 'categoria', 'tamanhos', 'cores', 'supplierPriceCents'].filter(field => new Set(group.map(i => JSON.stringify(i[field]))).size > 1)
         if(conflicts.length){review(group, 'Ocorrências com dados divergentes: ' + conflicts.filter(f => f !== 'supplierPriceCents').concat(conflicts.includes('supplierPriceCents') ? ['valor não confirmado'] : []).join(', ')); continue}
         const sameNames = groups.filter(other => other !== group && sameName(other[0].nome, item.nome) && other[0].categoria === item.categoria && !(item.codigoFornecedor && other[0].codigoFornecedor && item.codigoFornecedor !== other[0].codigoFornecedor))
-        if(sameNames.length){review(group, 'Mais de uma foto/cadastro sem referência suficiente para confirmar a identidade.'); continue}
+        if(sameNames.length && item.variantConfirmed!==true){review(group, 'Mais de uma foto/cadastro sem referência suficiente para confirmar a identidade.'); continue}
         if(groups.length === 1 && !item.codigoFornecedor){review(group, 'Bloco isolado sem referência oficial; não é possível confirmar lançamento.'); continue}
         if(item.sharedImage){review(group, 'Imagem compartilhada exige recorte e conferência manual.'); continue}
         const priceOnly = new Set(['FIELD_UNREADABLE_PRICE', 'FIELD_CONFLICTING_PRICE', 'FIELD_INVALID_PRICE'])
@@ -121,7 +144,7 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
         if(reasons.length){review(group, [...new Set(reasons)].join(', ')); continue}
         const candidates = potentialDuplicates(item, products)
         const recordedSource = history.products.some(r => sameName(r.nome, item.nome) && r.evidence.sourceKeys.some(key => group.some(i => i.sourceKey === key)))
-        if(candidates.length && !recordedSource){
+        if(candidates.length && !recordedSource && item.variantConfirmed!==true){
             review(group, 'Possível duplicata/homônimo sem referência ou imagem histórica confirmada: ' + candidates.map(p => p.nome).join('; ')); continue
         }
         let image
@@ -133,7 +156,7 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
             if(matches.length === 1){ known.push({product: matches[0], group}); continue }
             review(group, 'Imagem idêntica a cadastro existente com identificação diferente ou ambígua.'); continue
         }
-        if(candidates.length){review(group, 'Possível duplicata/homônimo: ' + candidates.map(p => p.nome).join('; ')); continue}
+        if(candidates.length && item.variantConfirmed!==true){review(group, 'Possível duplicata/homônimo: ' + candidates.map(p => p.nome).join('; ')); continue}
         if(!item.codigoFornecedor && (!item.sourceKey || !item.imageUrl || !item.nome || !item.categoria)){
             review(group, 'Identidade insuficiente.'); continue
         }
@@ -145,13 +168,16 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
         }
         const minOrder = Math.min(0, ...products.filter(p => p.novidade).map(p => p.ordemCatalogo || 0))
         const product = {disponivel: true, entregaRapida: false, nome: item.nome, codigoFornecedor: item.codigoFornecedor, categoria: item.categoria, preco: null, precoRegular: regularPrice(item.supplierPriceCents), precoBlackFriday: null, tamanhos: item.tamanhos, cores: item.cores, novidade: true, blackFriday: false, ordemCatalogo: minOrder - parsed.items.length + item.sourceOrder, descricao: item.descricao, imagem: filename}
+        product.identityKey=item.identityKey || (item.codigoFornecedor?'codigo:'+item.codigoFornecedor:'modelo:'+digest(JSON.stringify([item.categoria,item.sourceKey,metadata.sha256])).slice(0,24))
+        product.slug=allocateProductSlug(product,[...products,...additions.map(addition=>addition.product)],history)
+        if(item.variantConfirmed)product.variantGroup=item.variantGroup || 'visual-'+digest(JSON.stringify([item.categoria,compact(item.nome)])).slice(0,16)
         additions.push({product, evidence: evidence(group, metadata), group})
         pending.set(filename, {bytes, metadata})
     }
     const max = history.baseline.maxObservedImportSize
     assert.ok(Number.isInteger(max) && max > 0, 'Limite de crescimento histórico não estabelecido.')
     assert.ok(additions.length <= max, 'Quantidade de novos produtos excede a maior importação confirmada; revisão necessária.')
-    if(reviews.length || frontier.candidates.length > 0 && !additions.length){
+    if(reviews.length){
         const error = new Error('Falha segura: bloco anterior à fronteira exige revisão; nenhum lote será publicado parcialmente.')
         error.details = {fronteiraIdentificada:true,fronteira:frontier.startIndex,candidatosAntesFronteira:frontier.candidates.length,candidatosNovosConfirmados:additions.length,candidatosNovosAmbiguos:reviews.length || groups.length,ambiguidadesHistoricas:historicalAmbiguities,revisoes:reviews}
         throw error
@@ -184,7 +210,7 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
         assert.ok(newFrontier.startIndex === 0 && newFrontier.endIndex === frontier.startIndex, 'Falha segura: a nova assinatura não cobre todo o bloco de lançamento.')
         result.history.source.observations = parsed.items.map(item => ({sourceKey:item.sourceKey,identityHash:occurrenceIdentity(item)}))
     }
-    return {...result, additions, pending, reviews, frontier, historicalAmbiguities, knownCount: known.length, sourceCount: parsed.items.length}
+    return {...result, additions, pending, reviews, frontier, historicalAmbiguities, knownCount: known.filter(match=>!match.restoring).length, sourceCount: parsed.items.length}
 }
 
 export function occurrenceIdentity(item) {
@@ -195,11 +221,13 @@ export function assertStableReadings(first, second) {
     assert.equal(materialSignature(first), materialSignature(second), 'Fonte instável durante a execução.')
 }
 
-export async function executeUpdate({root, dryRun = false, validateOnly = false, html, secondHtml, fetchImpl = fetch, renderSource, now = new Date(), onReport = () => {}}) {
+export async function executeUpdate({root, dryRun = false, validateOnly = false, html, secondHtml, fetchImpl = fetch, renderSource, now = new Date(), onReport = () => {},automaticArchive=false,recordObservations=false}) {
+    if(html === undefined && renderSource !== false && !validateOnly) return executeReconciledUpdate({root,dryRun,fetchImpl,renderSource,now,onReport,automaticArchive,recordObservations})
     const sourcePath = path.join(root, 'script.js'), historyPath = path.join(root, 'data/catalog-history.json')
     const source = await fs.readFile(sourcePath, 'utf8'), historyText = await fs.readFile(historyPath, 'utf8')
     const products = readProducts(source), history = JSON.parse(historyText)
     const initial = validateProducts(products, history)
+    if(history.sourceIdentities)validateSourceIdentities(history.sourceIdentities,products)
     assertRuntimeUnchanged(source, source)
     execFileSync(process.execPath, ['--check', sourcePath], {cwd: root})
     await validateImageFiles(root, products, history)

@@ -3,6 +3,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import {digest, SOURCE_URL, normalize} from './model.mjs'
+import {fingerprintVisual} from './impressao-visual.mjs'
 
 export function imageURL(value) {
     if(!value) return null
@@ -52,7 +53,7 @@ export async function requestBytes(value, {kind = 'image', fetchImpl = fetch} = 
     throw new Error('Redirecionamentos em excesso.')
 }
 
-export async function inspectImage(bytes) {
+export async function inspectImage(bytes,{withVisual=false}={}) {
     const image = sharp(bytes, {failOn: 'warning', limitInputPixels: 40000000})
     const metadata = await image.metadata()
     assert.ok(['jpeg', 'png', 'webp'].includes(metadata.format), 'Formato não suportado com segurança.')
@@ -60,7 +61,7 @@ export async function inspectImage(bytes) {
     assert.ok(metadata.width > 0 && metadata.height > 0)
     await image.stats() // Decodifica também o conteúdo, não apenas o cabeçalho.
     const rotated = [5, 6, 7, 8].includes(metadata.orientation)
-    return {format: metadata.format, extension: metadata.format === 'jpeg' ? 'jpg' : metadata.format, width: rotated ? metadata.height : metadata.width, height: rotated ? metadata.width : metadata.height, sha256: digest(bytes)}
+    return {format: metadata.format, extension: metadata.format === 'jpeg' ? 'jpg' : metadata.format, width: rotated ? metadata.height : metadata.width, height: rotated ? metadata.width : metadata.height, sha256: digest(bytes),...(withVisual?{visual:await fingerprintVisual(bytes)}:{})}
 }
 
 export function newImagePath(item, metadata) {
@@ -74,7 +75,8 @@ export async function validateImageFiles(root, products, history, pending = new 
     const records = new Map(history.products.map(p => [p.id, p]))
     const {productId} = await import('./model.mjs')
     const decoded = new Map()
-    for(const p of products){
+    const preserved = [...products, ...history.products.filter(record => record.archivedAt && record.snapshot && !products.some(product => productId(product,products) === record.id)).map(record => record.snapshot)]
+    for(const p of preserved){
         const filename = path.resolve(root, p.imagem)
         assert.ok(filename.startsWith(path.resolve(root, 'assets/imagens/produtos') + path.sep), 'Imagem fora da pasta autorizada.')
         const bytes = pending.get(p.imagem)?.bytes || await fs.readFile(filename)

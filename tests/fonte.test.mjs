@@ -26,6 +26,57 @@ test('concatena spans sem criar espaços dentro do nome ou do valor', () => {
     assert.deepEqual(result.errors, [])
 })
 
+for(const tipo of ['Blusa','Saia','Vestido','Conjunto','Camisa','Blazer']){
+    test('preserva integralmente o prefixo '+tipo+' em título simples e fragmentos de formatação',()=>{
+        const nome=tipo+' Laisa'
+        for(const titulo of [nome, '<span>'+tipo.slice(0,2)+'</span><strong><span>'+tipo.slice(2)+'</span></strong><span> Laisa</span>']){
+            const result=ler([titulo,'(P, M) R$ 89,90'])
+            assert.equal(result.items.length,1)
+            assert.equal(result.items[0].nome,nome)
+            assert.deepEqual(result.errors,[])
+        }
+    })
+}
+
+test('não inventa prefixo quando o próprio título recebido está incompleto',()=>{
+    const result=ler(['usa Laisa','(P, M, EXG) R$ 89,90','blusa com laços','Com 1 botão funcional atrás','Tecido crepe pele de pêssego','Saia Betania','(PP, P, M) R$ 159,90'])
+    assert.deepEqual(result.items.map(item=>item.nome),['Saia Betania'])
+    assert.ok(result.errors.some(error=>error.code==='PARSE_ORPHAN_PRICE_LINE'))
+    assert.ok(result.errors.some(error=>error.code==='PARSE_UNRECOGNIZED_PRODUCT_TITLE'))
+    assert.equal(result.stats.orphanPriceLines,1)
+})
+
+test('diagnóstico de título incompleto é geral e não depende do nome do produto',()=>{
+    for(const titulo of ['lusa Aurora','usa Boreal','estido Celeste','amisa Diamante']){
+        const result=ler([titulo,'(P, M) R$ 89,90'])
+        assert.equal(result.items.length,0)
+        assert.ok(result.errors.some(error=>error.code==='PARSE_UNRECOGNIZED_PRODUCT_TITLE'))
+        assert.ok(result.errors.some(error=>error.code==='PARSE_ORPHAN_PRICE_LINE'))
+    }
+})
+
+test('texto descritivo minúsculo dentro de produto reconhecido não vira título inventado',()=>{
+    const result=ler(['Blusa Laisa','cor Azul','(P, M) R$ 89,90'])
+    assert.equal(result.items[0].nome,'Blusa Laisa')
+    assert.deepEqual(result.errors,[])
+})
+
+test('grades com tokens inteiros separados por espaço são informações explícitas',()=>{
+    for(const [texto,esperado] of [['P M EXG',['P','M','EXG']],['PP P M GG',['PP','P','M','GG']],['36 38 40',['36','38','40']],['PP, P M; GG | EXG',['PP','P','M','GG','EXG']]]){
+        const result=ler(['Conjunto Aurora','('+texto+') R$ 239,90'])
+        assert.deepEqual(result.items[0].tamanhos,esperado)
+        assert.ok(!result.items[0].reviewReasons.includes('FIELD_AMBIGUOUS_SIZES'))
+    }
+})
+
+test('separador de espaço não adivinha tamanhos colados, dígitos ou letras fragmentadas',()=>{
+    for(const texto of ['PMG','4 8','G G','P P','EX G','P-M','P M ou G']){
+        const result=ler(['Blusa Aurora','('+texto+') R$ 89,90'])
+        assert.equal(result.items[0].tamanhos,null)
+    }
+    assert.deepEqual(ler(['Blusa Aurora','(G, G) R$ 89,90']).items[0].tamanhos,['G'])
+})
+
 test('associa duas peças de uma mesma foto sem misturar grades e descrições', () => {
     const result = ler(['Blusa Aurora', '(P, M) R$ 100,00', 'Com botão', 'Saia Boreal', '(G, GG) R$ 200,00', 'Com zíper'])
     assert.deepEqual(result.items.map(x => x.nome), ['Blusa Aurora', 'Saia Boreal'])

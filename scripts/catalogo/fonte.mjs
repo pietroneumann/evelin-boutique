@@ -98,7 +98,13 @@ function extrairPreco(linhas, revisar) {
 }
 
 function grade(value) {
-    const partes = limpar(value).toUpperCase().replace(/(?<=\d)I(?=\d)/gu, '|').split(/[,;|]/u).map(limpar).filter(Boolean)
+    const grupos = limpar(value).toUpperCase().replace(/(?<=\d)I(?=\d)/gu, '|').split(/[,;|]/u).map(limpar).filter(Boolean)
+    const tokens = grupos.map(grupo => grupo.split(/\s+/u))
+    // Não une letras ou números separados; "G G" ainda pode ser um GG malformatado.
+    if(tokens.some(grupo => grupo.some((token,index) => index > 0 && token === grupo[index - 1] && TAMANHO.test(token + token)))) return null
+    // Sem delimitador explícito, "GG 48" pode indicar equivalência, não duas grades.
+    if(tokens.some(grupo => grupo.some(token => /^\d+$/u.test(token)) && grupo.some(token => !/^\d+$/u.test(token)))) return null
+    const partes = tokens.flat()
     if(!partes.length || partes.some(parte => !TAMANHO.test(parte))) return null
     return [...new Set(partes)]
 }
@@ -275,7 +281,9 @@ export function parseCatalogo(html, {url = URL_CATALOGO} = {}) {
         for(let i = 1; i < linhas.length; i++){
             const anterior = linhas[i - 1]
             if(!temPreco(linhas[i].texto) || titulosReconhecidos.has(anterior.node)) continue
+            const precoOrfao = !paragrafosCobertos.has(linhas[i].node)
             const pareceTitulo = /^\p{Lu}[\p{L}\p{M}-]+(?:\s+\p{Lu}[\p{L}\p{M}'-]+){1,4}$/u.test(anterior.texto)
+                || precoOrfao && /^\p{Ll}[\p{L}\p{M}-]+(?:\s+\p{Lu}[\p{L}\p{M}'-]+){1,4}$/u.test(anterior.texto)
             const metadado = /^(?:Maria Amore|Tecido\b|Com\b|Sem\b|Manga\b|Gola\b|Dispon[ií]vel\b)/iu.test(anterior.texto)
             if(pareceTitulo && !metadado) erro('PARSE_UNRECOGNIZED_PRODUCT_TITLE', 'Possível título de produto de tipo desconhecido; revisão da fonte necessária.', ancestralId(anterior.node))
         }

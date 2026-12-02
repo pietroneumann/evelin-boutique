@@ -14,11 +14,14 @@ let produtos = [
         categoria: 'Vestidos',
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-clarissa.jpeg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Clarissa\",\"assets/imagens/produtos/vestido-clarissa.jpeg\"]",
+        "slug": "vestido-clarissa",
+        "blackFriday": false,
     },
 
     {
@@ -29,11 +32,14 @@ let produtos = [
         categoria: 'Vestidos',
         preco: null,
         precoRegular: 341.81,
-        precoBlackFriday: 290.54,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-mariel.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Mariel\",\"assets/imagens/produtos/vestido-mariel.jpg\"]",
+        "slug": "vestido-mariel",
+        "blackFriday": false,
     },
 
     {
@@ -49,6 +55,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-gleide.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Gleide\",\"assets/imagens/produtos/vestido-gleide.jpg\"]",
+        "slug": "vestido-gleide",
+        "blackFriday": false,
     },
 
     {
@@ -64,6 +73,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-mariana.jpg',
+        "identityKey": "codigo:01367",
+        "slug": "vestido-mariana",
+        "blackFriday": false,
     },
 
     {
@@ -74,11 +86,14 @@ let produtos = [
         categoria: 'Vestidos',
         preco: null,
         precoRegular: 341.81,
-        precoBlackFriday: 290.54,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-karol.jpg',
+        "identityKey": "codigo:01416",
+        "slug": "vestido-karol",
+        "blackFriday": false,
     },
 
     {
@@ -94,6 +109,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-ana.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Ana\",\"assets/imagens/produtos/vestido-ana.jpg\"]",
+        "slug": "vestido-ana",
+        "blackFriday": false,
     },
 
     {
@@ -109,6 +127,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-camily.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Camily\",\"assets/imagens/produtos/vestido-camily.jpg\"]",
+        "slug": "vestido-camily",
+        "blackFriday": false,
     },
 
     {
@@ -124,6 +145,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-stella.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Stella\",\"assets/imagens/produtos/vestido-stella.jpg\"]",
+        "slug": "vestido-stella",
+        "blackFriday": false,
     },
 
     {
@@ -134,11 +158,14 @@ let produtos = [
         categoria: 'Vestidos',
         preco: null,
         precoRegular: 410.21,
-        precoBlackFriday: 348.68,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-priscila.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Priscila\",\"assets/imagens/produtos/vestido-priscila.jpg\"]",
+        "slug": "vestido-priscila",
+        "blackFriday": false,
     },
 
     {
@@ -149,11 +176,14 @@ let produtos = [
         categoria: 'Vestidos',
         preco: null,
         precoRegular: 398.81,
-        precoBlackFriday: 338.99,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-sindy.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Sindy\",\"assets/imagens/produtos/vestido-sindy.jpg\"]",
+        "slug": "vestido-sindy",
+        "blackFriday": false,
     },
 
 
@@ -170,6 +200,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-clara.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Clara\",\"assets/imagens/produtos/vestido-clara.jpg\"]",
+        "slug": "vestido-clara",
+        "blackFriday": false,
     },
 
     {
@@ -185,6 +218,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-grace.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Grace\",\"assets/imagens/produtos/vestido-grace.jpg\"]",
+        "slug": "vestido-grace",
+        "blackFriday": false,
     },
 
     {
@@ -200,6 +236,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-lais.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Lais\",\"assets/imagens/produtos/vestido-lais.jpg\"]",
+        "slug": "vestido-lais",
+        "blackFriday": false,
     },
 
     {
@@ -215,6 +254,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-julieta.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Julieta\",\"assets/imagens/produtos/vestido-julieta.jpg\"]",
+        "slug": "vestido-julieta",
+        "blackFriday": false,
     },
 
     {
@@ -230,6 +272,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/vestido-dinah.jpg',
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Dinah\",\"assets/imagens/produtos/vestido-dinah.jpg\"]",
+        "slug": "vestido-dinah",
+        "blackFriday": false,
     },
 
     {
@@ -240,11 +285,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 408.31,
-        precoBlackFriday: 347.06,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-tamara.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Tamara\",\"assets/imagens/produtos/vestido-tamara.jpg\"]",
+        "slug": "vestido-tamara",
+        "blackFriday": false,
     },
 
     {
@@ -260,6 +308,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-janete.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Janete\",\"assets/imagens/produtos/vestido-janete.jpg\"]",
+        "slug": "vestido-janete",
+        "blackFriday": false,
     },
 
     {
@@ -270,11 +321,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-cecy.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Cecy\",\"assets/imagens/produtos/vestido-cecy.jpg\"]",
+        "slug": "vestido-cecy",
+        "blackFriday": false,
     },
 
     {
@@ -285,11 +339,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-malu.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Malu\",\"assets/imagens/produtos/vestido-malu.jpg\"]",
+        "slug": "vestido-malu",
+        "blackFriday": false,
     },
 
     {
@@ -305,6 +362,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-carla.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Carla\",\"assets/imagens/produtos/vestido-carla.jpg\"]",
+        "slug": "vestido-carla",
+        "blackFriday": false,
     },
 
     {
@@ -315,11 +375,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 341.81,
-        precoBlackFriday: 290.54,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-lenita.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Lenita\",\"assets/imagens/produtos/vestido-lenita.jpg\"]",
+        "slug": "vestido-lenita",
+        "blackFriday": false,
     },
 
     {
@@ -330,11 +393,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-thaila.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Thaila\",\"assets/imagens/produtos/vestido-thaila.jpg\"]",
+        "slug": "vestido-thaila",
+        "blackFriday": false,
     },
 
     {
@@ -350,6 +416,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-jennifer.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Jennifer\",\"assets/imagens/produtos/vestido-jennifer.jpg\"]",
+        "slug": "vestido-jennifer",
+        "blackFriday": false,
     },
 
     {
@@ -360,12 +429,15 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         descricao: "C/ zíper C/ botões não funcionais Tecido sedinha estampada",
         imagem: "assets/imagens/produtos/vestido-carolina.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Carolina\",\"assets/imagens/produtos/vestido-carolina.jpg\"]",
+        "slug": "vestido-carolina",
+        "blackFriday": false,
     },
 
     {
@@ -376,12 +448,15 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 474.81,
-        precoBlackFriday: 403.59,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         descricao: "Botões não funcionais / com zíper Tecido crepe c/ elastano",
         imagem: "assets/imagens/produtos/vestido-suzete.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Suzete\",\"assets/imagens/produtos/vestido-suzete.jpg\"]",
+        "slug": "vestido-suzete",
+        "blackFriday": false,
     },
 
     {
@@ -397,6 +472,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-emilia.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Emília\",\"assets/imagens/produtos/vestido-emilia.jpg\"]",
+        "slug": "vestido-emilia",
+        "blackFriday": false,
     },
 
     {
@@ -412,6 +490,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-laila.jpg",
+        "identityKey": "codigo:01404",
+        "slug": "vestido-laila",
+        "blackFriday": false,
     },
 
     {
@@ -427,6 +508,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-analise.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Analise\",\"assets/imagens/produtos/vestido-analise.jpg\"]",
+        "slug": "vestido-analise",
+        "blackFriday": false,
     },
 
     {
@@ -442,6 +526,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-gildete.jpg",
+        "identityKey": "codigo:01391",
+        "slug": "vestido-gildete",
+        "blackFriday": false,
     },
 
     {
@@ -452,11 +539,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-nicole.jpg",
+        "identityKey": "codigo:01419",
+        "slug": "vestido-nicole",
+        "blackFriday": false,
     },
 
     {
@@ -467,12 +557,15 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 341.81,
-        precoBlackFriday: 290.54,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         descricao: "C/ zíper C/ botões não funcionais Tecido malha Jacar",
         imagem: "assets/imagens/produtos/vestido-tamires.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Tamires\",\"assets/imagens/produtos/vestido-tamires.jpg\"]",
+        "slug": "vestido-tamires",
+        "blackFriday": false,
     },
 
     {
@@ -488,6 +581,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-aquila.jpg",
+        "identityKey": "codigo:01046",
+        "slug": "vestido-aquila",
+        "blackFriday": false,
     },
 
     {
@@ -498,11 +594,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-jade.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Jade\",\"assets/imagens/produtos/vestido-jade.jpg\"]",
+        "slug": "vestido-jade",
+        "blackFriday": false,
     },
 
     {
@@ -518,6 +617,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-gislaine.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Gislaine\",\"assets/imagens/produtos/vestido-gislaine.jpg\"]",
+        "slug": "vestido-gislaine",
+        "blackFriday": false,
     },
 
     {
@@ -528,11 +630,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 455.81,
-        precoBlackFriday: 387.44,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-solange.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Solange\",\"assets/imagens/produtos/vestido-solange.jpg\"]",
+        "slug": "vestido-solange",
+        "blackFriday": false,
     },
 
     {
@@ -548,6 +653,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-ursula.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Úrsula\",\"assets/imagens/produtos/vestido-ursula.jpg\"]",
+        "slug": "vestido-ursula",
+        "blackFriday": false,
     },
 
     {
@@ -558,11 +666,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 455.81,
-        precoBlackFriday: 387.44,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-maite.jpg",
+        "identityKey": "codigo:01049",
+        "slug": "vestido-maite",
+        "blackFriday": false,
     },
 
     {
@@ -573,11 +684,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 436.81,
-        precoBlackFriday: 371.29,
+        precoBlackFriday: null,
         tamanhos: ["GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-anne.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Anne\",\"assets/imagens/produtos/vestido-anne.png\"]",
+        "slug": "vestido-anne",
+        "blackFriday": false,
     },
 
     {
@@ -588,11 +702,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 398.81,
-        precoBlackFriday: 338.99,
+        precoBlackFriday: null,
         tamanhos: ["PP"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-lorena.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Lorena\",\"assets/imagens/produtos/vestido-lorena.jpg\"]",
+        "slug": "vestido-lorena",
+        "blackFriday": false,
     },
 
     {
@@ -603,11 +720,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-jordana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Jordana\",\"assets/imagens/produtos/vestido-jordana.jpg\"]",
+        "slug": "vestido-jordana",
+        "blackFriday": false,
     },
 
     {
@@ -618,11 +738,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 436.81,
-        precoBlackFriday: 371.29,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-sandra.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Sandra\",\"assets/imagens/produtos/vestido-sandra.jpg\"]",
+        "slug": "vestido-sandra",
+        "blackFriday": false,
     },
 
     {
@@ -633,11 +756,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-joana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Joana\",\"assets/imagens/produtos/vestido-joana.jpg\"]",
+        "slug": "vestido-joana",
+        "blackFriday": false,
     },
 
     {
@@ -653,6 +779,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-juliana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Juliana\",\"assets/imagens/produtos/vestido-juliana.jpg\"]",
+        "slug": "vestido-juliana",
+        "blackFriday": false,
     },
 
     {
@@ -663,11 +792,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-marion.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Marion\",\"assets/imagens/produtos/vestido-marion.jpg\"]",
+        "slug": "vestido-marion",
+        "blackFriday": false,
     },
 
     {
@@ -678,11 +810,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-jaqueline.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Jaqueline\",\"assets/imagens/produtos/vestido-jaqueline.jpg\"]",
+        "slug": "vestido-jaqueline",
+        "blackFriday": false,
     },
 
     {
@@ -693,11 +828,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 474.81,
-        precoBlackFriday: 403.59,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-ayla.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Ayla\",\"assets/imagens/produtos/vestido-ayla.jpg\"]",
+        "slug": "vestido-ayla",
+        "blackFriday": false,
     },
 
     {
@@ -713,6 +851,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-zuleica.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Zuleica\",\"assets/imagens/produtos/vestido-zuleica.jpg\"]",
+        "slug": "vestido-zuleica",
+        "blackFriday": false,
     },
 
     {
@@ -723,11 +864,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 455.81,
-        precoBlackFriday: 387.44,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-olga.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Olga\",\"assets/imagens/produtos/vestido-olga.jpg\"]",
+        "slug": "vestido-olga",
+        "blackFriday": false,
     },
 
     {
@@ -743,6 +887,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-alexa.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Alexa\",\"assets/imagens/produtos/vestido-alexa.jpg\"]",
+        "slug": "vestido-alexa",
+        "blackFriday": false,
     },
 
     {
@@ -758,6 +905,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-compose-rafaela.jpg",
+        "identityKey": "codigo:01183",
+        "slug": "vestido-compose-rafaela",
+        "blackFriday": false,
     },
 
     {
@@ -773,6 +923,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-adele.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Adele\",\"assets/imagens/produtos/vestido-adele.jpg\"]",
+        "slug": "vestido-adele",
+        "blackFriday": false,
     },
 
     {
@@ -788,6 +941,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-leonora.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Leonora\",\"assets/imagens/produtos/vestido-leonora.jpg\"]",
+        "slug": "vestido-leonora",
+        "blackFriday": false,
     },
 
     {
@@ -798,11 +954,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 512.81,
-        precoBlackFriday: 435.89,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-salete.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Salete\",\"assets/imagens/produtos/vestido-salete.jpg\"]",
+        "slug": "vestido-salete",
+        "blackFriday": false,
     },
 
     {
@@ -813,11 +972,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-roberta.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Roberta\",\"assets/imagens/produtos/vestido-roberta.jpg\"]",
+        "slug": "vestido-roberta",
+        "blackFriday": false,
     },
 
     {
@@ -833,6 +995,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-julia.png",
+        "identityKey": "codigo:01057",
+        "slug": "vestido-julia",
+        "blackFriday": false,
     },
 
     {
@@ -848,6 +1013,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-rebeca.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Rebeca\",\"assets/imagens/produtos/vestido-rebeca.jpg\"]",
+        "slug": "vestido-rebeca",
+        "blackFriday": false,
     },
 
     {
@@ -863,6 +1031,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-hortencia.jpg",
+        "identityKey": "codigo:01224",
+        "slug": "vestido-hortencia",
+        "blackFriday": false,
     },
 
     {
@@ -873,11 +1044,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 455.81,
-        precoBlackFriday: 387.44,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-lavinia.jpg",
+        "identityKey": "codigo:01113",
+        "slug": "vestido-lavinia",
+        "blackFriday": false,
     },
 
     {
@@ -893,6 +1067,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-estela.jpg",
+        "identityKey": "codigo:01221",
+        "slug": "vestido-estela",
+        "blackFriday": false,
     },
 
     {
@@ -903,11 +1080,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-dandara.jpg",
+        "identityKey": "codigo:01168",
+        "slug": "vestido-dandara",
+        "blackFriday": false,
     },
 
     {
@@ -923,6 +1103,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-tania.png",
+        "identityKey": "codigo:01102",
+        "slug": "vestido-tania",
+        "blackFriday": false,
     },
 
     {
@@ -938,6 +1121,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-paloma.jpg",
+        "identityKey": "codigo:01174",
+        "slug": "vestido-paloma",
+        "blackFriday": false,
     },
 
     {
@@ -953,6 +1139,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-jessica.png",
+        "identityKey": "codigo:01254",
+        "slug": "vestido-jessica",
+        "blackFriday": false,
     },
 
     {
@@ -968,6 +1157,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-leia.jpg",
+        "identityKey": "codigo:01035",
+        "slug": "vestido-leia",
+        "blackFriday": false,
     },
 
     {
@@ -983,6 +1175,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-celina.jpg",
+        "identityKey": "codigo:01201",
+        "slug": "vestido-celina",
+        "blackFriday": false,
     },
 
     {
@@ -998,6 +1193,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-liliane.jpg",
+        "identityKey": "codigo:01285",
+        "slug": "vestido-liliane",
+        "blackFriday": false,
     },
 
     {
@@ -1013,6 +1211,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-cacilda.jpg",
+        "identityKey": "codigo:01162",
+        "slug": "vestido-cacilda",
+        "blackFriday": false,
     },
 
     {
@@ -1023,11 +1224,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 398.81,
-        precoBlackFriday: 338.99,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-telma.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Telma\",\"assets/imagens/produtos/vestido-telma.jpg\"]",
+        "slug": "vestido-telma",
+        "blackFriday": false,
     },
 
     {
@@ -1038,11 +1242,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 455.81,
-        precoBlackFriday: 387.44,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-pamela.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Pamela\",\"assets/imagens/produtos/vestido-pamela.jpg\"]",
+        "slug": "vestido-pamela",
+        "blackFriday": false,
     },
 
     {
@@ -1058,6 +1265,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-gisele.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Gisele\",\"assets/imagens/produtos/vestido-gisele.jpg\"]",
+        "slug": "vestido-gisele",
+        "blackFriday": false,
     },
 
     {
@@ -1068,11 +1278,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 436.81,
-        precoBlackFriday: 371.29,
+        precoBlackFriday: null,
         tamanhos: ["P","M","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-aurora.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Aurora\",\"assets/imagens/produtos/vestido-aurora.jpg\"]",
+        "slug": "vestido-aurora",
+        "blackFriday": false,
     },
 
     {
@@ -1083,11 +1296,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-sonia.jpg",
+        "identityKey": "codigo:01351",
+        "slug": "vestido-sonia",
+        "blackFriday": false,
     },
 
     {
@@ -1103,6 +1319,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-leticia.jpg",
+        "identityKey": "codigo:01207",
+        "slug": "vestido-leticia",
+        "blackFriday": false,
     },
 
     {
@@ -1118,6 +1337,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-emily.jpg",
+        "identityKey": "codigo:01289",
+        "slug": "vestido-emily",
+        "blackFriday": false,
     },
 
     {
@@ -1133,6 +1355,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-vivien.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Vivien\",\"assets/imagens/produtos/vestido-vivien.jpg\"]",
+        "slug": "vestido-vivien",
+        "blackFriday": false,
     },
 
     {
@@ -1143,11 +1368,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["P","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-sofia.jpg",
+        "identityKey": "codigo:01415",
+        "slug": "vestido-sofia",
+        "blackFriday": false,
     },
 
     {
@@ -1158,12 +1386,15 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 360.81,
-        precoBlackFriday: 306.69,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         descricao: "Botões funcionais Tecido Jeans",
         imagem: "assets/imagens/produtos/vestido-isadora.jpg",
+        "identityKey": "codigo:01336",
+        "slug": "vestido-isadora",
+        "blackFriday": false,
     },
 
     {
@@ -1179,6 +1410,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-flora.jpg",
+        "identityKey": "codigo:01424",
+        "slug": "vestido-flora",
+        "blackFriday": false,
     },
 
     {
@@ -1189,11 +1423,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-guta.jpg",
+        "identityKey": "codigo:01425",
+        "slug": "vestido-guta",
+        "blackFriday": false,
     },
 
     {
@@ -1209,6 +1446,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-eliana.jpg",
+        "identityKey": "codigo:01364",
+        "slug": "vestido-eliana",
+        "blackFriday": false,
     },
 
     {
@@ -1224,6 +1464,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-isaura.jpg",
+        "identityKey": "codigo:01257",
+        "slug": "vestido-isaura",
+        "blackFriday": false,
     },
 
     {
@@ -1234,7 +1477,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 360.81,
-        "precoBlackFriday": 306.69,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -1247,7 +1490,9 @@ let produtos = [
         "imagem": "assets/imagens/produtos/vestido-simone.jpg",
         "blackFriday": false,
         "ordemCatalogo": 5,
-        "descricao": "Com zíper. Tecido Crepe de Pêssego"
+        "descricao": "Com zíper. Tecido Crepe de Pêssego",
+        "identityKey": "codigo:01350",
+        "slug": "vestido-simone",
     },
 
     {
@@ -1263,6 +1508,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-raquel.jpg",
+        "identityKey": "codigo:01342",
+        "slug": "vestido-raquel",
+        "blackFriday": false,
     },
 
     {
@@ -1278,6 +1526,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-vera.jpg",
+        "identityKey": "codigo:01343",
+        "slug": "vestido-vera",
+        "blackFriday": false,
     },
 
     {
@@ -1288,11 +1539,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 322.81,
-        precoBlackFriday: 274.39,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-suzana.jpg",
+        "identityKey": "codigo:01361",
+        "slug": "vestido-suzana",
+        "blackFriday": false,
     },
 
     {
@@ -1308,6 +1562,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-mayumi.jpg",
+        "identityKey": "codigo:01365",
+        "slug": "vestido-mayumi",
+        "blackFriday": false,
     },
 
     {
@@ -1318,11 +1575,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 360.81,
-        precoBlackFriday: 306.69,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-thais.jpg",
+        "identityKey": "codigo:01360",
+        "slug": "vestido-thais",
+        "blackFriday": false,
     },
 
     {
@@ -1338,6 +1598,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-edite.jpg",
+        "identityKey": "codigo:00479",
+        "slug": "vestido-edite",
+        "blackFriday": false,
     },
 
     {
@@ -1353,6 +1616,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-joyce.jpg",
+        "identityKey": "codigo:01345",
+        "slug": "vestido-joyce",
+        "blackFriday": false,
     },
 
     {
@@ -1368,6 +1634,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-geane.jpg",
+        "identityKey": "codigo:01092",
+        "slug": "vestido-geane",
+        "blackFriday": false,
     },
 
     {
@@ -1383,6 +1652,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-sol.jpg",
+        "identityKey": "codigo:01281",
+        "slug": "vestido-sol",
+        "blackFriday": false,
     },
 
     {
@@ -1398,6 +1670,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-thereza.jpg",
+        "identityKey": "codigo:01271",
+        "slug": "vestido-thereza",
+        "blackFriday": false,
     },
 
     {
@@ -1413,6 +1688,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-elis.jpg",
+        "identityKey": "codigo:00954",
+        "slug": "vestido-elis",
+        "blackFriday": false,
     },
 
     {
@@ -1428,6 +1706,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-kyara.jpg",
+        "identityKey": "codigo:01100",
+        "slug": "vestido-kyara",
+        "blackFriday": false,
     },
 
     {
@@ -1438,11 +1719,14 @@ let produtos = [
         categoria: "Vestidos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-elizabeth.jpg",
+        "identityKey": "codigo:01231",
+        "slug": "vestido-elizabeth",
+        "blackFriday": false,
     },
 
     {
@@ -1458,6 +1742,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-silmara.jpg",
+        "identityKey": "codigo:00187",
+        "slug": "vestido-silmara",
+        "blackFriday": false,
     },
 
     {
@@ -1473,6 +1760,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/vestido-fernanda.jpg",
+        "identityKey": "codigo:00964",
+        "slug": "vestido-fernanda",
+        "blackFriday": false,
     },
 
     /* =========================
@@ -1487,11 +1777,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-jussara.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Jussara\",\"assets/imagens/produtos/blusa-jussara.png\"]",
+        "slug": "blusa-jussara",
+        "blackFriday": false,
     },
 
     {
@@ -1502,11 +1795,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 161.31,
-        precoBlackFriday: 137.11,
+        precoBlackFriday: null,
         tamanhos: ['48', '50', '52', '54'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-soraya.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Soraya\",\"assets/imagens/produtos/blusa-soraya.png\"]",
+        "slug": "blusa-soraya",
+        "blackFriday": false,
     },
 
     {
@@ -1522,6 +1818,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-jessica.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Jêssica\",\"assets/imagens/produtos/blusa-jessica.png\"]",
+        "slug": "blusa-jessica",
+        "blackFriday": false,
     },
 
     {
@@ -1532,11 +1831,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ['G', 'GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-katy.png',
+        "identityKey": "codigo:01397",
+        "slug": "blusa-katy",
+        "blackFriday": false,
     },
 
     {
@@ -1547,11 +1849,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-adele.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Adele\",\"assets/imagens/produtos/blusa-adele.png\"]",
+        "slug": "blusa-adele",
+        "blackFriday": false,
     },
 
     {
@@ -1562,11 +1867,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 144.21,
-        precoBlackFriday: 122.58,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-sofia.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Sofia\",\"assets/imagens/produtos/blusa-sofia.png\"]",
+        "slug": "blusa-sofia",
+        "blackFriday": false,
     },
 
     {
@@ -1582,6 +1890,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-charlote.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Charlote\",\"assets/imagens/produtos/blusa-charlote.png\"]",
+        "slug": "blusa-charlote",
+        "blackFriday": false,
     },
 
     {
@@ -1592,11 +1903,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 222.11,
-        precoBlackFriday: 188.79,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-emanuelly.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Emanuelly\",\"assets/imagens/produtos/blusa-emanuelly.png\"]",
+        "slug": "blusa-emanuelly",
+        "blackFriday": false,
     },
 
     {
@@ -1607,11 +1921,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 189.98,
-        precoBlackFriday: 161.48,
+        precoBlackFriday: null,
         tamanhos: ['48', '50', '52', '54'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-helena.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Helena\",\"assets/imagens/produtos/blusa-helena.png\"]",
+        "slug": "blusa-helena",
+        "blackFriday": false,
     },
 
 
@@ -1623,11 +1940,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-debora.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Debora\",\"assets/imagens/produtos/blusa-debora.png\"]",
+        "slug": "blusa-debora",
+        "blackFriday": false,
     },
 
     {
@@ -1638,11 +1958,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-agatha.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Agatha\",\"assets/imagens/produtos/blusa-agatha.png\"]",
+        "slug": "blusa-agatha",
+        "blackFriday": false,
     },
 
     {
@@ -1658,6 +1981,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-andreza.png',
+        "identityKey": "codigo:01101",
+        "slug": "blusa-andreza",
+        "blackFriday": false,
     },
 
     {
@@ -1673,6 +1999,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-vera.png',
+        "identityKey": "codigo:00598",
+        "slug": "blusa-vera",
+        "blackFriday": false,
     },
 
     {
@@ -1683,11 +2012,14 @@ let produtos = [
         categoria: 'Blusas',
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blusa-valentina.png',
+        "identityKey": "produto:[\"Blusas\",\"Blusa Valentina\",\"assets/imagens/produtos/blusa-valentina.png\"]",
+        "slug": "blusa-valentina",
+        "blackFriday": false,
     },
 
     {
@@ -1703,6 +2035,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-kelly.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Kelly\",\"assets/imagens/produtos/blusa-kelly.png\"]",
+        "slug": "blusa-kelly",
+        "blackFriday": false,
     },
 
     {
@@ -1713,11 +2048,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 142.31,
-        precoBlackFriday: 120.96,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-tania.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Tânia\",\"assets/imagens/produtos/blusa-tania.png\"]",
+        "slug": "blusa-tania",
+        "blackFriday": false,
     },
 
     {
@@ -1733,6 +2071,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-patricia.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Patrícia\",\"assets/imagens/produtos/blusa-patricia.png\"]",
+        "slug": "blusa-patricia",
+        "blackFriday": false,
     },
 
     {
@@ -1748,6 +2089,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-marta.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Marta\",\"assets/imagens/produtos/blusa-marta.png\"]",
+        "slug": "blusa-marta",
+        "blackFriday": false,
     },
 
     {
@@ -1763,6 +2107,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-guta.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Guta\",\"assets/imagens/produtos/blusa-guta.png\"]",
+        "slug": "blusa-guta",
+        "blackFriday": false,
     },
 
     {
@@ -1773,11 +2120,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-bruna.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Bruna\",\"assets/imagens/produtos/blusa-bruna.png\"]",
+        "slug": "blusa-bruna",
+        "blackFriday": false,
     },
 
     {
@@ -1788,11 +2138,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 208.81,
-        precoBlackFriday: 177.49,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-melissa.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Melissa\",\"assets/imagens/produtos/blusa-melissa.png\"]",
+        "slug": "blusa-melissa",
+        "blackFriday": false,
     },
 
     {
@@ -1803,11 +2156,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 246.81,
-        precoBlackFriday: 209.79,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-lenita.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Lenita\",\"assets/imagens/produtos/blusa-lenita.png\"]",
+        "slug": "blusa-lenita",
+        "blackFriday": false,
     },
 
     {
@@ -1818,11 +2174,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-lavinia.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Lavinia\",\"assets/imagens/produtos/blusa-lavinia.png\"]",
+        "slug": "blusa-lavinia",
+        "blackFriday": false,
     },
 
     {
@@ -1833,11 +2192,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 208.81,
-        precoBlackFriday: 177.49,
+        precoBlackFriday: null,
         tamanhos: ["G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-fabiola.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Fabiola\",\"assets/imagens/produtos/blusa-fabiola.png\"]",
+        "slug": "blusa-fabiola",
+        "blackFriday": false,
     },
 
     {
@@ -1848,11 +2210,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-catarina.png",
+        "identityKey": "codigo:01362",
+        "slug": "blusa-catarina",
+        "blackFriday": false,
     },
 
     {
@@ -1863,11 +2228,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 208.81,
-        precoBlackFriday: 177.49,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-yara.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Yara\",\"assets/imagens/produtos/blusa-yara.png\"]",
+        "slug": "blusa-yara",
+        "blackFriday": false,
     },
 
     {
@@ -1883,6 +2251,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-valesca.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Valesca\",\"assets/imagens/produtos/blusa-valesca.png\"]",
+        "slug": "blusa-valesca",
+        "blackFriday": false,
     },
 
     {
@@ -1893,11 +2264,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-lais.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Lais\",\"assets/imagens/produtos/blusa-lais.png\"]",
+        "slug": "blusa-lais",
+        "blackFriday": false,
     },
 
     {
@@ -1908,11 +2282,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-mari.png",
+        "identityKey": "codigo:01294",
+        "slug": "blusa-mari",
+        "blackFriday": false,
     },
 
     {
@@ -1923,11 +2300,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-andreia.png",
+        "identityKey": "codigo:01375",
+        "slug": "blusa-andreia",
+        "blackFriday": false,
     },
 
     {
@@ -1938,11 +2318,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-lucilene.png",
+        "identityKey": "codigo:01252",
+        "slug": "blusa-lucilene",
+        "blackFriday": false,
     },
 
     {
@@ -1958,6 +2341,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-clara.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Clara\",\"assets/imagens/produtos/blusa-clara.png\"]",
+        "slug": "blusa-clara",
+        "blackFriday": false,
     },
 
     {
@@ -1968,11 +2354,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-solange.png",
+        "identityKey": "codigo:01272",
+        "slug": "blusa-solange",
+        "blackFriday": false,
     },
 
     {
@@ -1988,6 +2377,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-bella.png",
+        "identityKey": "codigo:00424",
+        "slug": "blusa-bella",
+        "blackFriday": false,
     },
 
     {
@@ -1998,11 +2390,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-fabiana.png",
+        "identityKey": "codigo:00699",
+        "slug": "blusa-fabiana",
+        "blackFriday": false,
     },
 
     {
@@ -2013,11 +2408,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 142.31,
-        precoBlackFriday: 120.96,
+        precoBlackFriday: null,
         tamanhos: ["P","M"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-alanis.png",
+        "identityKey": "codigo:01233",
+        "slug": "blusa-alanis",
+        "blackFriday": false,
     },
 
     {
@@ -2028,11 +2426,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["48","50","52","54"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-iolanda-plus-size.png",
+        "identityKey": "codigo:01047",
+        "slug": "blusa-iolanda-plus-size",
+        "blackFriday": false,
     },
 
     {
@@ -2043,11 +2444,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["48","50","52","54"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-rosana.png",
+        "identityKey": "codigo:01028",
+        "slug": "blusa-rosana",
+        "blackFriday": false,
     },
 
     {
@@ -2058,11 +2462,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-jane.png",
+        "identityKey": "codigo:01376",
+        "slug": "blusa-jane",
+        "blackFriday": false,
     },
 
     {
@@ -2073,12 +2480,15 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","G"],
         cores: null,
         novidade: false,
         descricao: "Com Detalhe e Amarração na Gola Tecido Crepe",
         imagem: "assets/imagens/produtos/blusa-elisa.jpg",
+        "identityKey": "codigo:01277",
+        "slug": "blusa-elisa",
+        "blackFriday": false,
     },
 
     {
@@ -2089,11 +2499,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-cibele.png",
+        "identityKey": "codigo:01316",
+        "slug": "blusa-cibele",
+        "blackFriday": false,
     },
 
     {
@@ -2109,6 +2522,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-cristiane.png",
+        "identityKey": "codigo:01192",
+        "slug": "blusa-cristiane",
+        "blackFriday": false,
     },
 
     {
@@ -2124,6 +2540,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-paola.png",
+        "identityKey": "codigo:00873",
+        "slug": "blusa-paola",
+        "blackFriday": false,
     },
 
     {
@@ -2134,11 +2553,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-ingrid.png",
+        "identityKey": "codigo:01213",
+        "slug": "blusa-ingrid",
+        "blackFriday": false,
     },
 
     {
@@ -2149,11 +2571,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["G","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-priscila.png",
+        "identityKey": "codigo:01279",
+        "slug": "blusa-priscila",
+        "blackFriday": false,
     },
 
     {
@@ -2164,11 +2589,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-edna.png",
+        "identityKey": "codigo:01261",
+        "slug": "blusa-edna",
+        "blackFriday": false,
     },
 
     {
@@ -2179,11 +2607,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-pamela.png",
+        "identityKey": "codigo:01297",
+        "slug": "blusa-pamela",
+        "blackFriday": false,
     },
 
     {
@@ -2194,11 +2625,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 142.31,
-        precoBlackFriday: 120.96,
+        precoBlackFriday: null,
         tamanhos: ["M","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-leona.png",
+        "identityKey": "codigo:01292",
+        "slug": "blusa-leona",
+        "blackFriday": false,
     },
 
     {
@@ -2209,11 +2643,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-carolina.png",
+        "identityKey": "codigo:01232",
+        "slug": "blusa-carolina",
+        "blackFriday": false,
     },
 
     {
@@ -2229,6 +2666,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-thalita.png",
+        "identityKey": "codigo:00729",
+        "slug": "blusa-thalita",
+        "blackFriday": false,
     },
 
     {
@@ -2244,6 +2684,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-rafaela.png",
+        "identityKey": "codigo:00994",
+        "slug": "blusa-rafaela",
+        "blackFriday": false,
     },
 
     {
@@ -2254,11 +2697,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-daniele.png",
+        "identityKey": "codigo:00913",
+        "slug": "blusa-daniele",
+        "blackFriday": false,
     },
 
     {
@@ -2269,11 +2715,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 132.81,
-        precoBlackFriday: 112.89,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-jasmim.png",
+        "identityKey": "codigo:00909",
+        "slug": "blusa-jasmim",
+        "blackFriday": false,
     },
 
     {
@@ -2289,6 +2738,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-camily.png",
+        "identityKey": "codigo:00866",
+        "slug": "blusa-camily",
+        "blackFriday": false,
     },
 
     {
@@ -2304,6 +2756,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-mare.png",
+        "identityKey": "codigo:00707",
+        "slug": "blusa-mare",
+        "blackFriday": false,
     },
 
     {
@@ -2319,6 +2774,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-betina.png",
+        "identityKey": "codigo:00675",
+        "slug": "blusa-betina",
+        "blackFriday": false,
     },
 
     {
@@ -2329,11 +2787,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-marleia.jpg",
+        "identityKey": "codigo:01399",
+        "slug": "blusa-marleia",
+        "blackFriday": false,
     },
 
     {
@@ -2349,6 +2810,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-sol.jpg",
+        "identityKey": "codigo:01157",
+        "slug": "blusa-sol",
+        "blackFriday": false,
     },
 
     {
@@ -2359,11 +2823,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-isa.jpg",
+        "identityKey": "codigo:01118",
+        "slug": "blusa-isa",
+        "blackFriday": false,
     },
 
     {
@@ -2379,6 +2846,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-otilia.jpg",
+        "identityKey": "codigo:00046",
+        "slug": "blusa-otilia",
+        "blackFriday": false,
     },
 
     {
@@ -2394,6 +2864,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-ludmila.jpg",
+        "identityKey": "codigo:00959",
+        "slug": "blusa-ludmila",
+        "blackFriday": false,
     },
 
     {
@@ -2409,6 +2882,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-nayane.jpg",
+        "identityKey": "codigo:00388",
+        "slug": "blusa-nayane",
+        "blackFriday": false,
     },
 
     {
@@ -2424,6 +2900,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-lucy.jpg",
+        "identityKey": "codigo:00028",
+        "slug": "blusa-lucy",
+        "blackFriday": false,
     },
 
     {
@@ -2434,11 +2913,14 @@ let produtos = [
         categoria: "Blusas",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/blusa-paula.jpg",
+        "identityKey": "codigo:01369",
+        "slug": "blusa-paula",
+        "blackFriday": false,
     },
 
     /* =========================
@@ -2453,11 +2935,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-paula.png',
+        "identityKey": "codigo:00697",
+        "slug": "saia-paula",
+        "blackFriday": false,
     },
 
     {
@@ -2473,6 +2958,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-telma.png',
+        "identityKey": "produto:[\"Saias\",\"Saia Telma\",\"assets/imagens/produtos/saia-telma.png\"]",
+        "slug": "saia-telma",
+        "blackFriday": false,
     },
 
     {
@@ -2483,11 +2971,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-andreia.png',
+        "identityKey": "codigo:01234",
+        "slug": "saia-andreia",
+        "blackFriday": false,
     },
 
     {
@@ -2498,11 +2989,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ['PP', 'P', 'M', 'G'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-ema.png',
+        "identityKey": "codigo:01188",
+        "slug": "saia-ema",
+        "blackFriday": false,
     },
 
     {
@@ -2518,6 +3012,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-bela.png',
+        "identityKey": "produto:[\"Saias\",\"Saia Bela\",\"assets/imagens/produtos/saia-bela.png\"]",
+        "slug": "saia-bela",
+        "blackFriday": false,
     },
 
     {
@@ -2533,6 +3030,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-melissa.png',
+        "identityKey": "produto:[\"Saias\",\"Saia Melissa\",\"assets/imagens/produtos/saia-melissa.png\"]",
+        "slug": "saia-melissa",
+        "blackFriday": false,
     },
 
     {
@@ -2548,6 +3048,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-samara.png',
+        "identityKey": "produto:[\"Saias\",\"Saia Samara\",\"assets/imagens/produtos/saia-samara.png\"]",
+        "slug": "saia-samara",
+        "blackFriday": false,
     },
 
     {
@@ -2558,11 +3061,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 208.81,
-        precoBlackFriday: 177.49,
+        precoBlackFriday: null,
         tamanhos: ['M', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-graciela.png',
+        "identityKey": "codigo:01301",
+        "slug": "saia-graciela",
+        "blackFriday": false,
     },
 
     {
@@ -2573,11 +3079,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 155.61,
-        precoBlackFriday: 132.27,
+        precoBlackFriday: null,
         tamanhos: ['48', '50', '52', '54'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-rosane-plus-size.png',
+        "identityKey": "codigo:00840",
+        "slug": "saia-rosane-plus-size",
+        "blackFriday": false,
     },
     {
         disponivel: true,
@@ -2592,6 +3101,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-karen.png',
+        "identityKey": "produto:[\"Saias\",\"Saia Karen\",\"assets/imagens/produtos/saia-karen.png\"]",
+        "slug": "saia-karen",
+        "blackFriday": false,
     },
 
     {
@@ -2607,6 +3119,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-luciana.png',
+        "identityKey": "produto:[\"Saias\",\"Saia Luciana\",\"assets/imagens/produtos/saia-luciana.png\"]",
+        "slug": "saia-luciana",
+        "blackFriday": false,
     },
 
     {
@@ -2617,11 +3132,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ['GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-yamares.jpg',
+        "identityKey": "codigo:01155",
+        "slug": "saia-yamares",
+        "blackFriday": false,
     },
 
     {
@@ -2632,11 +3150,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-zelda.jpg',
+        "identityKey": "codigo:00483",
+        "slug": "saia-zelda",
+        "blackFriday": false,
     },
 
     {
@@ -2647,11 +3168,14 @@ let produtos = [
         categoria: 'Saias',
         preco: null,
         precoRegular: 180.31,
-        precoBlackFriday: 153.26,
+        precoBlackFriday: null,
         tamanhos: ['G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/saia-amanda.jpg',
+        "identityKey": "codigo:01052",
+        "slug": "saia-amanda",
+        "blackFriday": false,
     },
 
     {
@@ -2667,6 +3191,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-kelly.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Kelly\",\"assets/imagens/produtos/saia-kelly.png\"]",
+        "slug": "saia-kelly",
+        "blackFriday": false,
     },
 
     {
@@ -2677,11 +3204,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-sueli.png",
+        "identityKey": "codigo:01180",
+        "slug": "saia-sueli",
+        "blackFriday": false,
     },
 
     {
@@ -2692,12 +3222,15 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 303.81,
-        precoBlackFriday: 258.24,
+        precoBlackFriday: null,
         tamanhos: ["PP"],
         cores: null,
         novidade: false,
         descricao: "Com zíper Tecido renda",
         imagem: "assets/imagens/produtos/saia-alessandra.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Alessandra\",\"assets/imagens/produtos/saia-alessandra.png\"]",
+        "slug": "saia-alessandra",
+        "blackFriday": false,
     },
 
     {
@@ -2708,11 +3241,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 180.31,
-        precoBlackFriday: 153.26,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-katy.png",
+        "identityKey": "codigo:01396",
+        "slug": "saia-katy",
+        "blackFriday": false,
     },
 
     {
@@ -2723,11 +3259,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-jessica.png",
+        "identityKey": "codigo:00990",
+        "slug": "saia-jessica",
+        "blackFriday": false,
     },
 
     {
@@ -2738,11 +3277,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 322.81,
-        precoBlackFriday: 274.39,
+        precoBlackFriday: null,
         tamanhos: ["P","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-marjorie.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Marjorie\",\"assets/imagens/produtos/saia-marjorie.png\"]",
+        "slug": "saia-marjorie",
+        "blackFriday": false,
     },
 
     {
@@ -2753,11 +3295,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ["P","G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-larissa.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Larissa\",\"assets/imagens/produtos/saia-larissa.png\"]",
+        "slug": "saia-larissa",
+        "blackFriday": false,
     },
 
     {
@@ -2768,11 +3313,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-ester.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Ester\",\"assets/imagens/produtos/saia-ester.png\"]",
+        "slug": "saia-ester",
+        "blackFriday": false,
     },
 
     {
@@ -2783,11 +3331,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 138.51,
-        precoBlackFriday: 117.73,
+        precoBlackFriday: null,
         tamanhos: ["GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-nataly.jpg",
+        "identityKey": "codigo:00168",
+        "slug": "saia-nataly",
+        "blackFriday": false,
     },
 
     {
@@ -2798,11 +3349,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 303.81,
-        precoBlackFriday: 258.24,
+        precoBlackFriday: null,
         tamanhos: ["P","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-yasmim.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Yasmim\",\"assets/imagens/produtos/saia-yasmim.png\"]",
+        "slug": "saia-yasmim",
+        "blackFriday": false,
     },
 
     {
@@ -2813,11 +3367,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-gabriele.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Gabriele\",\"assets/imagens/produtos/saia-gabriele.png\"]",
+        "slug": "saia-gabriele",
+        "blackFriday": false,
     },
 
     {
@@ -2833,6 +3390,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-tamires.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Tamires\",\"assets/imagens/produtos/saia-tamires.png\"]",
+        "slug": "saia-tamires",
+        "blackFriday": false,
     },
 
     {
@@ -2843,11 +3403,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-nancy.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Nancy\",\"assets/imagens/produtos/saia-nancy.png\"]",
+        "slug": "saia-nancy",
+        "blackFriday": false,
     },
 
     {
@@ -2858,11 +3421,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 208.81,
-        precoBlackFriday: 177.49,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-nathalia.jpg",
+        "identityKey": "produto:[\"Saias\",\"Saia Nathalia\",\"assets/imagens/produtos/saia-nathalia.jpg\"]",
+        "slug": "saia-nathalia",
+        "blackFriday": false,
     },
 
     {
@@ -2873,11 +3439,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-thalia.png",
+        "identityKey": "codigo:01454",
+        "slug": "saia-thalia",
+        "blackFriday": false,
     },
 
     {
@@ -2888,11 +3457,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ["PP","P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-claudia.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Claudia\",\"assets/imagens/produtos/saia-claudia.png\"]",
+        "slug": "saia-claudia",
+        "blackFriday": false,
     },
 
     {
@@ -2903,11 +3475,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-cibele.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Cibele\",\"assets/imagens/produtos/saia-cibele.png\"]",
+        "slug": "saia-cibele",
+        "blackFriday": false,
     },
 
     {
@@ -2923,6 +3498,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-eliete.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Eliete\",\"assets/imagens/produtos/saia-eliete.png\"]",
+        "slug": "saia-eliete",
+        "blackFriday": false,
     },
 
     {
@@ -2938,6 +3516,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-camila.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Camila\",\"assets/imagens/produtos/saia-camila.png\"]",
+        "slug": "saia-camila",
+        "blackFriday": false,
     },
 
     {
@@ -2953,6 +3534,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-pamela.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Pamela\",\"assets/imagens/produtos/saia-pamela.png\"]",
+        "slug": "saia-pamela",
+        "blackFriday": false,
     },
 
     {
@@ -2963,11 +3547,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ["EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-clara.png",
+        "identityKey": "codigo:00754",
+        "slug": "saia-clara",
+        "blackFriday": false,
     },
 
     {
@@ -2983,6 +3570,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-perla.png",
+        "identityKey": "codigo:01082",
+        "slug": "saia-perla",
+        "blackFriday": false,
     },
 
     {
@@ -2993,11 +3583,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-vilma.png",
+        "identityKey": "codigo:00696",
+        "slug": "saia-vilma",
+        "blackFriday": false,
     },
 
     {
@@ -3008,11 +3601,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["P","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-eliz.png",
+        "identityKey": "codigo:01378",
+        "slug": "saia-eliz",
+        "blackFriday": false,
     },
 
     {
@@ -3023,11 +3619,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-valentina.png",
+        "identityKey": "codigo:01348",
+        "slug": "saia-valentina",
+        "blackFriday": false,
     },
 
     {
@@ -3043,6 +3642,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-celeste.png",
+        "identityKey": "codigo:01339",
+        "slug": "saia-celeste",
+        "blackFriday": false,
     },
 
     {
@@ -3053,11 +3655,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 208.81,
-        precoBlackFriday: 177.49,
+        precoBlackFriday: null,
         tamanhos: ["P","G","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-breda.png",
+        "identityKey": "codigo:01136",
+        "slug": "saia-breda",
+        "blackFriday": false,
     },
 
     {
@@ -3068,11 +3673,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["P","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-ruth.png",
+        "identityKey": "codigo:01230",
+        "slug": "saia-ruth",
+        "blackFriday": false,
     },
 
     {
@@ -3088,6 +3696,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-gildete.png",
+        "identityKey": "codigo:00450",
+        "slug": "saia-gildete",
+        "blackFriday": false,
     },
 
     {
@@ -3103,6 +3714,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-ayla.png",
+        "identityKey": "codigo:00797",
+        "slug": "saia-ayla",
+        "blackFriday": false,
     },
 
     {
@@ -3118,6 +3732,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-patricia.png",
+        "identityKey": "codigo:00872",
+        "slug": "saia-patricia",
+        "blackFriday": false,
     },
 
     {
@@ -3128,11 +3745,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 170.81,
-        precoBlackFriday: 145.19,
+        precoBlackFriday: null,
         tamanhos: ["P","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-jamily.png",
+        "identityKey": "codigo:00926",
+        "slug": "saia-jamily",
+        "blackFriday": false,
     },
 
     {
@@ -3143,11 +3763,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 246.81,
-        precoBlackFriday: 209.79,
+        precoBlackFriday: null,
         tamanhos: ["P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-marieta.jpg",
+        "identityKey": "codigo:01112",
+        "slug": "saia-marieta",
+        "blackFriday": false,
     },
 
     {
@@ -3158,11 +3781,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 138.51,
-        precoBlackFriday: 117.73,
+        precoBlackFriday: null,
         tamanhos: ["P","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-meire.jpg",
+        "identityKey": "codigo:00137",
+        "slug": "saia-meire",
+        "blackFriday": false,
     },
 
     {
@@ -3178,6 +3804,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-jussara.jpg",
+        "identityKey": "produto:[\"Saias\",\"Saia Jussara\",\"assets/imagens/produtos/saia-jussara.jpg\"]",
+        "slug": "saia-jussara",
+        "blackFriday": false,
     },
 
     {
@@ -3188,11 +3817,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 151.81,
-        precoBlackFriday: 129.04,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-reder.jpg",
+        "identityKey": "codigo:01310",
+        "slug": "saia-reder",
+        "blackFriday": false,
     },
 
     {
@@ -3203,11 +3835,14 @@ let produtos = [
         categoria: "Saias",
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ["GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/saia-carla.jpg",
+        "identityKey": "codigo:00154",
+        "slug": "saia-carla",
+        "blackFriday": false,
     },
 
     /* CONJUNTOS */
@@ -3220,11 +3855,14 @@ let produtos = [
         categoria: 'Conjuntos',
         preco: null,
         precoRegular: 398.81,
-        precoBlackFriday: 338.99,
+        precoBlackFriday: null,
         tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/conjunto-talita.jpg',
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Talita\",\"assets/imagens/produtos/conjunto-talita.jpg\"]",
+        "slug": "conjunto-talita",
+        "blackFriday": false,
     },
 
     {
@@ -3235,11 +3873,14 @@ let produtos = [
         categoria: 'Conjuntos',
         preco: null,
         precoRegular: 284.81,
-        precoBlackFriday: 242.09,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/conjunto-yara.jpg',
+        "identityKey": "codigo:01409",
+        "slug": "conjunto-yara",
+        "blackFriday": false,
     },
 
     {
@@ -3250,11 +3891,14 @@ let produtos = [
         categoria: 'Conjuntos',
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/conjunto-eny.jpg',
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Eny\",\"assets/imagens/produtos/conjunto-eny.jpg\"]",
+        "slug": "conjunto-eny",
+        "blackFriday": false,
     },
 
     {
@@ -3265,11 +3909,14 @@ let produtos = [
         categoria: 'Conjuntos',
         preco: null,
         precoRegular: 284.81,
-        precoBlackFriday: 242.09,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/conjunto-marina.jpg',
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Marina\",\"assets/imagens/produtos/conjunto-marina.jpg\"]",
+        "slug": "conjunto-marina",
+        "blackFriday": false,
     },
 
     {
@@ -3280,11 +3927,14 @@ let produtos = [
         categoria: 'Conjuntos',
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ['G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/conjunto-cecilia.jpg',
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Cecilia\",\"assets/imagens/produtos/conjunto-cecilia.jpg\"]",
+        "slug": "conjunto-cecilia",
+        "blackFriday": false,
     },
 
     {
@@ -3295,11 +3945,15 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 315.21,
-        precoBlackFriday: 267.93,
+        precoBlackFriday: null,
         tamanhos: ["EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-tamy.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Tamy\",\"assets/imagens/produtos/conjunto-tamy.jpg\"]",
+        "slug": "conjunto-tamy",
+        "variantGroup": "visual-6bc211b24ccbac8a",
+        "blackFriday": false,
     },
 
     {
@@ -3315,6 +3969,10 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-mayara.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Mayara\",\"assets/imagens/produtos/conjunto-mayara.jpg\"]",
+        "slug": "conjunto-mayara",
+        "variantGroup": "visual-740f15548e9d123d",
+        "blackFriday": false,
     },
 
     {
@@ -3325,11 +3983,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 455.81,
-        precoBlackFriday: 387.44,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-dandara.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Dandara\",\"assets/imagens/produtos/conjunto-dandara.jpg\"]",
+        "slug": "conjunto-dandara",
+        "blackFriday": false,
     },
 
     {
@@ -3340,11 +4001,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 471.01,
-        precoBlackFriday: 400.36,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-katharina.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Katharina\",\"assets/imagens/produtos/conjunto-katharina.jpg\"]",
+        "slug": "conjunto-katharina",
+        "blackFriday": false,
     },
 
     {
@@ -3355,12 +4019,15 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 493.81,
-        precoBlackFriday: 419.74,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG"],
         cores: null,
         novidade: false,
         descricao: "Botões funcionais / Detalhes de tweed /com zíper Tecido Malha Paris",
         imagem: "assets/imagens/produtos/conjunto-olivia.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Olivia\",\"assets/imagens/produtos/conjunto-olivia.jpg\"]",
+        "slug": "conjunto-olivia",
+        "blackFriday": false,
     },
 
     {
@@ -3371,11 +4038,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 398.81,
-        precoBlackFriday: 338.99,
+        precoBlackFriday: null,
         tamanhos: ["PP","P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-ludmila.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Ludmila\",\"assets/imagens/produtos/conjunto-ludmila.jpg\"]",
+        "slug": "conjunto-ludmila",
+        "blackFriday": false,
     },
 
     {
@@ -3386,11 +4056,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 474.81,
-        precoBlackFriday: 403.59,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-magnolia.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Magnolia\",\"assets/imagens/produtos/conjunto-magnolia.jpg\"]",
+        "slug": "conjunto-magnolia",
+        "blackFriday": false,
     },
 
     {
@@ -3401,11 +4074,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 512.81,
-        precoBlackFriday: 435.89,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-dione.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Dione\",\"assets/imagens/produtos/conjunto-dione.jpg\"]",
+        "slug": "conjunto-dione",
+        "blackFriday": false,
     },
 
     {
@@ -3416,11 +4092,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 512.81,
-        precoBlackFriday: 435.89,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-pamela.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela.jpg\"]",
+        "slug": "conjunto-pamela",
+        "blackFriday": false,
     },
 
     {
@@ -3431,11 +4110,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 474.81,
-        precoBlackFriday: 403.59,
+        precoBlackFriday: null,
         tamanhos: ["G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-lena.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Lena\",\"assets/imagens/produtos/conjunto-lena.jpg\"]",
+        "slug": "conjunto-lena",
+        "blackFriday": false,
     },
 
     {
@@ -3446,11 +4128,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 474.81,
-        precoBlackFriday: 403.59,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-tiffany.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Tiffany\",\"assets/imagens/produtos/conjunto-tiffany.jpg\"]",
+        "slug": "conjunto-tiffany",
+        "blackFriday": false,
     },
 
     {
@@ -3461,11 +4146,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 569.81,
-        precoBlackFriday: 484.34,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-emma.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Emma\",\"assets/imagens/produtos/conjunto-emma.jpg\"]",
+        "slug": "conjunto-emma",
+        "blackFriday": false,
     },
 
     {
@@ -3476,11 +4164,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-shirley.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Shirley\",\"assets/imagens/produtos/conjunto-shirley.jpg\"]",
+        "slug": "conjunto-shirley",
+        "blackFriday": false,
     },
 
     {
@@ -3491,11 +4182,15 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 550.81,
-        precoBlackFriday: 468.19,
+        precoBlackFriday: null,
         tamanhos: ["GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-laura.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Laura\",\"assets/imagens/produtos/conjunto-laura.jpg\"]",
+        "slug": "conjunto-laura",
+        "variantGroup": "visual-99950960cfe6f397",
+        "blackFriday": false,
     },
 
     {
@@ -3506,11 +4201,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 512.81,
-        precoBlackFriday: 435.89,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-alanes.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Alanes\",\"assets/imagens/produtos/conjunto-alanes.jpg\"]",
+        "slug": "conjunto-alanes",
+        "blackFriday": false,
     },
 
     {
@@ -3521,11 +4219,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 379.81,
-        precoBlackFriday: 322.84,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-charlotte.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Charlotte\",\"assets/imagens/produtos/conjunto-charlotte.jpg\"]",
+        "slug": "conjunto-charlotte",
+        "blackFriday": false,
     },
 
     {
@@ -3536,11 +4237,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 417.81,
-        precoBlackFriday: 355.14,
+        precoBlackFriday: null,
         tamanhos: ["P","M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-clara.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Clara\",\"assets/imagens/produtos/conjunto-clara.jpg\"]",
+        "slug": "conjunto-clara",
+        "blackFriday": false,
     },
 
     {
@@ -3551,11 +4255,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 512.81,
-        precoBlackFriday: 435.89,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-jeh.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Jeh\",\"assets/imagens/produtos/conjunto-jeh.jpg\"]",
+        "slug": "conjunto-jeh",
+        "blackFriday": false,
     },
 
     {
@@ -3566,11 +4273,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 512.81,
-        precoBlackFriday: 435.89,
+        precoBlackFriday: null,
         tamanhos: ["G"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-rafaela.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Rafaela\",\"assets/imagens/produtos/conjunto-rafaela.jpg\"]",
+        "slug": "conjunto-rafaela",
+        "blackFriday": false,
     },
 
     {
@@ -3581,11 +4291,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 360.81,
-        precoBlackFriday: 306.69,
+        precoBlackFriday: null,
         tamanhos: ["M","G","GG","EXG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-edite.jpg",
+        "identityKey": "codigo:01144",
+        "slug": "conjunto-edite",
+        "blackFriday": false,
     },
 
     {
@@ -3601,6 +4314,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-ariane.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Ariane\",\"assets/imagens/produtos/conjunto-ariane.jpg\"]",
+        "slug": "conjunto-ariane",
+        "blackFriday": false,
     },
 
     {
@@ -3616,6 +4332,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-evilyn.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Evilyn\",\"assets/imagens/produtos/conjunto-evilyn.jpg\"]",
+        "slug": "conjunto-evilyn",
+        "blackFriday": false,
     },
 
     {
@@ -3626,11 +4345,14 @@ let produtos = [
         categoria: "Conjuntos",
         preco: null,
         precoRegular: 436.81,
-        precoBlackFriday: 371.29,
+        precoBlackFriday: null,
         tamanhos: ["PP","P"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-nataly.png",
+        "identityKey": "codigo:01267",
+        "slug": "conjunto-nataly",
+        "blackFriday": false,
     },
 
     {
@@ -3646,6 +4368,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-lidia.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Lidia\",\"assets/imagens/produtos/conjunto-lidia.jpg\"]",
+        "slug": "conjunto-lidia",
+        "blackFriday": false,
     },
 
     {
@@ -3661,6 +4386,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-mariah.jpg",
+        "identityKey": "codigo:01392",
+        "slug": "conjunto-mariah",
+        "blackFriday": false,
     },
 
     {
@@ -3676,6 +4404,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-isabela.jpg",
+        "identityKey": "codigo:01401",
+        "slug": "conjunto-isabela",
+        "blackFriday": false,
     },
 
     {
@@ -3691,6 +4422,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/conjunto-larissa.jpg",
+        "identityKey": "codigo:01295",
+        "slug": "conjunto-larissa",
+        "blackFriday": false,
     },
 
     /* CAMISAS */
@@ -3709,6 +4443,8 @@ let produtos = [
         novidade: true,
         imagem: 'assets/imagens/produtos/camisa-maisa.png',
         "blackFriday": false,
+        "identityKey": "produto:[\"Camisas\",\"Camisa Maisa\",\"assets/imagens/produtos/camisa-maisa.png\"]",
+        "slug": "camisa-maisa",
     },
 
     {
@@ -3719,11 +4455,14 @@ let produtos = [
         categoria: 'Camisas',
         preco: null,
         precoRegular: 265.81,
-        precoBlackFriday: 225.94,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/camisa-eugenia.png',
+        "identityKey": "produto:[\"Camisas\",\"Camisa Eugenia\",\"assets/imagens/produtos/camisa-eugenia.png\"]",
+        "slug": "camisa-eugenia",
+        "blackFriday": false,
     },
 
     {
@@ -3734,11 +4473,14 @@ let produtos = [
         categoria: 'Camisas',
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/camisa-beatriz.png',
+        "identityKey": "produto:[\"Camisas\",\"Camisa Beatriz\",\"assets/imagens/produtos/camisa-beatriz.png\"]",
+        "slug": "camisa-beatriz",
+        "blackFriday": false,
     },
 
     {
@@ -3749,11 +4491,14 @@ let produtos = [
         categoria: 'Camisas',
         preco: null,
         precoRegular: 189.81,
-        precoBlackFriday: 161.34,
+        precoBlackFriday: null,
         tamanhos: ['M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/camisa-jaqueline.png',
+        "identityKey": "codigo:01400",
+        "slug": "camisa-jaqueline",
+        "blackFriday": false,
     },
 
     {
@@ -3764,11 +4509,14 @@ let produtos = [
         categoria: 'Camisas',
         preco: null,
         precoRegular: 227.81,
-        precoBlackFriday: 193.64,
+        precoBlackFriday: null,
         tamanhos: ['GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/camisa-relga.png',
+        "identityKey": "produto:[\"Camisas\",\"Camisa Relga\",\"assets/imagens/produtos/camisa-relga.png\"]",
+        "slug": "camisa-relga",
+        "blackFriday": false,
     },
 
     {
@@ -3784,6 +4532,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/camisa-ludmila.png",
+        "identityKey": "codigo:01146",
+        "slug": "camisa-ludmila",
+        "blackFriday": false,
     },
 
     /* BLAZERS */
@@ -3796,11 +4547,14 @@ let produtos = [
         categoria: 'Blazers',
         preco: null,
         precoRegular: 303.81,
-        precoBlackFriday: 258.24,
+        precoBlackFriday: null,
         tamanhos: ['50'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/blazer-helena.png',
+        "identityKey": "produto:[\"Blazers\",\"Blazer Helena\",\"assets/imagens/produtos/blazer-helena.png\"]",
+        "slug": "blazer-helena",
+        "blackFriday": false,
     },
 
     /* OUTROS */
@@ -3813,11 +4567,14 @@ let produtos = [
         categoria: 'Outros',
         preco: null,
         precoRegular: 436.81,
-        precoBlackFriday: 371.29,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/chemise-beth.jpg',
+        "identityKey": "produto:[\"Outros\",\"Chemise Beth\",\"assets/imagens/produtos/chemise-beth.jpg\"]",
+        "slug": "chemise-beth",
+        "blackFriday": false,
     },
 
     {
@@ -3828,11 +4585,14 @@ let produtos = [
         categoria: 'Outros',
         preco: null,
         precoRegular: 436.81,
-        precoBlackFriday: 371.29,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/salopete-com-blusa-luiza.jpg',
+        "identityKey": "produto:[\"Outros\",\"Salopete com blusa Luiza\",\"assets/imagens/produtos/salopete-com-blusa-luiza.jpg\"]",
+        "slug": "salopete-com-blusa-luiza",
+        "blackFriday": false,
     },
 
     {
@@ -3843,11 +4603,14 @@ let produtos = [
         categoria: 'Outros',
         preco: null,
         precoRegular: 664.81,
-        precoBlackFriday: 565.09,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/sobretudo-tamires.jpg',
+        "identityKey": "produto:[\"Outros\",\"Sobretudo Tamires\",\"assets/imagens/produtos/sobretudo-tamires.jpg\"]",
+        "slug": "sobretudo-tamires",
+        "blackFriday": false,
     },
 
     {
@@ -3858,11 +4621,14 @@ let produtos = [
         categoria: 'Outros',
         preco: null,
         precoRegular: 626.81,
-        precoBlackFriday: 532.79,
+        precoBlackFriday: null,
         tamanhos: ['P', 'M', 'G', 'GG', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/sobretudo-michelle.jpg',
+        "identityKey": "produto:[\"Outros\",\"Sobretudo Michelle\",\"assets/imagens/produtos/sobretudo-michelle.jpg\"]",
+        "slug": "sobretudo-michelle",
+        "blackFriday": false,
     },
 
     {
@@ -3873,11 +4639,14 @@ let produtos = [
         categoria: 'Outros',
         preco: null,
         precoRegular: 322.81,
-        precoBlackFriday: 274.39,
+        precoBlackFriday: null,
         tamanhos: ['P', 'EXG'],
         cores: null,
         novidade: false,
         imagem: 'assets/imagens/produtos/casaquinho-iolanda.png',
+        "identityKey": "produto:[\"Outros\",\"Casaquinho Iolanda\",\"assets/imagens/produtos/casaquinho-iolanda.png\"]",
+        "slug": "casaquinho-iolanda",
+        "blackFriday": false,
     },
 
     {
@@ -3893,6 +4662,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/jardineira-com-blusa-olivia.jpg",
+        "identityKey": "codigo:01186",
+        "slug": "jardineira-com-blusa-olivia",
+        "blackFriday": false,
     },
 
     {
@@ -3903,11 +4675,14 @@ let produtos = [
         categoria: "Outros",
         preco: null,
         precoRegular: 626.81,
-        precoBlackFriday: 532.79,
+        precoBlackFriday: null,
         tamanhos: ["PP","P","M","G","GG"],
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/trijunto-julia.jpg",
+        "identityKey": "produto:[\"Outros\",\"Trijunto Julia\",\"assets/imagens/produtos/trijunto-julia.jpg\"]",
+        "slug": "trijunto-julia",
+        "blackFriday": false,
     },
 
     {
@@ -3923,6 +4698,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/tubinho-laura.jpg",
+        "identityKey": "codigo:01209",
+        "slug": "tubinho-laura",
+        "blackFriday": false,
     },
 
     {
@@ -3938,6 +4716,9 @@ let produtos = [
         cores: null,
         novidade: false,
         imagem: "assets/imagens/produtos/t-shirt-sara.jpg",
+        "identityKey": "codigo:00612",
+        "slug": "t-shirt-sara",
+        "blackFriday": false,
     },
 
     /* Atualização atual do catálogo — preços internos confirmados na fonte */
@@ -3950,7 +4731,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 474.81,
-        "precoBlackFriday": 403.59,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -3960,9 +4741,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 0,
-        "imagem": "assets/imagens/produtos/vestido-rute.jpg"
+        "imagem": "assets/imagens/produtos/vestido-rute.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Rute\",\"assets/imagens/produtos/vestido-rute.jpg\"]",
+        "slug": "vestido-rute",
     },
 
     {
@@ -3973,7 +4756,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -3987,7 +4770,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 9,
         "imagem": "assets/imagens/produtos/blusa-betania.png",
-        "descricao": "Com 1 botão atrás funcional. Tecido crepe pele de pêssego"
+        "descricao": "Com 1 botão atrás funcional. Tecido crepe pele de pêssego",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Betania\",\"assets/imagens/produtos/blusa-betania.png\"]",
+        "slug": "blusa-betania",
     },
 
     {
@@ -3998,7 +4783,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4008,9 +4793,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 2,
-        "imagem": "assets/imagens/produtos/saia-betania.png"
+        "imagem": "assets/imagens/produtos/saia-betania.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Betania\",\"assets/imagens/produtos/saia-betania.png\"]",
+        "slug": "saia-betania",
     },
 
     {
@@ -4021,7 +4808,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4031,9 +4818,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 3,
-        "imagem": "assets/imagens/produtos/vestido-louise.jpg"
+        "imagem": "assets/imagens/produtos/vestido-louise.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Louise\",\"assets/imagens/produtos/vestido-louise.jpg\"]",
+        "slug": "vestido-louise",
     },
 
     {
@@ -4044,7 +4833,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4054,9 +4843,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 4,
-        "imagem": "assets/imagens/produtos/vestido-helena.jpg"
+        "imagem": "assets/imagens/produtos/vestido-helena.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Helena\",\"assets/imagens/produtos/vestido-helena.jpg\"]",
+        "slug": "vestido-helena",
     },
 
     {
@@ -4067,7 +4858,7 @@ let produtos = [
         "categoria": "Outros",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4075,9 +4866,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 5,
-        "imagem": "assets/imagens/produtos/body-tamires.png"
+        "imagem": "assets/imagens/produtos/body-tamires.png",
+        "identityKey": "produto:[\"Outros\",\"Body Tamires\",\"assets/imagens/produtos/body-tamires.png\"]",
+        "slug": "body-tamires",
     },
 
     {
@@ -4088,16 +4881,18 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 284.81,
-        "precoBlackFriday": 242.09,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG",
             "EXG"
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 6,
-        "imagem": "assets/imagens/produtos/saia-sonia.png"
+        "imagem": "assets/imagens/produtos/saia-sonia.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Sonia\",\"assets/imagens/produtos/saia-sonia.png\"]",
+        "slug": "saia-sonia",
     },
 
     {
@@ -4108,7 +4903,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4118,9 +4913,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 7,
-        "imagem": "assets/imagens/produtos/vestido-valentina.jpg"
+        "imagem": "assets/imagens/produtos/vestido-valentina.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Valentina\",\"assets/imagens/produtos/vestido-valentina.jpg\"]",
+        "slug": "vestido-valentina",
     },
 
     {
@@ -4131,7 +4928,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4141,9 +4938,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 8,
-        "imagem": "assets/imagens/produtos/vestido-cassandra.jpg"
+        "imagem": "assets/imagens/produtos/vestido-cassandra.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Cassandra\",\"assets/imagens/produtos/vestido-cassandra.jpg\"]",
+        "slug": "vestido-cassandra",
     },
 
     {
@@ -4154,7 +4953,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4164,9 +4963,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 9,
-        "imagem": "assets/imagens/produtos/conjunto-cibele.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-cibele.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Cibele\",\"assets/imagens/produtos/conjunto-cibele.jpg\"]",
+        "slug": "conjunto-cibele",
     },
 
     {
@@ -4177,7 +4978,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4187,9 +4988,11 @@ let produtos = [
         ],
         "cores": null,
         "novidade": false,
-        "blackFriday": true,
+        "blackFriday": false,
         "ordemCatalogo": 10,
-        "imagem": "assets/imagens/produtos/conjunto-telma.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-telma.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Telma\",\"assets/imagens/produtos/conjunto-telma.jpg\"]",
+        "slug": "conjunto-telma",
     },
 
     {
@@ -4200,7 +5003,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4211,7 +5014,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 11,
-        "imagem": "assets/imagens/produtos/saia-mayara.png"
+        "imagem": "assets/imagens/produtos/saia-mayara.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Mayara\",\"assets/imagens/produtos/saia-mayara.png\"]",
+        "slug": "saia-mayara",
+        "blackFriday": false,
     },
 
     {
@@ -4222,7 +5028,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4233,7 +5039,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 12,
-        "imagem": "assets/imagens/produtos/vestido-marlene.jpg"
+        "imagem": "assets/imagens/produtos/vestido-marlene.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Marlene\",\"assets/imagens/produtos/vestido-marlene.jpg\"]",
+        "slug": "vestido-marlene",
+        "blackFriday": false,
     },
 
     {
@@ -4244,7 +5053,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4255,7 +5064,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 13,
-        "imagem": "assets/imagens/produtos/vestido-cintia.jpg"
+        "imagem": "assets/imagens/produtos/vestido-cintia.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Cintia\",\"assets/imagens/produtos/vestido-cintia.jpg\"]",
+        "slug": "vestido-cintia",
+        "blackFriday": false,
     },
 
     {
@@ -4266,7 +5078,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 360.81,
-        "precoBlackFriday": 306.69,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4277,7 +5089,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 14,
-        "imagem": "assets/imagens/produtos/vestido-mel.png"
+        "imagem": "assets/imagens/produtos/vestido-mel.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Mel\",\"assets/imagens/produtos/vestido-mel.png\"]",
+        "slug": "vestido-mel",
+        "blackFriday": false,
     },
 
     {
@@ -4288,7 +5103,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4299,7 +5114,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 15,
-        "imagem": "assets/imagens/produtos/vestido-dara.png"
+        "imagem": "assets/imagens/produtos/vestido-dara.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Dara\",\"assets/imagens/produtos/vestido-dara.png\"]",
+        "slug": "vestido-dara",
+        "blackFriday": false,
     },
 
     {
@@ -4310,7 +5128,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4321,7 +5139,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 16,
-        "imagem": "assets/imagens/produtos/vestido-camilly.png"
+        "imagem": "assets/imagens/produtos/vestido-camilly.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Camilly\",\"assets/imagens/produtos/vestido-camilly.png\"]",
+        "slug": "vestido-camilly",
+        "blackFriday": false,
     },
 
     {
@@ -4332,7 +5153,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4343,7 +5164,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 17,
-        "imagem": "assets/imagens/produtos/conjunto-carlota.png"
+        "imagem": "assets/imagens/produtos/conjunto-carlota.png",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Carlota\",\"assets/imagens/produtos/conjunto-carlota.png\"]",
+        "slug": "conjunto-carlota",
+        "blackFriday": false,
     },
 
     {
@@ -4354,7 +5178,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4365,7 +5189,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 18,
-        "imagem": "assets/imagens/produtos/blusa-laisa.png"
+        "imagem": "assets/imagens/produtos/blusa-laisa.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Laisa\",\"assets/imagens/produtos/blusa-laisa.png\"]",
+        "slug": "blusa-laisa",
+        "blackFriday": false,
     },
 
     {
@@ -4376,7 +5203,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4387,7 +5214,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 19,
-        "imagem": "assets/imagens/produtos/saia-sara.png"
+        "imagem": "assets/imagens/produtos/saia-sara.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Sara\",\"assets/imagens/produtos/saia-sara.png\"]",
+        "slug": "saia-sara",
+        "blackFriday": false,
     },
 
     {
@@ -4398,7 +5228,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 322.81,
-        "precoBlackFriday": 274.39,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4407,7 +5237,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 20,
-        "imagem": "assets/imagens/produtos/vestido-zaila.png"
+        "imagem": "assets/imagens/produtos/vestido-zaila.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Zaila\",\"assets/imagens/produtos/vestido-zaila.png\"]",
+        "slug": "vestido-zaila",
+        "blackFriday": false,
     },
 
     {
@@ -4418,7 +5251,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4429,7 +5262,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 21,
-        "imagem": "assets/imagens/produtos/blusa-flor.png"
+        "imagem": "assets/imagens/produtos/blusa-flor.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Flor\",\"assets/imagens/produtos/blusa-flor.png\"]",
+        "slug": "blusa-flor",
+        "blackFriday": false,
     },
 
     {
@@ -4440,7 +5276,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 208.81,
-        "precoBlackFriday": 177.49,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4451,7 +5287,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 22,
-        "imagem": "assets/imagens/produtos/saia-flor.png"
+        "imagem": "assets/imagens/produtos/saia-flor.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Flor\",\"assets/imagens/produtos/saia-flor.png\"]",
+        "slug": "saia-flor",
+        "blackFriday": false,
     },
 
     {
@@ -4462,7 +5301,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4472,7 +5311,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 23,
-        "imagem": "assets/imagens/produtos/vestido-ligia.png"
+        "imagem": "assets/imagens/produtos/vestido-ligia.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Ligia\",\"assets/imagens/produtos/vestido-ligia.png\"]",
+        "slug": "vestido-ligia",
+        "blackFriday": false,
     },
 
     {
@@ -4483,7 +5325,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4495,7 +5337,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 24,
-        "imagem": "assets/imagens/produtos/saia-serena.png"
+        "imagem": "assets/imagens/produtos/saia-serena.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Serena\",\"assets/imagens/produtos/saia-serena.png\"]",
+        "slug": "saia-serena",
+        "blackFriday": false,
     },
 
     {
@@ -4506,7 +5351,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 322.81,
-        "precoBlackFriday": 274.39,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4517,7 +5362,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 25,
-        "imagem": "assets/imagens/produtos/conjunto-petra.png"
+        "imagem": "assets/imagens/produtos/conjunto-petra.png",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Petra\",\"assets/imagens/produtos/conjunto-petra.png\"]",
+        "slug": "conjunto-petra",
+        "blackFriday": false,
     },
 
     {
@@ -4528,7 +5376,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4539,7 +5387,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 26,
-        "imagem": "assets/imagens/produtos/vestido-dayane.jpg"
+        "imagem": "assets/imagens/produtos/vestido-dayane.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Dayane\",\"assets/imagens/produtos/vestido-dayane.jpg\"]",
+        "slug": "vestido-dayane",
+        "blackFriday": false,
     },
 
     {
@@ -4550,7 +5401,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 372.21,
-        "precoBlackFriday": 316.38,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4561,7 +5412,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 27,
-        "imagem": "assets/imagens/produtos/vestido-liz.jpg"
+        "imagem": "assets/imagens/produtos/vestido-liz.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Liz\",\"assets/imagens/produtos/vestido-liz.jpg\"]",
+        "slug": "vestido-liz",
+        "blackFriday": false,
     },
 
     {
@@ -4572,7 +5426,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4583,7 +5437,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 28,
-        "imagem": "assets/imagens/produtos/vestido-matilde.jpg"
+        "imagem": "assets/imagens/produtos/vestido-matilde.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Matilde\",\"assets/imagens/produtos/vestido-matilde.jpg\"]",
+        "slug": "vestido-matilde",
+        "blackFriday": false,
     },
 
     {
@@ -4594,7 +5451,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4604,7 +5461,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 29,
-        "imagem": "assets/imagens/produtos/blusa-nubia.png"
+        "imagem": "assets/imagens/produtos/blusa-nubia.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Nubia\",\"assets/imagens/produtos/blusa-nubia.png\"]",
+        "slug": "blusa-nubia",
+        "blackFriday": false,
     },
 
     {
@@ -4615,7 +5475,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4626,7 +5486,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 30,
-        "imagem": "assets/imagens/produtos/vestido-raica.jpg"
+        "imagem": "assets/imagens/produtos/vestido-raica.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Raica\",\"assets/imagens/produtos/vestido-raica.jpg\"]",
+        "slug": "vestido-raica",
+        "blackFriday": false,
     },
 
     {
@@ -4637,7 +5500,7 @@ let produtos = [
         "categoria": "Camisas",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4648,7 +5511,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 31,
-        "imagem": "assets/imagens/produtos/camisa-dolores.png"
+        "imagem": "assets/imagens/produtos/camisa-dolores.png",
+        "identityKey": "produto:[\"Camisas\",\"Camisa Dolores\",\"assets/imagens/produtos/camisa-dolores.png\"]",
+        "slug": "camisa-dolores",
+        "blackFriday": false,
     },
 
     {
@@ -4659,7 +5525,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 246.81,
-        "precoBlackFriday": 209.79,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4672,7 +5538,9 @@ let produtos = [
         "ordemCatalogo": 14,
         "imagem": "assets/imagens/produtos/saia-angela.png",
         "blackFriday": false,
-        "descricao": "Com zíper. Com cinto. Tecido alfaiataria"
+        "descricao": "Com zíper. Com cinto. Tecido alfaiataria",
+        "identityKey": "produto:[\"Saias\",\"Saia Angela\",\"assets/imagens/produtos/saia-angela.png\"]",
+        "slug": "saia-angela",
     },
 
     {
@@ -4683,7 +5551,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 410.21,
-        "precoBlackFriday": 348.68,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4694,7 +5562,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 33,
-        "imagem": "assets/imagens/produtos/vestido-iris.jpg"
+        "imagem": "assets/imagens/produtos/vestido-iris.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Iris\",\"assets/imagens/produtos/vestido-iris.jpg\"]",
+        "slug": "vestido-iris",
+        "blackFriday": false,
     },
 
     {
@@ -4705,7 +5576,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 455.81,
-        "precoBlackFriday": 387.44,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -4716,7 +5587,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 34,
-        "imagem": "assets/imagens/produtos/vestido-iza.jpg"
+        "imagem": "assets/imagens/produtos/vestido-iza.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Iza\",\"assets/imagens/produtos/vestido-iza.jpg\"]",
+        "slug": "vestido-iza",
+        "blackFriday": false,
     },
 
     {
@@ -4727,7 +5601,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 360.81,
-        "precoBlackFriday": 306.69,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4738,7 +5612,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 35,
-        "imagem": "assets/imagens/produtos/vestido-catarina.jpg"
+        "imagem": "assets/imagens/produtos/vestido-catarina.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Catarina\",\"assets/imagens/produtos/vestido-catarina.jpg\"]",
+        "slug": "vestido-catarina",
+        "blackFriday": false,
     },
 
     {
@@ -4749,7 +5626,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4760,7 +5637,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 36,
-        "imagem": "assets/imagens/produtos/vestido-zenilda.jpg"
+        "imagem": "assets/imagens/produtos/vestido-zenilda.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Zenilda\",\"assets/imagens/produtos/vestido-zenilda.jpg\"]",
+        "slug": "vestido-zenilda",
+        "blackFriday": false,
     },
 
     {
@@ -4771,7 +5651,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 284.81,
-        "precoBlackFriday": 242.09,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G",
@@ -4782,7 +5662,10 @@ let produtos = [
         "novidade": false,
         "ordemCatalogo": 37,
         descricao: "C/ zíper Tecido crepe c/ elastano",
-        "imagem": "assets/imagens/produtos/vestido-nathalia.jpg"
+        "imagem": "assets/imagens/produtos/vestido-nathalia.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Nathalia\",\"assets/imagens/produtos/vestido-nathalia.jpg\"]",
+        "slug": "vestido-nathalia",
+        "blackFriday": false,
     },
 
     {
@@ -4793,7 +5676,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4804,7 +5687,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 38,
-        "imagem": "assets/imagens/produtos/blusa-janaina.png"
+        "imagem": "assets/imagens/produtos/blusa-janaina.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Janaina\",\"assets/imagens/produtos/blusa-janaina.png\"]",
+        "slug": "blusa-janaina",
+        "blackFriday": false,
     },
 
     {
@@ -4815,7 +5701,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4826,7 +5712,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 39,
-        "imagem": "assets/imagens/produtos/saia-poliana.png"
+        "imagem": "assets/imagens/produtos/saia-poliana.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Poliana\",\"assets/imagens/produtos/saia-poliana.png\"]",
+        "slug": "saia-poliana",
+        "blackFriday": false,
     },
 
     {
@@ -4837,7 +5726,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4848,7 +5737,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 40,
-        "imagem": "assets/imagens/produtos/vestido-perola.jpg"
+        "imagem": "assets/imagens/produtos/vestido-perola.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Perola\",\"assets/imagens/produtos/vestido-perola.jpg\"]",
+        "slug": "vestido-perola",
+        "blackFriday": false,
     },
 
     {
@@ -4859,7 +5751,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 341.81,
-        "precoBlackFriday": 290.54,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4870,7 +5762,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 41,
-        "imagem": "assets/imagens/produtos/vestido-virginia.jpg"
+        "imagem": "assets/imagens/produtos/vestido-virginia.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Virgínia\",\"assets/imagens/produtos/vestido-virginia.jpg\"]",
+        "slug": "vestido-virginia",
+        "blackFriday": false,
     },
 
     {
@@ -4881,7 +5776,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 493.81,
-        "precoBlackFriday": 419.74,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4891,7 +5786,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 42,
-        "imagem": "assets/imagens/produtos/vestido-rosangela.jpg"
+        "imagem": "assets/imagens/produtos/vestido-rosangela.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Rosángela\",\"assets/imagens/produtos/vestido-rosangela.jpg\"]",
+        "slug": "vestido-rosangela",
+        "blackFriday": false,
     },
 
     {
@@ -4902,7 +5800,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4912,7 +5810,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 43,
-        "imagem": "assets/imagens/produtos/vestido-lana.jpg"
+        "imagem": "assets/imagens/produtos/vestido-lana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Lana\",\"assets/imagens/produtos/vestido-lana.jpg\"]",
+        "slug": "vestido-lana",
+        "blackFriday": false,
     },
 
     {
@@ -4923,7 +5824,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 341.81,
-        "precoBlackFriday": 290.54,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4933,7 +5834,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 44,
-        "imagem": "assets/imagens/produtos/vestido-brenda.png"
+        "imagem": "assets/imagens/produtos/vestido-brenda.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Brenda\",\"assets/imagens/produtos/vestido-brenda.png\"]",
+        "slug": "vestido-brenda",
+        "blackFriday": false,
     },
 
     {
@@ -4944,7 +5848,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 132.81,
-        "precoBlackFriday": 112.89,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "GG",
@@ -4955,7 +5859,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 45,
-        "imagem": "assets/imagens/produtos/blusa-luiza.png"
+        "imagem": "assets/imagens/produtos/blusa-luiza.png",
+        "identityKey": "codigo:01420",
+        "slug": "blusa-luiza",
+        "blackFriday": false,
     },
 
     {
@@ -4966,14 +5873,17 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 46,
-        "imagem": "assets/imagens/produtos/vestido-livia.png"
+        "imagem": "assets/imagens/produtos/vestido-livia.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Livia\",\"assets/imagens/produtos/vestido-livia.png\"]",
+        "slug": "vestido-livia",
+        "blackFriday": false,
     },
 
     {
@@ -4984,7 +5894,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 410.21,
-        "precoBlackFriday": 348.68,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -4995,7 +5905,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 47,
-        "imagem": "assets/imagens/produtos/vestido-melissa.jpg"
+        "imagem": "assets/imagens/produtos/vestido-melissa.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Melissa\",\"assets/imagens/produtos/vestido-melissa.jpg\"]",
+        "slug": "vestido-melissa",
+        "blackFriday": false,
     },
 
     {
@@ -5006,7 +5919,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 360.81,
-        "precoBlackFriday": 306.69,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5017,7 +5930,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 48,
-        "imagem": "assets/imagens/produtos/vestido-cristal.jpg"
+        "imagem": "assets/imagens/produtos/vestido-cristal.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Cristal\",\"assets/imagens/produtos/vestido-cristal.jpg\"]",
+        "slug": "vestido-cristal",
+        "blackFriday": false,
     },
 
     {
@@ -5028,7 +5944,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5039,7 +5955,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 49,
-        "imagem": "assets/imagens/produtos/vestido-adriana.jpg"
+        "imagem": "assets/imagens/produtos/vestido-adriana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Adriana\",\"assets/imagens/produtos/vestido-adriana.jpg\"]",
+        "slug": "vestido-adriana",
+        "blackFriday": false,
     },
 
     {
@@ -5050,14 +5969,17 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 50,
-        "imagem": "assets/imagens/produtos/vestido-milena.png"
+        "imagem": "assets/imagens/produtos/vestido-milena.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Milena\",\"assets/imagens/produtos/vestido-milena.png\"]",
+        "slug": "vestido-milena",
+        "blackFriday": false,
     },
 
     {
@@ -5068,7 +5990,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG",
             "EXG"
@@ -5076,7 +5998,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 51,
-        "imagem": "assets/imagens/produtos/vestido-jamily.png"
+        "imagem": "assets/imagens/produtos/vestido-jamily.png",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Jamily\",\"assets/imagens/produtos/vestido-jamily.png\"]",
+        "slug": "vestido-jamily",
+        "blackFriday": false,
     },
 
     {
@@ -5087,7 +6012,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5098,7 +6023,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 52,
-        "imagem": "assets/imagens/produtos/conjunto-alika.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-alika.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Alika\",\"assets/imagens/produtos/conjunto-alika.jpg\"]",
+        "slug": "conjunto-alika",
+        "blackFriday": false,
     },
 
     {
@@ -5109,7 +6037,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 360.81,
-        "precoBlackFriday": 306.69,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M"
@@ -5117,7 +6045,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 53,
-        "imagem": "assets/imagens/produtos/vestido-isla.jpg"
+        "imagem": "assets/imagens/produtos/vestido-isla.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Isla\",\"assets/imagens/produtos/vestido-isla.jpg\"]",
+        "slug": "vestido-isla",
+        "blackFriday": false,
     },
 
     {
@@ -5128,7 +6059,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G",
@@ -5138,7 +6069,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 54,
-        "imagem": "assets/imagens/produtos/blusa-sabrina.jpg"
+        "imagem": "assets/imagens/produtos/blusa-sabrina.jpg",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Sabrina\",\"assets/imagens/produtos/blusa-sabrina.jpg\"]",
+        "slug": "blusa-sabrina",
+        "blackFriday": false,
     },
 
     {
@@ -5149,7 +6083,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5158,7 +6092,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 55,
-        "imagem": "assets/imagens/produtos/vestido-zaia.jpg"
+        "imagem": "assets/imagens/produtos/vestido-zaia.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Zaia\",\"assets/imagens/produtos/vestido-zaia.jpg\"]",
+        "slug": "vestido-zaia",
+        "blackFriday": false,
     },
 
     {
@@ -5169,7 +6106,7 @@ let produtos = [
         "categoria": "Outros",
         "preco": null,
         "precoRegular": 94.81,
-        "precoBlackFriday": 80.59,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5179,7 +6116,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 56,
-        "imagem": "assets/imagens/produtos/t-shirt-personalizada.png"
+        "imagem": "assets/imagens/produtos/t-shirt-personalizada.png",
+        "identityKey": "codigo:00982",
+        "slug": "t-shirt-personalizada",
+        "blackFriday": false,
     },
 
     {
@@ -5190,7 +6130,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 208.81,
-        "precoBlackFriday": 177.49,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5200,7 +6140,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 57,
-        "imagem": "assets/imagens/produtos/saia-joana.png"
+        "imagem": "assets/imagens/produtos/saia-joana.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Joana\",\"assets/imagens/produtos/saia-joana.png\"]",
+        "slug": "saia-joana",
+        "blackFriday": false,
     },
 
     {
@@ -5211,7 +6154,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 436.81,
-        "precoBlackFriday": 371.29,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5221,7 +6164,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 58,
-        "imagem": "assets/imagens/produtos/vestido-samantha.jpg"
+        "imagem": "assets/imagens/produtos/vestido-samantha.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Samantha\",\"assets/imagens/produtos/vestido-samantha.jpg\"]",
+        "slug": "vestido-samantha",
+        "blackFriday": false,
     },
 
     {
@@ -5232,7 +6178,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 360.81,
-        "precoBlackFriday": 306.69,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5243,7 +6189,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 59,
-        "imagem": "assets/imagens/produtos/vestido-ellen.jpg"
+        "imagem": "assets/imagens/produtos/vestido-ellen.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Ellen\",\"assets/imagens/produtos/vestido-ellen.jpg\"]",
+        "slug": "vestido-ellen",
+        "blackFriday": false,
     },
 
     {
@@ -5254,7 +6203,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P"
@@ -5262,7 +6211,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 60,
-        "imagem": "assets/imagens/produtos/vestido-alice.jpg"
+        "imagem": "assets/imagens/produtos/vestido-alice.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Alice\",\"assets/imagens/produtos/vestido-alice.jpg\"]",
+        "slug": "vestido-alice",
+        "blackFriday": false,
     },
 
     {
@@ -5273,7 +6225,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "GG",
@@ -5282,7 +6234,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 61,
-        "imagem": "assets/imagens/produtos/vestido-marina.jpg"
+        "imagem": "assets/imagens/produtos/vestido-marina.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Marina\",\"assets/imagens/produtos/vestido-marina.jpg\"]",
+        "slug": "vestido-marina",
+        "blackFriday": false,
     },
 
     {
@@ -5293,7 +6248,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5302,7 +6257,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 62,
-        "imagem": "assets/imagens/produtos/vestido-lucy.jpg"
+        "imagem": "assets/imagens/produtos/vestido-lucy.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Lucy\",\"assets/imagens/produtos/vestido-lucy.jpg\"]",
+        "slug": "vestido-lucy",
+        "blackFriday": false,
     },
 
     {
@@ -5313,7 +6271,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 341.81,
-        "precoBlackFriday": 290.54,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5324,7 +6282,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 63,
-        "imagem": "assets/imagens/produtos/vestido-raissa.jpg"
+        "imagem": "assets/imagens/produtos/vestido-raissa.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Raissa\",\"assets/imagens/produtos/vestido-raissa.jpg\"]",
+        "slug": "vestido-raissa",
+        "blackFriday": false,
     },
 
     {
@@ -5335,7 +6296,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 281.01,
-        "precoBlackFriday": 238.86,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5346,7 +6307,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 64,
-        "imagem": "assets/imagens/produtos/vestido-ana-clara.jpg"
+        "imagem": "assets/imagens/produtos/vestido-ana-clara.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Ana Clara\",\"assets/imagens/produtos/vestido-ana-clara.jpg\"]",
+        "slug": "vestido-ana-clara",
+        "blackFriday": false,
     },
 
     {
@@ -5357,7 +6321,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 398.81,
-        "precoBlackFriday": 338.99,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M"
@@ -5365,7 +6329,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 65,
-        "imagem": "assets/imagens/produtos/vestido-elise.jpg"
+        "imagem": "assets/imagens/produtos/vestido-elise.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Elise\",\"assets/imagens/produtos/vestido-elise.jpg\"]",
+        "slug": "vestido-elise",
+        "blackFriday": false,
     },
 
     {
@@ -5376,7 +6343,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5388,7 +6355,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 66,
-        "imagem": "assets/imagens/produtos/saia-rose.png"
+        "imagem": "assets/imagens/produtos/saia-rose.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Rose\",\"assets/imagens/produtos/saia-rose.png\"]",
+        "slug": "saia-rose",
+        "blackFriday": false,
     },
 
     {
@@ -5399,7 +6369,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5410,7 +6380,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 67,
-        "imagem": "assets/imagens/produtos/saia-marly.png"
+        "imagem": "assets/imagens/produtos/saia-marly.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Marly\",\"assets/imagens/produtos/saia-marly.png\"]",
+        "slug": "saia-marly",
+        "blackFriday": false,
     },
 
     {
@@ -5421,7 +6394,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5432,7 +6405,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 68,
-        "imagem": "assets/imagens/produtos/blusa-livia.png"
+        "imagem": "assets/imagens/produtos/blusa-livia.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Livia\",\"assets/imagens/produtos/blusa-livia.png\"]",
+        "slug": "blusa-livia",
+        "blackFriday": false,
     },
 
     {
@@ -5443,7 +6419,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5455,7 +6431,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 69,
-        "imagem": "assets/imagens/produtos/saia-melinda.png"
+        "imagem": "assets/imagens/produtos/saia-melinda.png",
+        "identityKey": "codigo:01064",
+        "slug": "saia-melinda",
+        "blackFriday": false,
     },
 
     {
@@ -5466,7 +6445,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 436.81,
-        "precoBlackFriday": 371.29,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5477,7 +6456,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 70,
-        "imagem": "assets/imagens/produtos/vestido-lucila.jpg"
+        "imagem": "assets/imagens/produtos/vestido-lucila.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Lucila\",\"assets/imagens/produtos/vestido-lucila.jpg\"]",
+        "slug": "vestido-lucila",
+        "blackFriday": false,
     },
 
     {
@@ -5488,7 +6470,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 284.81,
-        "precoBlackFriday": 242.09,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5501,7 +6483,9 @@ let produtos = [
         "ordemCatalogo": 10,
         "imagem": "assets/imagens/produtos/saia-lucia.png",
         "blackFriday": false,
-        "descricao": "Com zíper. Com botão funcional. Com bolsos. Tecido alfaiataria marrant"
+        "descricao": "Com zíper. Com botão funcional. Com bolsos. Tecido alfaiataria marrant",
+        "identityKey": "produto:[\"Saias\",\"Saia Lúcia\",\"assets/imagens/produtos/saia-lucia.png\"]",
+        "slug": "saia-lucia",
     },
 
     {
@@ -5512,7 +6496,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5522,7 +6506,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 72,
-        "imagem": "assets/imagens/produtos/vestido-mariah.jpg"
+        "imagem": "assets/imagens/produtos/vestido-mariah.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Mariah\",\"assets/imagens/produtos/vestido-mariah.jpg\"]",
+        "slug": "vestido-mariah",
+        "blackFriday": false,
     },
 
     {
@@ -5533,7 +6520,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5544,7 +6531,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 73,
-        "imagem": "assets/imagens/produtos/vestido-cleo.jpg"
+        "imagem": "assets/imagens/produtos/vestido-cleo.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Cleo\",\"assets/imagens/produtos/vestido-cleo.jpg\"]",
+        "slug": "vestido-cleo",
+        "blackFriday": false,
     },
 
     {
@@ -5555,7 +6545,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5566,7 +6556,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 74,
-        "imagem": "assets/imagens/produtos/vestido-camila.jpg"
+        "imagem": "assets/imagens/produtos/vestido-camila.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Camila\",\"assets/imagens/produtos/vestido-camila.jpg\"]",
+        "slug": "vestido-camila",
+        "blackFriday": false,
     },
 
     {
@@ -5577,7 +6570,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5588,7 +6581,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 75,
-        "imagem": "assets/imagens/produtos/vestido-elen.jpg"
+        "imagem": "assets/imagens/produtos/vestido-elen.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Elen\",\"assets/imagens/produtos/vestido-elen.jpg\"]",
+        "slug": "vestido-elen",
+        "blackFriday": false,
     },
 
     {
@@ -5599,7 +6595,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5609,7 +6605,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 76,
-        "imagem": "assets/imagens/produtos/vestido-kesia.jpg"
+        "imagem": "assets/imagens/produtos/vestido-kesia.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Késia\",\"assets/imagens/produtos/vestido-kesia.jpg\"]",
+        "slug": "vestido-kesia",
+        "blackFriday": false,
     },
 
     {
@@ -5620,7 +6619,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5631,7 +6630,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 77,
-        "imagem": "assets/imagens/produtos/saia-vania.png"
+        "imagem": "assets/imagens/produtos/saia-vania.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Vania\",\"assets/imagens/produtos/saia-vania.png\"]",
+        "slug": "saia-vania",
+        "blackFriday": false,
     },
 
     {
@@ -5642,7 +6644,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5653,7 +6655,10 @@ let produtos = [
         "novidade": false,
         "ordemCatalogo": 78,
         descricao: "Botões funcionais Tecido tweed de malha crepe pele de pêssego nas mangas e na gola",
-        "imagem": "assets/imagens/produtos/vestido-luana.jpg"
+        "imagem": "assets/imagens/produtos/vestido-luana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Luana\",\"assets/imagens/produtos/vestido-luana.jpg\"]",
+        "slug": "vestido-luana",
+        "blackFriday": false,
     },
 
     {
@@ -5664,7 +6669,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G",
@@ -5673,7 +6678,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 79,
-        "imagem": "assets/imagens/produtos/blusa-alice.png"
+        "imagem": "assets/imagens/produtos/blusa-alice.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Alice\",\"assets/imagens/produtos/blusa-alice.png\"]",
+        "slug": "blusa-alice",
+        "blackFriday": false,
     },
 
     {
@@ -5684,7 +6692,7 @@ let produtos = [
         "categoria": "Outros",
         "preco": null,
         "precoRegular": 208.81,
-        "precoBlackFriday": 177.49,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G"
@@ -5692,7 +6700,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 80,
-        "imagem": "assets/imagens/produtos/body-leticia.png"
+        "imagem": "assets/imagens/produtos/body-leticia.png",
+        "identityKey": "produto:[\"Outros\",\"Body Leticia\",\"assets/imagens/produtos/body-leticia.png\"]",
+        "slug": "body-leticia",
+        "blackFriday": false,
     },
 
     {
@@ -5703,7 +6714,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5712,7 +6723,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 81,
-        "imagem": "assets/imagens/produtos/conjunto-dara.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-dara.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Dara\",\"assets/imagens/produtos/conjunto-dara.jpg\"]",
+        "slug": "conjunto-dara",
+        "blackFriday": false,
     },
 
     {
@@ -5723,7 +6737,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 379.81,
-        "precoBlackFriday": 322.84,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5733,7 +6747,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 82,
-        "imagem": "assets/imagens/produtos/vestido-eliete.jpg"
+        "imagem": "assets/imagens/produtos/vestido-eliete.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Eliete\",\"assets/imagens/produtos/vestido-eliete.jpg\"]",
+        "slug": "vestido-eliete",
+        "blackFriday": false,
     },
 
     {
@@ -5744,7 +6761,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -5754,7 +6771,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 83,
-        "imagem": "assets/imagens/produtos/saia-julia.jpg"
+        "imagem": "assets/imagens/produtos/saia-julia.jpg",
+        "identityKey": "produto:[\"Saias\",\"Saia Júlia\",\"assets/imagens/produtos/saia-julia.jpg\"]",
+        "slug": "saia-julia",
+        "blackFriday": false,
     },
 
     {
@@ -5765,7 +6785,7 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 474.81,
-        "precoBlackFriday": 403.59,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P"
@@ -5774,7 +6794,10 @@ let produtos = [
         "novidade": false,
         "ordemCatalogo": 84,
         descricao: "Casaco com botões funcionais / detalhes em fita de veludo / laço removível Saia com zíper Tecido tweed de malha",
-        "imagem": "assets/imagens/produtos/conjunto-marisa.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-marisa.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Marisa\",\"assets/imagens/produtos/conjunto-marisa.jpg\"]",
+        "slug": "conjunto-marisa",
+        "blackFriday": false,
     },
 
     {
@@ -5785,14 +6808,17 @@ let produtos = [
         "categoria": "Camisas",
         "preco": null,
         "precoRegular": 246.81,
-        "precoBlackFriday": 209.79,
+        "precoBlackFriday": null,
         "tamanhos": [
             "EXG"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 85,
-        "imagem": "assets/imagens/produtos/camisa-cleo.jpg"
+        "imagem": "assets/imagens/produtos/camisa-cleo.jpg",
+        "identityKey": "produto:[\"Camisas\",\"Camisa Cléo\",\"assets/imagens/produtos/camisa-cleo.jpg\"]",
+        "slug": "camisa-cleo",
+        "blackFriday": false,
     },
 
     {
@@ -5803,7 +6829,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5814,7 +6840,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 86,
-        "imagem": "assets/imagens/produtos/blusa-amanda.png"
+        "imagem": "assets/imagens/produtos/blusa-amanda.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Amanda\",\"assets/imagens/produtos/blusa-amanda.png\"]",
+        "slug": "blusa-amanda",
+        "blackFriday": false,
     },
 
     {
@@ -5825,7 +6854,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5836,7 +6865,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 87,
-        "imagem": "assets/imagens/produtos/blusa-fiorella.png"
+        "imagem": "assets/imagens/produtos/blusa-fiorella.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Fiorella\",\"assets/imagens/produtos/blusa-fiorella.png\"]",
+        "slug": "blusa-fiorella",
+        "blackFriday": false,
     },
 
     {
@@ -5847,7 +6879,7 @@ let produtos = [
         "categoria": "Blazers",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5857,7 +6889,11 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 88,
-        "imagem": "assets/imagens/produtos/blazer-joyce.png"
+        "imagem": "assets/imagens/produtos/blazer-joyce.png",
+        "identityKey": "produto:[\"Blazers\",\"Blazer Joyce\",\"assets/imagens/produtos/blazer-joyce.png\"]",
+        "slug": "blazer-joyce",
+        "variantGroup": "visual-adcc987657cb9412",
+        "blackFriday": false,
     },
 
     {
@@ -5868,14 +6904,17 @@ let produtos = [
         "categoria": "Conjuntos",
         "preco": null,
         "precoRegular": 417.81,
-        "precoBlackFriday": 355.14,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 89,
-        "imagem": "assets/imagens/produtos/conjunto-raquel.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-raquel.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Raquel\",\"assets/imagens/produtos/conjunto-raquel.jpg\"]",
+        "slug": "conjunto-raquel",
+        "blackFriday": false,
     },
 
     {
@@ -5886,7 +6925,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5896,7 +6935,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 90,
-        "imagem": "assets/imagens/produtos/blusa-clarice.png"
+        "imagem": "assets/imagens/produtos/blusa-clarice.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Clarice\",\"assets/imagens/produtos/blusa-clarice.png\"]",
+        "slug": "blusa-clarice",
+        "blackFriday": false,
     },
 
     {
@@ -5907,7 +6949,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 246.81,
-        "precoBlackFriday": 209.79,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5918,7 +6960,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 91,
-        "imagem": "assets/imagens/produtos/saia-sabrina.png"
+        "imagem": "assets/imagens/produtos/saia-sabrina.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Sabrina\",\"assets/imagens/produtos/saia-sabrina.png\"]",
+        "slug": "saia-sabrina",
+        "blackFriday": false,
     },
 
     {
@@ -5929,14 +6974,17 @@ let produtos = [
         "categoria": "Camisas",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 92,
-        "imagem": "assets/imagens/produtos/camisa-aline.jpg"
+        "imagem": "assets/imagens/produtos/camisa-aline.jpg",
+        "identityKey": "produto:[\"Camisas\",\"Camisa Aline\",\"assets/imagens/produtos/camisa-aline.jpg\"]",
+        "slug": "camisa-aline",
+        "blackFriday": false,
     },
 
     {
@@ -5947,7 +6995,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 303.81,
-        "precoBlackFriday": 258.24,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G",
@@ -5956,7 +7004,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 93,
-        "imagem": "assets/imagens/produtos/vestido-marieta.jpg"
+        "imagem": "assets/imagens/produtos/vestido-marieta.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Marieta\",\"assets/imagens/produtos/vestido-marieta.jpg\"]",
+        "slug": "vestido-marieta",
+        "blackFriday": false,
     },
 
     {
@@ -5967,7 +7018,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -5978,7 +7029,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 94,
-        "imagem": "assets/imagens/produtos/blusa-angela.png"
+        "imagem": "assets/imagens/produtos/blusa-angela.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Angela\",\"assets/imagens/produtos/blusa-angela.png\"]",
+        "slug": "blusa-angela",
+        "blackFriday": false,
     },
 
     {
@@ -5989,14 +7043,17 @@ let produtos = [
         "categoria": "Camisas",
         "preco": null,
         "precoRegular": 246.81,
-        "precoBlackFriday": 209.79,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 95,
-        "imagem": "assets/imagens/produtos/camisa-marly.png"
+        "imagem": "assets/imagens/produtos/camisa-marly.png",
+        "identityKey": "produto:[\"Camisas\",\"Camisa Marly\",\"assets/imagens/produtos/camisa-marly.png\"]",
+        "slug": "camisa-marly",
+        "blackFriday": false,
     },
 
     {
@@ -6007,7 +7064,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 246.81,
-        "precoBlackFriday": 209.79,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6017,7 +7074,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 96,
-        "imagem": "assets/imagens/produtos/saia-renata.png"
+        "imagem": "assets/imagens/produtos/saia-renata.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Renata\",\"assets/imagens/produtos/saia-renata.png\"]",
+        "slug": "saia-renata",
+        "blackFriday": false,
     },
 
     {
@@ -6028,7 +7088,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "52",
             "54"
@@ -6036,7 +7096,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 97,
-        "imagem": "assets/imagens/produtos/blusa-regina.png"
+        "imagem": "assets/imagens/produtos/blusa-regina.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Regina\",\"assets/imagens/produtos/blusa-regina.png\"]",
+        "slug": "blusa-regina",
+        "blackFriday": false,
     },
 
     {
@@ -6047,7 +7110,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G",
@@ -6057,7 +7120,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 98,
-        "imagem": "assets/imagens/produtos/blusa-thais.png"
+        "imagem": "assets/imagens/produtos/blusa-thais.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Thaís\",\"assets/imagens/produtos/blusa-thais.png\"]",
+        "slug": "blusa-thais",
+        "blackFriday": false,
     },
 
     {
@@ -6068,7 +7134,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP",
             "P",
@@ -6079,7 +7145,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 99,
-        "imagem": "assets/imagens/produtos/blusa-daniela.png"
+        "imagem": "assets/imagens/produtos/blusa-daniela.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Daniela\",\"assets/imagens/produtos/blusa-daniela.png\"]",
+        "slug": "blusa-daniela",
+        "blackFriday": false,
     },
 
     {
@@ -6090,7 +7159,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 161.31,
-        "precoBlackFriday": 137.11,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G"
@@ -6098,7 +7167,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 100,
-        "imagem": "assets/imagens/produtos/blusa-olivia.png"
+        "imagem": "assets/imagens/produtos/blusa-olivia.png",
+        "identityKey": "codigo:01220",
+        "slug": "blusa-olivia",
+        "blackFriday": false,
     },
 
     {
@@ -6109,14 +7181,17 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "50"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 101,
-        "imagem": "assets/imagens/produtos/blusa-olivia-01012.png"
+        "imagem": "assets/imagens/produtos/blusa-olivia-01012.png",
+        "identityKey": "codigo:01012",
+        "slug": "blusa-olivia-2",
+        "blackFriday": false,
     },
 
     {
@@ -6127,7 +7202,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "G",
             "EXG"
@@ -6135,7 +7210,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 102,
-        "imagem": "assets/imagens/produtos/saia-ana.png"
+        "imagem": "assets/imagens/produtos/saia-ana.png",
+        "identityKey": "codigo:00577",
+        "slug": "saia-ana",
+        "blackFriday": false,
     },
 
     {
@@ -6146,7 +7224,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "48",
             "50",
@@ -6156,7 +7234,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 103,
-        "imagem": "assets/imagens/produtos/blusa-bianca.png"
+        "imagem": "assets/imagens/produtos/blusa-bianca.png",
+        "identityKey": "produto:[\"Blusas\",\"Blusa Bianca\",\"assets/imagens/produtos/blusa-bianca.png\"]",
+        "slug": "blusa-bianca",
+        "blackFriday": false,
     },
 
     {
@@ -6167,7 +7248,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 104.31,
-        "precoBlackFriday": 88.66,
+        "precoBlackFriday": null,
         "tamanhos": [
             "50",
             "52",
@@ -6176,7 +7257,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 104,
-        "imagem": "assets/imagens/produtos/saia-karol-plus.png"
+        "imagem": "assets/imagens/produtos/saia-karol-plus.png",
+        "identityKey": "codigo:00507",
+        "slug": "saia-karol-plus",
+        "blackFriday": false,
     },
 
     {
@@ -6187,7 +7271,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 455.81,
-        "precoBlackFriday": 387.44,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6199,7 +7283,10 @@ let produtos = [
         "novidade": false,
         "ordemCatalogo": 105,
         descricao: "Detalhes em gripir / lastex nas costas Tecido chiffon bordado",
-        "imagem": "assets/imagens/produtos/vestido-rejane.jpg"
+        "imagem": "assets/imagens/produtos/vestido-rejane.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Rejane\",\"assets/imagens/produtos/vestido-rejane.jpg\"]",
+        "slug": "vestido-rejane",
+        "blackFriday": false,
     },
 
     {
@@ -6210,7 +7297,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6219,7 +7306,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 106,
-        "imagem": "assets/imagens/produtos/blusa-eliz.png"
+        "imagem": "assets/imagens/produtos/blusa-eliz.png",
+        "identityKey": "codigo:01273",
+        "slug": "blusa-eliz",
+        "blackFriday": false,
     },
 
     {
@@ -6230,7 +7320,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6241,7 +7331,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 107,
-        "imagem": "assets/imagens/produtos/saia-stela.png"
+        "imagem": "assets/imagens/produtos/saia-stela.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Stela\",\"assets/imagens/produtos/saia-stela.png\"]",
+        "slug": "saia-stela",
+        "blackFriday": false,
     },
 
     {
@@ -6252,7 +7345,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6263,7 +7356,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 108,
-        "imagem": "assets/imagens/produtos/vestido-bianca.jpg"
+        "imagem": "assets/imagens/produtos/vestido-bianca.jpg",
+        "identityKey": "codigo:01260",
+        "slug": "vestido-bianca",
+        "blackFriday": false,
     },
 
     {
@@ -6274,7 +7370,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 436.81,
-        "precoBlackFriday": 371.29,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6285,7 +7381,10 @@ let produtos = [
         "novidade": false,
         "ordemCatalogo": 109,
         descricao: "com zíper / botões não funcionais Tecido tricoline",
-        "imagem": "assets/imagens/produtos/vestido-debora.jpg"
+        "imagem": "assets/imagens/produtos/vestido-debora.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Débora\",\"assets/imagens/produtos/vestido-debora.jpg\"]",
+        "slug": "vestido-debora",
+        "blackFriday": false,
     },
 
     {
@@ -6296,7 +7395,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6307,7 +7406,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 110,
-        "imagem": "assets/imagens/produtos/saia-rosane.png"
+        "imagem": "assets/imagens/produtos/saia-rosane.png",
+        "identityKey": "codigo:00436",
+        "slug": "saia-rosane",
+        "blackFriday": false,
     },
 
     {
@@ -6318,7 +7420,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "48",
             "50",
@@ -6328,7 +7430,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 111,
-        "imagem": "assets/imagens/produtos/blusa-karol.png"
+        "imagem": "assets/imagens/produtos/blusa-karol.png",
+        "identityKey": "codigo:01253",
+        "slug": "blusa-karol",
+        "blackFriday": false,
     },
 
     {
@@ -6339,7 +7444,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 227.81,
-        "precoBlackFriday": 193.64,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6349,7 +7454,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 112,
-        "imagem": "assets/imagens/produtos/saia-ludmila.png"
+        "imagem": "assets/imagens/produtos/saia-ludmila.png",
+        "identityKey": "codigo:01117",
+        "slug": "saia-ludmila",
+        "blackFriday": false,
     },
 
     {
@@ -6360,7 +7468,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG",
             "EXG"
@@ -6368,7 +7476,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 113,
-        "imagem": "assets/imagens/produtos/saia-jane.png"
+        "imagem": "assets/imagens/produtos/saia-jane.png",
+        "identityKey": "codigo:01374",
+        "slug": "saia-jane",
+        "blackFriday": false,
     },
 
     {
@@ -6379,7 +7490,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 87.21,
-        "precoBlackFriday": 74.13,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6388,7 +7499,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 114,
-        "imagem": "assets/imagens/produtos/saia-janaina.png"
+        "imagem": "assets/imagens/produtos/saia-janaina.png",
+        "identityKey": "codigo:00646",
+        "slug": "saia-janaina",
+        "blackFriday": false,
     },
 
     {
@@ -6399,14 +7513,17 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 130.91,
-        "precoBlackFriday": 111.27,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 115,
-        "imagem": "assets/imagens/produtos/saia-janaina.jpg"
+        "imagem": "assets/imagens/produtos/saia-janaina.jpg",
+        "identityKey": "codigo:00493",
+        "slug": "saia-janaina-2",
+        "blackFriday": false,
     },
 
     {
@@ -6417,7 +7534,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6428,7 +7545,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 116,
-        "imagem": "assets/imagens/produtos/blusa-marisa.png"
+        "imagem": "assets/imagens/produtos/blusa-marisa.png",
+        "identityKey": "codigo:01346",
+        "slug": "blusa-marisa",
+        "blackFriday": false,
     },
 
     {
@@ -6439,7 +7559,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6449,7 +7569,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 117,
-        "imagem": "assets/imagens/produtos/vestido-damares.jpg"
+        "imagem": "assets/imagens/produtos/vestido-damares.jpg",
+        "identityKey": "codigo:01128",
+        "slug": "vestido-damares",
+        "blackFriday": false,
     },
 
     {
@@ -6460,7 +7583,7 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M",
@@ -6469,7 +7592,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 118,
-        "imagem": "assets/imagens/produtos/vestido-elizete.jpg"
+        "imagem": "assets/imagens/produtos/vestido-elizete.jpg",
+        "identityKey": "codigo:01263",
+        "slug": "vestido-elizete",
+        "blackFriday": false,
     },
 
     {
@@ -6480,7 +7606,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 207.1,
-        "precoBlackFriday": 176.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M"
@@ -6488,7 +7614,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 119,
-        "imagem": "assets/imagens/produtos/blusa-luna.png"
+        "imagem": "assets/imagens/produtos/blusa-luna.png",
+        "identityKey": "codigo:01111",
+        "slug": "blusa-luna",
+        "blackFriday": false,
     },
 
     {
@@ -6499,14 +7628,17 @@ let produtos = [
         "categoria": "Vestidos",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "GG"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 120,
-        "imagem": "assets/imagens/produtos/vestido-rafaela.jpg"
+        "imagem": "assets/imagens/produtos/vestido-rafaela.jpg",
+        "identityKey": "codigo:00432",
+        "slug": "vestido-rafaela",
+        "blackFriday": false,
     },
 
     {
@@ -6517,7 +7649,7 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "P",
             "M"
@@ -6525,7 +7657,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 121,
-        "imagem": "assets/imagens/produtos/blusa-katia.png"
+        "imagem": "assets/imagens/produtos/blusa-katia.png",
+        "identityKey": "codigo:01073",
+        "slug": "blusa-katia",
+        "blackFriday": false,
     },
 
     {
@@ -6536,14 +7671,17 @@ let produtos = [
         "categoria": "Blusas",
         "preco": null,
         "precoRegular": 151.81,
-        "precoBlackFriday": 129.04,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 122,
-        "imagem": "assets/imagens/produtos/blusa-mel.jpg"
+        "imagem": "assets/imagens/produtos/blusa-mel.jpg",
+        "identityKey": "codigo:00019",
+        "slug": "blusa-mel",
+        "blackFriday": false,
     },
 
     {
@@ -6554,14 +7692,17 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "PP"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 123,
-        "imagem": "assets/imagens/produtos/saia-mare.jpg"
+        "imagem": "assets/imagens/produtos/saia-mare.jpg",
+        "identityKey": "codigo:00988",
+        "slug": "saia-mare",
+        "blackFriday": false,
     },
 
     {
@@ -6572,7 +7713,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 189.81,
-        "precoBlackFriday": 161.34,
+        "precoBlackFriday": null,
         "tamanhos": [
             "G",
             "GG",
@@ -6581,7 +7722,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 124,
-        "imagem": "assets/imagens/produtos/saia-vanda.jpg"
+        "imagem": "assets/imagens/produtos/saia-vanda.jpg",
+        "identityKey": "codigo:00957",
+        "slug": "saia-vanda",
+        "blackFriday": false,
     },
 
     {
@@ -6592,7 +7736,7 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 246.81,
-        "precoBlackFriday": 209.79,
+        "precoBlackFriday": null,
         "tamanhos": [
             "M",
             "G",
@@ -6602,7 +7746,10 @@ let produtos = [
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 125,
-        "imagem": "assets/imagens/produtos/saia-rebeca.jpg"
+        "imagem": "assets/imagens/produtos/saia-rebeca.jpg",
+        "identityKey": "codigo:01287",
+        "slug": "saia-rebeca",
+        "blackFriday": false,
     },
 
     {
@@ -6613,14 +7760,17 @@ let produtos = [
         "categoria": "Saias",
         "preco": null,
         "precoRegular": 170.81,
-        "precoBlackFriday": 145.19,
+        "precoBlackFriday": null,
         "tamanhos": [
             "EXG"
         ],
         "cores": null,
         "novidade": false,
         "ordemCatalogo": 126,
-        "imagem": "assets/imagens/produtos/saia-cecilia.jpg"
+        "imagem": "assets/imagens/produtos/saia-cecilia.jpg",
+        "identityKey": "codigo:00385",
+        "slug": "saia-cecilia",
+        "blackFriday": false,
     },
     {
         "disponivel": true,
@@ -6642,7 +7792,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 0,
         "descricao": "Com zíper. Tecido alfaiataria marrant",
-        "imagem": "assets/imagens/produtos/vestido-celene.jpg"
+        "imagem": "assets/imagens/produtos/vestido-celene.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Celene\",\"assets/imagens/produtos/vestido-celene.jpg\"]",
+        "slug": "vestido-celene",
     },
 
     {
@@ -6666,7 +7818,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 1,
         "descricao": "Sem zíper. Com lastex na cintura atrás. Tecido chiffon estampado",
-        "imagem": "assets/imagens/produtos/vestido-cleo-magnific.jpg"
+        "imagem": "assets/imagens/produtos/vestido-cleo-magnific.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Cleo\",\"assets/imagens/produtos/vestido-cleo-magnific.jpg\"]",
+        "slug": "vestido-cleo-2",
     },
 
     {
@@ -6689,7 +7843,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 2,
         "descricao": "Com zíper. Tecido crepe pele de pêssego",
-        "imagem": "assets/imagens/produtos/vestido-giovana.jpg"
+        "imagem": "assets/imagens/produtos/vestido-giovana.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Giovana\",\"assets/imagens/produtos/vestido-giovana.jpg\"]",
+        "slug": "vestido-giovana",
     },
 
     {
@@ -6712,7 +7868,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 3,
         "descricao": "Com zíper. Tecido alfaiataria",
-        "imagem": "assets/imagens/produtos/vestido-evelin.jpg"
+        "imagem": "assets/imagens/produtos/vestido-evelin.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Evelin\",\"assets/imagens/produtos/vestido-evelin.jpg\"]",
+        "slug": "vestido-evelin",
     },
 
     {
@@ -6737,7 +7895,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 4,
         "descricao": "Com zíper. Tecido chiffon estampado",
-        "imagem": "assets/imagens/produtos/vestido-geisa.jpg"
+        "imagem": "assets/imagens/produtos/vestido-geisa.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Geisa\",\"assets/imagens/produtos/vestido-geisa.jpg\"]",
+        "slug": "vestido-geisa",
     },
 
     {
@@ -6762,7 +7922,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 6,
         "descricao": "Com zíper. Com detalhes em gripir. Tecido sedinha estampada",
-        "imagem": "assets/imagens/produtos/vestido-clara-magnific.jpg"
+        "imagem": "assets/imagens/produtos/vestido-clara-magnific.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Clara\",\"assets/imagens/produtos/vestido-clara-magnific.jpg\"]",
+        "slug": "vestido-clara-2",
     },
 
     {
@@ -6786,7 +7948,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 7,
         "descricao": "Sem zíper. Com faixa. Com gola laço. Tecido chiffon trabalhado",
-        "imagem": "assets/imagens/produtos/vestido-paula.jpg"
+        "imagem": "assets/imagens/produtos/vestido-paula.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Paula\",\"assets/imagens/produtos/vestido-paula.jpg\"]",
+        "slug": "vestido-paula",
     },
 
     {
@@ -6810,7 +7974,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 8,
         "descricao": "Com detalhes em gripir. Com zíper. Tecido lese de algodão",
-        "imagem": "assets/imagens/produtos/vestido-clarita.jpg"
+        "imagem": "assets/imagens/produtos/vestido-clarita.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Clarita\",\"assets/imagens/produtos/vestido-clarita.jpg\"]",
+        "slug": "vestido-clarita",
     },
 
     {
@@ -6834,7 +8000,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 11,
         "descricao": "Com detalhes. Com botões funcionais. Tecido viscose maquinetada",
-        "imagem": "assets/imagens/produtos/camisa-sara.png"
+        "imagem": "assets/imagens/produtos/camisa-sara.png",
+        "identityKey": "produto:[\"Camisas\",\"Camisa Sara\",\"assets/imagens/produtos/camisa-sara.png\"]",
+        "slug": "camisa-sara",
     },
 
     {
@@ -6858,7 +8026,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 12,
         "descricao": "Com lastex na cintura atrás. Sem zíper. Com detalhes em gripir. Tecido alfaiataria",
-        "imagem": "assets/imagens/produtos/saia-joana-magnific.png"
+        "imagem": "assets/imagens/produtos/saia-joana-magnific.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Joana\",\"assets/imagens/produtos/saia-joana-magnific.png\"]",
+        "slug": "saia-joana-2",
     },
 
     {
@@ -6882,7 +8052,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": 13,
         "descricao": "Com botões funcionais. Manga longa. Tecido renda",
-        "imagem": "assets/imagens/produtos/camisa-lorena.png"
+        "imagem": "assets/imagens/produtos/camisa-lorena.png",
+        "identityKey": "produto:[\"Camisas\",\"Camisa Lorena\",\"assets/imagens/produtos/camisa-lorena.png\"]",
+        "slug": "camisa-lorena",
     },
 
     {
@@ -6905,7 +8077,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -12,
         "descricao": "Sem zíper. Com lastex. Tecido chiffon trabalhado",
-        "imagem": "assets/imagens/produtos/vestido-roberta-6a3c9ea45892.jpg"
+        "imagem": "assets/imagens/produtos/vestido-roberta-6a3c9ea45892.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Roberta\",\"assets/imagens/produtos/vestido-roberta-6a3c9ea45892.jpg\"]",
+        "slug": "vestido-roberta-2",
     },
 
     {
@@ -6929,7 +8103,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -11,
         "descricao": "Com zíper. Tecido tule de renda",
-        "imagem": "assets/imagens/produtos/vestido-isabel-7139e3962f61.jpg"
+        "imagem": "assets/imagens/produtos/vestido-isabel-7139e3962f61.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Isabel\",\"assets/imagens/produtos/vestido-isabel-7139e3962f61.jpg\"]",
+        "slug": "vestido-isabel",
     },
 
     {
@@ -6953,7 +8129,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -10,
         "descricao": "Sem zíper. Tecido malha premium",
-        "imagem": "assets/imagens/produtos/vestido-yasmim-f53f0580eb1f.jpg"
+        "imagem": "assets/imagens/produtos/vestido-yasmim-f53f0580eb1f.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Yasmim\",\"assets/imagens/produtos/vestido-yasmim-f53f0580eb1f.jpg\"]",
+        "slug": "vestido-yasmim",
     },
 
     {
@@ -6977,7 +8155,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -9,
         "descricao": "Sem zíper. Com elástico na cintura. Com faixa. Tecido viscose com fios de lurex",
-        "imagem": "assets/imagens/produtos/vestido-mariah-ceb9d8a7061d.jpg"
+        "imagem": "assets/imagens/produtos/vestido-mariah-ceb9d8a7061d.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Mariah\",\"assets/imagens/produtos/vestido-mariah-ceb9d8a7061d.jpg\"]",
+        "slug": "vestido-mariah-2",
     },
 
     {
@@ -7001,7 +8181,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -8,
         "descricao": "Com zíper. Com lastex no ombro. Com botões não funcionais. Com bordado. Tecido crepe pele de pêssego",
-        "imagem": "assets/imagens/produtos/vestido-tina-4be54d33fb52.jpg"
+        "imagem": "assets/imagens/produtos/vestido-tina-4be54d33fb52.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Tina\",\"assets/imagens/produtos/vestido-tina-4be54d33fb52.jpg\"]",
+        "slug": "vestido-tina",
     },
 
     {
@@ -7025,7 +8207,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -7,
         "descricao": "Sem zíper. Com detalhes em gripir. Tecido chiffon estampado",
-        "imagem": "assets/imagens/produtos/vestido-fernanda-7fa1badc301a.jpg"
+        "imagem": "assets/imagens/produtos/vestido-fernanda-7fa1badc301a.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Fernanda\",\"assets/imagens/produtos/vestido-fernanda-7fa1badc301a.jpg\"]",
+        "slug": "vestido-fernanda-2",
     },
 
     {
@@ -7049,7 +8233,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -6,
         "descricao": "Sem zíper. Com lastex na cintura. Tecido jeans",
-        "imagem": "assets/imagens/produtos/vestido-amanda-e87c9361cfaf.jpg"
+        "imagem": "assets/imagens/produtos/vestido-amanda-e87c9361cfaf.jpg",
+        "identityKey": "produto:[\"Vestidos\",\"Vestido Amanda\",\"assets/imagens/produtos/vestido-amanda-e87c9361cfaf.jpg\"]",
+        "slug": "vestido-amanda",
     },
 
     {
@@ -7073,7 +8259,10 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -5,
         "descricao": "Blusa. Com botões funcionais. Com elástico na cintura. Saia. Com zíper. Tecido alfaiataria marrant",
-        "imagem": "assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg\"]",
+        "slug": "conjunto-pamela-2",
+        "variantGroup": "visual-509ca5c6e2924599",
     },
 
     {
@@ -7097,7 +8286,10 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -4,
         "descricao": "Blusa. Manga curta. Saia. Sem zíper. Com elástico. Tecido viscolycra premium",
-        "imagem": "assets/imagens/produtos/conjunto-mikaelly-6c6fd8ab173b.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-mikaelly-6c6fd8ab173b.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Mikaelly\",\"assets/imagens/produtos/conjunto-mikaelly-6c6fd8ab173b.jpg\"]",
+        "slug": "conjunto-mikaelly",
+        "variantGroup": "visual-ea7691030767cdd4",
     },
 
     {
@@ -7121,7 +8313,9 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -3,
         "descricao": "Sem zíper. Com elástico na cintura. Tecido malha premium",
-        "imagem": "assets/imagens/produtos/conjunto-dafne-231ab4b2a2e7.jpg"
+        "imagem": "assets/imagens/produtos/conjunto-dafne-231ab4b2a2e7.jpg",
+        "identityKey": "produto:[\"Conjuntos\",\"Conjunto Dafne\",\"assets/imagens/produtos/conjunto-dafne-231ab4b2a2e7.jpg\"]",
+        "slug": "conjunto-dafne",
     },
 
     {
@@ -7145,16 +8339,195 @@ let produtos = [
         "blackFriday": false,
         "ordemCatalogo": -1,
         "descricao": "Com zíper. Tecido renda chenille com elastano",
-        "imagem": "assets/imagens/produtos/saia-rafaela-65c7afbfd293.png"
+        "imagem": "assets/imagens/produtos/saia-rafaela-65c7afbfd293.png",
+        "identityKey": "produto:[\"Saias\",\"Saia Rafaela\",\"assets/imagens/produtos/saia-rafaela-65c7afbfd293.png\"]",
+        "slug": "saia-rafaela",
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Conjunto Pamela",
+        "identityKey": "variante:529f5b4c055f2c789b7c7071",
+        "slug": "conjunto-pamela-3",
+        "variantGroup": "visual-509ca5c6e2924599",
+        "codigoFornecedor": null,
+        "categoria": "Conjuntos",
+        "preco": null,
+        "precoRegular": 455.81,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+        ],
+        "cores": null,
+        "novidade": true,
+        "blackFriday": false,
+        "ordemCatalogo": -5,
+        "descricao": "Blusa. Com botões funcionais. Com elástico na cintura. Saia. Com zíper. Tecido alfaiataria marrant",
+        "imagem": "assets/imagens/produtos/conjunto-pamela-fe5a78811989.jpg"
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Conjunto Mikaelly",
+        "identityKey": "variante:569d31ca5ccd6d51d888c379",
+        "slug": "conjunto-mikaelly-2",
+        "variantGroup": "visual-ea7691030767cdd4",
+        "codigoFornecedor": null,
+        "categoria": "Conjuntos",
+        "preco": null,
+        "precoRegular": 303.81,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+        ],
+        "cores": null,
+        "novidade": true,
+        "blackFriday": false,
+        "ordemCatalogo": -4,
+        "descricao": "Blusa. Manga curta. Saia. Sem zíper. Com elástico. Tecido viscolycra premium",
+        "imagem": "assets/imagens/produtos/conjunto-mikaelly-7d3a2790d0b0.jpg"
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Conjunto Tamy",
+        "identityKey": "variante:e0e09d09c2a06059529e128e",
+        "slug": "conjunto-tamy-2",
+        "variantGroup": "visual-6bc211b24ccbac8a",
+        "codigoFornecedor": null,
+        "categoria": "Conjuntos",
+        "preco": null,
+        "precoRegular": 315.21,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "EXG"
+        ],
+        "cores": null,
+        "novidade": false,
+        "blackFriday": false,
+        "descricao": "Blusa c/ zíper funcional. Saia S/ zíperC/ elástico C/ bolsos. C/ detalhe em amarração no cos. Tecido malha premium",
+        "imagem": "assets/imagens/produtos/conjunto-tamy-45d1fb5857f2.jpg"
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Blazer Joyce",
+        "identityKey": "variante:127ddd4580021733b648f652",
+        "slug": "blazer-joyce-2",
+        "variantGroup": "visual-adcc987657cb9412",
+        "codigoFornecedor": null,
+        "categoria": "Blazers",
+        "preco": null,
+        "precoRegular": 303.81,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "P",
+            "M",
+            "48",
+            "50"
+        ],
+        "cores": null,
+        "novidade": false,
+        "blackFriday": false,
+        "descricao": "Botões funcionais. Tecido malha montaria",
+        "imagem": "assets/imagens/produtos/blazer-joyce-2ee7cbfc205c.png"
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Blazer Joyce",
+        "identityKey": "variante:3e6c1b2e94bf065818bcbc2a",
+        "slug": "blazer-joyce-3",
+        "variantGroup": "visual-adcc987657cb9412",
+        "codigoFornecedor": null,
+        "categoria": "Blazers",
+        "preco": null,
+        "precoRegular": 303.81,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "P",
+            "M",
+            "GG"
+        ],
+        "cores": null,
+        "novidade": false,
+        "blackFriday": false,
+        "descricao": "Botões funcionais. Tecido malha montaria",
+        "imagem": "assets/imagens/produtos/blazer-joyce-5c9d46b6dc61.jpg"
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Conjunto Mayara",
+        "identityKey": "variante:d1e400d2b33af48d7ef61a86",
+        "slug": "conjunto-mayara-2",
+        "variantGroup": "visual-740f15548e9d123d",
+        "codigoFornecedor": null,
+        "categoria": "Conjuntos",
+        "preco": null,
+        "precoRegular": 436.81,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "P",
+            "M",
+            "EXG"
+        ],
+        "cores": null,
+        "novidade": false,
+        "blackFriday": false,
+        "descricao": "Camisa Manga curta C/ botões funcionais. C/ detalhes em amarração. Tecido crepe pele de pêssego. Saia C/ zíper Tecido alfaiataria",
+        "imagem": "assets/imagens/produtos/conjunto-mayara-3aa7f0daf0a9.jpg"
+    },
+
+    {
+        "disponivel": true,
+        "entregaRapida": false,
+        "nome": "Conjunto Laura",
+        "identityKey": "variante:4128d5b3f9d0d5ed9fb7dfce",
+        "slug": "conjunto-laura-2",
+        "variantGroup": "visual-99950960cfe6f397",
+        "codigoFornecedor": null,
+        "categoria": "Conjuntos",
+        "preco": null,
+        "precoRegular": 455.81,
+        "precoBlackFriday": null,
+        "tamanhos": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+        ],
+        "cores": null,
+        "novidade": false,
+        "blackFriday": false,
+        "descricao": "Cropped C/ botões funcionais. Saia C/ zíper Tecido Jeans",
+        "imagem": "assets/imagens/produtos/conjunto-laura-ff4726abce69.jpg"
     },
 ]
+
+// Somente IDs e links retirados do catálogo; os dados de restauração ficam no histórico.
+let produtosArquivados = []
 
 /* 02. Configuração, índices e referências do DOM */
 
 const WHATSAPP_NUMBER = '5511927322981'
 const produtosPorLote = 24
 const limiteRecentes = 8
-const campanhaBlackFriday = {ativa: true, desconto: 15}
+const campanhaBlackFriday = {ativa: false, desconto: 15}
 const categoriasDisponiveis = [...new Set(produtos.map(produto => produto.categoria))]
 const tamanhosDisponiveis = [...new Set(produtos.flatMap(produto => produto.tamanhos || []))].sort(ordenarTamanhos)
 const contagemCodigos = new Map()
@@ -7195,6 +8568,7 @@ let focoDetalhe
 /* 04. Utilidades, identidade e armazenamento local */
 
 function identificarProduto(produto) {
+    if(typeof produto.identityKey === 'string' && produto.identityKey.trim()) return produto.identityKey
     if(produto.codigoFornecedor && contagemCodigos.get(produto.codigoFornecedor) === 1) return 'codigo:' + produto.codigoFornecedor
     return 'produto:' + JSON.stringify([produto.categoria, produto.nome, produto.imagem])
 }
@@ -7855,6 +9229,7 @@ function abrirDetalheProduto(id) {
     document.querySelector('#conteudo-detalhe').replaceChildren(criarCard(produto, true))
     document.querySelector('#conteudo-detalhe .abrir-detalhe').disabled = true
     document.querySelector('#status-detalhe').textContent = ''
+    document.querySelector('#relacionados').hidden = false
     renderizarRelacionados(produto)
     if(!dialogoDetalhe.open) dialogoDetalhe.showModal()
     document.querySelector('#fechar-detalhe').focus()
@@ -7901,11 +9276,40 @@ function renderizarRelacionados(produto) {
 /* 11. Compartilhamento e links públicos */
 
 function slugProduto(produto) {
+    if(typeof produto.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(produto.slug)) return produto.slug
     const base = normalizarTexto(produto.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     const iguais = produtos.filter(p => normalizarTexto(p.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === base)
     const variante = iguais.indexOf(produto)
     // Manter o primeiro link; variantes confirmadas têm link próprio, sem expor códigos internos.
     return variante > 0 ? base + '-' + (variante + 1) : base
+}
+
+function mostrarProdutoArquivado(slug) {
+    if(!produtosArquivados.some(produto => produto.slug === slug)) return false
+    focoDetalhe = botaoAbrirCatalogo
+    document.querySelector('#titulo-detalhe').textContent = 'Produto fora do catálogo'
+    document.querySelector('#status-detalhe').textContent = ''
+    const mensagem = document.createElement('p')
+    mensagem.textContent = 'Este produto não está mais disponível no catálogo.'
+    const voltar = document.createElement('button')
+    voltar.type = 'button'
+    voltar.className = 'botao-principal'
+    voltar.textContent = 'Voltar ao catálogo'
+    voltar.addEventListener('click', () => {
+        dialogoDetalhe.close()
+        const url = new URL(location.href)
+        url.searchParams.delete('produto')
+        url.hash = 'catalogo'
+        history.replaceState(null, '', url)
+        mostrarTodos()
+        campoBusca.focus()
+    })
+    document.querySelector('#conteudo-detalhe').replaceChildren(mensagem, voltar)
+    document.querySelector('#produtos-relacionados').replaceChildren()
+    document.querySelector('#relacionados').hidden = true
+    if(!dialogoDetalhe.open) dialogoDetalhe.showModal()
+    document.querySelector('#fechar-detalhe').focus()
+    return true
 }
 
 function linkProduto(produto) {
@@ -7967,6 +9371,7 @@ function criarMensagem(produto) {
             ` O valor ${valores.promocional !== null ? 'Black Friday (15% OFF)' : 'informado'} é ${moeda(valores.atual)}. Gostaria de consultar a disponibilidade.`
     }
 
+    if(produto.variantGroup) mensagem += '\nProduto escolhido: ' + linkProduto(produto)
     return mensagem
 }
 
@@ -7976,7 +9381,8 @@ function criarMensagemSacola(itens = sacola) {
         const produto = produtosPorId.get(item.id)
         const valores = obterPrecos(produto)
         const preco = valores ? `${valores.promocional !== null ? 'Black Friday: ' : ''}${moeda(valores.atual)} cada; subtotal ${moeda(valores.atual * item.quantidade)}` : 'Consultar preço'
-        return `${item.quantidade}x ${produto.nome} — ${item.tamanho === null ? 'tamanho a consultar' : 'tamanho ' + item.tamanho} — ${preco}`
+        const identificacao = produto.variantGroup ? '\nProduto escolhido: ' + linkProduto(produto) : ''
+        return `${item.quantidade}x ${produto.nome} — ${item.tamanho === null ? 'tamanho a consultar' : 'tamanho ' + item.tamanho} — ${preco}` + identificacao
     })
     const resumo = resumirSacola(itens)
     const total = (resumo.consultar ? 'Subtotal das peças com preço confirmado: ' : 'Total das peças: ') + moeda(resumo.total)
@@ -8025,8 +9431,12 @@ document.querySelector('#filtro-novidades').addEventListener('change', evento =>
     somenteNovidadesAtual = evento.target.checked
     mostrarProdutos()
 })
-document.querySelector('#filtro-black-friday').addEventListener('change', evento => {
-    somenteBlackFridayAtual = evento.target.checked
+const filtroBlackFriday = document.querySelector('#filtro-black-friday')
+filtroBlackFriday.disabled = !campanhaBlackFriday.ativa
+filtroBlackFriday.closest('label').hidden = !campanhaBlackFriday.ativa
+filtroBlackFriday.addEventListener('change', evento => {
+    somenteBlackFridayAtual = campanhaBlackFriday.ativa && evento.target.checked
+    evento.target.checked = somenteBlackFridayAtual
     mostrarProdutos()
 })
 botaoAbrirCatalogo.addEventListener('click', mostrarTodos)
@@ -8179,7 +9589,7 @@ if(slugSolicitado){
         const card = [...document.querySelectorAll('#produtos-catalogo .produto')].find(card => card.dataset.produto === identificarProduto(produto))
         card?.querySelector('.abrir-detalhe').focus({preventScroll:true})
         abrirDetalheProduto(identificarProduto(produto))
-    }
+    } else mostrarProdutoArquivado(slugSolicitado)
 }
 
 /* 15. Header recolhível em todas as telas */

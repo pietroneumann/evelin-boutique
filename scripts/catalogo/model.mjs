@@ -20,30 +20,68 @@ function literal(node) {
 
 export function readSite(source) {
     const ast = parse(source, {ecmaVersion: 'latest', sourceType: 'script'})
-    const declaration = ast.body.flatMap(n => n.type === 'VariableDeclaration' ? n.declarations : []).find(d => d.id.name === 'produtos')
+    const declarations = ast.body.flatMap(n => n.type === 'VariableDeclaration' ? n.declarations : [])
+    const declaration = declarations.find(d => d.id.name === 'produtos')
+    const archived = declarations.find(d => d.id.name === 'produtosArquivados')
     assert.equal(declaration?.init.type, 'ArrayExpression', 'Array produtos não encontrado.')
-    return {products: literal(declaration.init), array: declaration.init, source}
+    if(archived) assert.equal(archived.init?.type, 'ArrayExpression', 'Índice de arquivados deve ser literal.')
+    return {products: literal(declaration.init), array: declaration.init, archivedProducts:archived ? literal(archived.init) : [], archiveArray:archived?.init || null, source}
 }
 export const readProducts = source => readSite(source).products
 
 export function productId(p, all) {
+    if(typeof p.identityKey === 'string' && p.identityKey.trim()) return p.identityKey
     return p.codigoFornecedor && all.filter(other => other.codigoFornecedor === p.codigoFornecedor).length === 1
         ? 'codigo:' + p.codigoFornecedor
         : 'produto:' + JSON.stringify([p.categoria, p.nome, p.imagem])
 }
 
 export function productSlug(p, all) {
+    if(typeof p.slug === 'string' && p.slug.trim()) return p.slug
     const base = normalize(p.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     const matches = all.filter(other => normalize(other.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === base)
     const index = matches.indexOf(p)
     return index > 0 ? base + '-' + (index + 1) : base
 }
 
+export function stabilizeProductIdentities(products) {
+    return products.map(p=>({...p,identityKey:productId(p,products),slug:productSlug(p,products)}))
+}
+
+export function allocateProductSlug(product, products, history) {
+    const base=normalize(product.nome).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+    assert.ok(base,'Nome não permite criar um deep link.')
+    const reserved=new Set([...products.map(p=>productSlug(p,products)), ...(history?.products || []).map(record=>record.publicSlug || record.snapshot?.slug).filter(Boolean)])
+    let slug=base, suffix=2
+    while(reserved.has(slug)) slug=base+'-'+suffix++
+    return slug
+}
+
 // Preserva todo o JavaScript e a formatação dos objetos antigos. Somente valores alterados são substituídos.
-export function writeProducts(source, next) {
+export function writeProducts(source, next, options = {}) {
     const site = readSite(source), edits = []
-    assert.ok(next.length >= site.products.length)
-    for(let index = 0; index < site.products.length; index++){
+    const manageArchives = Object.hasOwn(options, 'archivedProducts')
+    assert.ok(next.length >= site.products.length || manageArchives, 'Remoção exige índice explícito de arquivados.')
+    if(manageArchives){
+        assert.ok(site.archiveArray, 'Declaração produtosArquivados ausente; migração explícita necessária.')
+        const archived = options.archivedProducts
+        assert.ok(Array.isArray(archived), 'Índice de arquivados inválido.')
+        const ids = new Set(next.map(p => productId(p,next))), slugs = new Set(next.map(p => productSlug(p,next)))
+        for(const item of archived){
+            assert.deepEqual(Object.keys(item).sort(), ['id','slug'])
+            assert.ok(typeof item.id === 'string' && item.id.trim() && typeof item.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(item.slug))
+            assert.ok(!ids.has(item.id) && !slugs.has(item.slug), 'Produto público também foi marcado como arquivado.')
+        }
+        assert.equal(new Set(archived.map(p=>p.id)).size, archived.length)
+        assert.equal(new Set(archived.map(p=>p.slug)).size, archived.length)
+        const missing = site.products.filter(p=>!ids.has(productId(p,site.products)))
+        for(const p of missing) assert.ok(archived.some(item=>item.id===productId(p,site.products)&&item.slug===productSlug(p,site.products)), 'Produto removido sem tombstone de ID/deep link.')
+        if(JSON.stringify(archived)!==JSON.stringify(site.archivedProducts)) edits.push({start:site.archiveArray.start,end:site.archiveArray.end,text:JSON.stringify(archived,null,4)})
+    }
+    const rebuild = !site.products.length || site.products.some((p,index)=>!next[index] || productId(p,site.products)!==productId(next[index],next))
+    assert.ok(!rebuild || manageArchives || !site.products.length, 'Reordenação exige estado explícito do histórico.')
+    if(rebuild) edits.push({start:site.array.start,end:site.array.end,text:JSON.stringify(next,null,4)})
+    for(let index = 0; !rebuild && index < site.products.length; index++){
         const node = site.array.elements[index], before = site.products[index], after = next[index]
         for(const key of Object.keys(before)){
             assert.ok(Object.hasOwn(after, key), 'Campo antigo removido: ' + key)
@@ -59,7 +97,7 @@ export function writeProducts(source, next) {
             edits.push({start: position, end: position, text: (comma ? '' : ',') + added.map(key => '\n        ' + JSON.stringify(key) + ': ' + JSON.stringify(after[key])).join(',') + ','})
         }
     }
-    if(next.length > site.products.length){
+    if(!rebuild && next.length > site.products.length){
         const last = site.array.elements.at(-1)
         const comma = source.slice(last.end, site.array.end - 1).match(/^\s*,/)
         const position = last.end + (comma?.[0].length || 0)
@@ -74,6 +112,10 @@ export function writeProducts(source, next) {
 
 export function latestBatches(history) { return history.batches.filter(b => !b.legacy).slice(-2) }
 export function noveltyIds(history) { return new Set(latestBatches(history).flatMap(b => b.productIds)) }
+export function isBlackFridayEnabled(history) {
+    // Históricos antigos conservam sua política; o encerramento atual é explícito e persistente.
+    return history.campaigns?.blackFriday?.active !== false
+}
 export function promotionalCents(p) {
     if(!Number.isFinite(p.precoRegular) || p.precoRegular <= 0 || p.blackFriday === false || p.novidade === true) return null
     const regular = Math.round(p.precoRegular * 100), promo = Math.round(regular * 85 / 100)
@@ -85,15 +127,17 @@ export function regularPrice(supplierCents) {
 
 export function applyBatches(products, history) {
     const novel = noveltyIds(history), records = new Map(history.products.map(p => [p.id, p]))
+    const campaignEnabled = isBlackFridayEnabled(history)
     return products.map(p => {
         const novidade = novel.has(productId(p, products)), record = records.get(productId(p, products))
         assert.ok(record, 'Produto sem histórico.')
-        const blackFriday = !novidade && record.blackFridayEligible
+        const blackFriday = campaignEnabled && !novidade && record.blackFridayEligible
         const result = {...p, novidade}
         // Mantém campos ausentes dos antigos quando o comportamento público já é equivalente.
         if(Object.hasOwn(p, 'blackFriday') || !blackFriday) result.blackFriday = blackFriday
         const cents = promotionalCents(result)
-        if(Object.hasOwn(p, 'precoBlackFriday') && (p.blackFriday !== false) !== blackFriday) result.precoBlackFriday = cents === null ? null : cents / 100
+        if(!campaignEnabled) result.precoBlackFriday = null
+        else if(Object.hasOwn(p, 'precoBlackFriday') && (p.blackFriday !== false) !== blackFriday) result.precoBlackFriday = cents === null ? null : cents / 100
         return result
     })
 }
@@ -101,24 +145,56 @@ export function applyBatches(products, history) {
 export function validateProducts(products, history, before = products) {
     assert.equal(history.schemaVersion, 1)
     assert.equal(history.source.url, SOURCE_URL)
+    if(history.campaigns?.blackFriday !== undefined) assert.equal(typeof history.campaigns.blackFriday.active, 'boolean', 'Estado da campanha inválido.')
     assert.ok(!/"(?:precoBase|supplierPriceCents|precoFornecedor|custo)"/i.test(JSON.stringify(history)), 'Histórico contém custo interno.')
-    assert.ok(products.length >= before.length && products.length >= history.baseline.productCount)
+    assert.ok(history.products.length >= history.baseline.productCount, 'Registro histórico perdeu produtos.')
     const ids = products.map(p => productId(p, products))
     assert.equal(new Set(ids).size, products.length, 'Identidades duplicadas.')
     assert.equal(new Set(products.map(p => productSlug(p, products))).size, products.length, 'Colisão de deep links.')
     assert.equal(new Set(products.map(p => p.imagem)).size, products.length, 'Caminho de imagem reutilizado.')
     const records = new Map(history.products.map(p => [p.id, p]))
     assert.equal(records.size, history.products.length)
-    assert.equal(records.size, products.length)
+    const archived = history.products.filter(record => Boolean(record.archivedAt))
+    const archivedIds = new Set(archived.map(record => record.id))
+    assert.equal(records.size-archived.length, products.length, 'Registros ativos não correspondem ao catálogo público.')
+    const reservedSlugs = new Set(products.map(p=>productSlug(p,products)))
+    for(const record of archived){
+        assert.ok(typeof record.archivedAt==='string' && Number.isFinite(Date.parse(record.archivedAt)), 'Data de arquivamento inválida.')
+        assert.equal(record.archiveReason, 'ausente-na-fonte', 'Motivo de arquivamento inválido.')
+        assert.ok(record.snapshot && typeof record.snapshot==='object' && !Array.isArray(record.snapshot), 'Arquivamento sem dados de restauração.')
+        for(const field of ['nome','categoria','preco','precoRegular','tamanhos','cores','imagem','codigoFornecedor','novidade','disponivel','entregaRapida']) assert.ok(Object.hasOwn(record.snapshot,field),'Snapshot incompleto: '+field)
+        assert.ok(typeof record.snapshot.nome==='string' && record.snapshot.nome.trim() && CATEGORIES.includes(record.snapshot.categoria),'Identificação do snapshot inválida.')
+        assert.equal(record.snapshot.preco,null)
+        assert.ok(record.snapshot.precoRegular===null || Number.isFinite(record.snapshot.precoRegular)&&record.snapshot.precoRegular>0,'Preço público do snapshot inválido.')
+        assert.ok(/^assets\/imagens\/produtos\/[a-z0-9][a-z0-9.-]*\.(?:png|jpe?g|webp)$/u.test(record.snapshot.imagem),'Imagem do snapshot inválida.')
+        assert.equal(record.snapshot.disponivel,true)
+        assert.equal(typeof record.snapshot.entregaRapida,'boolean')
+        assert.equal(record.snapshot.identityKey,record.id,'Snapshot não preserva a identidade.')
+        const slug=record.publicSlug || record.snapshot.slug
+        assert.ok(typeof slug==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(slug), 'Snapshot não preserva o deep link.')
+        assert.equal(record.snapshot.slug,slug)
+        assert.ok(!reservedSlugs.has(slug), 'Deep link arquivado foi reutilizado.')
+        reservedSlugs.add(slug)
+        assert.ok(!ids.includes(record.id), 'Produto arquivado continua público.')
+    }
     const batches = new Set(history.batches.map(b => b.id))
     assert.equal(batches.size, history.batches.length)
+    for(const record of history.products){
+        assert.ok(record.batchIds.length>0 && record.batchIds.every(id=>batches.has(id)),'Registro sem lote histórico válido.')
+        for(const id of record.batchIds) assert.ok(history.batches.find(batch=>batch.id===id).productIds.includes(record.id),'Vínculo histórico incompleto.')
+    }
     const codesBefore = new Map()
-    before.forEach(p => {if(p.codigoFornecedor) codesBefore.set(p.codigoFornecedor, (codesBefore.get(p.codigoFornecedor) || 0) + 1)})
+    const addKnownCode = (p,id) => {if(p.codigoFornecedor){if(!codesBefore.has(p.codigoFornecedor))codesBefore.set(p.codigoFornecedor,new Set());codesBefore.get(p.codigoFornecedor).add(id)}}
+    before.forEach(p=>addKnownCode(p,productId(p,before)))
+    history.products.filter(record=>record.snapshot&&(record.archivedAt||record.restoredAt)).forEach(record=>addKnownCode(record.snapshot,record.id))
     const codes = new Map()
     const novel = noveltyIds(history)
+    const beforeIds = new Set(before.map(p=>productId(p,before)))
     for(const [index, p] of products.entries()){
         for(const field of ['nome', 'categoria', 'preco', 'tamanhos', 'cores', 'imagem', 'codigoFornecedor', 'novidade', 'disponivel', 'entregaRapida']) assert.ok(Object.hasOwn(p, field), 'Campo ausente: ' + field)
         assert.ok(typeof p.nome === 'string' && p.nome.trim() && !/[\x00-\x1f]/.test(p.nome))
+        if(Object.hasOwn(p,'identityKey')) assert.ok(typeof p.identityKey==='string' && p.identityKey.trim() && !/[\x00-\x1f]/u.test(p.identityKey), 'Identidade explícita inválida.')
+        if(Object.hasOwn(p,'slug')) assert.ok(typeof p.slug==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(p.slug), 'Deep link explícito inválido.')
         assert.ok(CATEGORIES.includes(p.categoria))
         assert.equal(p.preco, null)
         assert.ok(p.precoRegular === null || Number.isFinite(p.precoRegular) && p.precoRegular > 0)
@@ -129,10 +205,15 @@ export function validateProducts(products, history, before = products) {
         assert.equal(typeof p.entregaRapida, 'boolean')
         assert.equal(p.novidade, novel.has(ids[index]), 'Novidade fora dos dois lotes.')
         if(p.novidade) assert.equal(p.blackFriday, false)
-        if(index >= before.length && p.novidade) assert.equal(p.precoBlackFriday, null)
+        if(!isBlackFridayEnabled(history)){
+            assert.equal(p.blackFriday, false, 'Campanha encerrada não pode marcar produtos em Black Friday.')
+            assert.equal(p.precoBlackFriday, null, 'Campanha encerrada não pode manter preço promocional.')
+        }
+        if(!beforeIds.has(ids[index]) && p.novidade) assert.equal(p.precoBlackFriday, null)
         assert.ok(/^assets\/imagens\/produtos\/[a-z0-9][a-z0-9.-]*\.(?:png|jpe?g|webp)$/.test(p.imagem), 'Caminho inválido.')
         assert.ok(records.has(ids[index]))
         const record = records.get(ids[index])
+        assert.ok(!archivedIds.has(record.id), 'Registro arquivado foi renderizado.')
         assert.ok(record.batchIds.length > 0 && record.batchIds.every(id => batches.has(id)))
         for(const id of record.batchIds) assert.ok(history.batches.find(b => b.id === id).productIds.includes(ids[index]))
     }
@@ -140,21 +221,33 @@ export function validateProducts(products, history, before = products) {
         assert.equal(new Set(batch.productIds).size, batch.productIds.length)
         for(const id of batch.productIds) assert.ok(records.get(id)?.batchIds.includes(batch.id))
     }
-    for(const [code, count] of codes) assert.ok(count <= Math.max(1, codesBefore.get(code) || 0), 'Colisão de código.')
-    assert.deepEqual(products.filter(p => p.entregaRapida).map(p => productId(p, products)).sort(), [...history.baseline.fastDeliveryIds].sort(), 'Entrega rápida alterada.')
-    for(let i = 0; i < before.length; i++){
-        const previous = before[i], current = products[i]
+    for(const [code, count] of codes) assert.ok(count <= Math.max(1, codesBefore.get(code)?.size || 0), 'Colisão de código.')
+    const fastDeliveryIds = [...products.filter(p=>p.entregaRapida).map(p=>productId(p,products)), ...archived.filter(record=>record.snapshot.entregaRapida).map(record=>record.id)]
+    assert.deepEqual(fastDeliveryIds.sort(), [...history.baseline.fastDeliveryIds].sort(), 'Entrega rápida alterada.')
+    const publicById = new Map(products.map(p=>[productId(p,products),p]))
+    for(const previous of before){
+        const id=productId(previous,before), record=records.get(id)
+        const current=publicById.get(id) || (record?.archivedAt ? record.snapshot : null)
+        assert.ok(current,'Produto antigo desapareceu sem arquivamento restaurável.')
         for(const key of Object.keys(previous).filter(k => !['novidade', 'blackFriday', 'precoBlackFriday'].includes(k))) assert.deepEqual(current[key], previous[key], 'Dado antigo alterado: ' + key)
-        assert.equal(productId(current, products), productId(previous, before), 'ID antigo alterado.')
-        assert.equal(productSlug(current, products), productSlug(previous, before), 'Deep link antigo alterado.')
+        assert.equal(productId(current, products), id, 'ID antigo alterado.')
+        const currentSlug=publicById.has(id) ? productSlug(current,products) : record.publicSlug || current.slug
+        assert.equal(currentSlug, productSlug(previous,before), 'Deep link antigo alterado.')
+        if(!Object.hasOwn(previous,'identityKey') && Object.hasOwn(current,'identityKey')) assert.equal(current.identityKey,id,'Identidade legada migrada incorretamente.')
+        if(!Object.hasOwn(previous,'slug') && Object.hasOwn(current,'slug')) assert.equal(current.slug,productSlug(previous,before),'Deep link legado migrado incorretamente.')
     }
     return {total: products.length, novidades: products.filter(p => p.novidade).length, blackFriday: products.filter(p => promotionalCents(p) !== null).length, entregaRapida: products.filter(p => p.entregaRapida).length, precosConfirmados: products.filter(p => p.precoRegular !== null).length, consultarPreco: products.filter(p => p.precoRegular === null).length}
 }
 
 export function assertRuntimeUnchanged(before, after) {
     const old = readSite(before), next = readSite(after)
-    assert.equal(before.slice(0, old.array.start), after.slice(0, next.array.start))
-    assert.equal(before.slice(old.array.end), after.slice(next.array.end), 'Código da loja foi alterado.')
+    const withoutData = site => {
+        let source=site.source
+        const ranges=[{node:site.array,text:'__PRODUTOS__'},...(site.archiveArray?[{node:site.archiveArray,text:'__ARQUIVADOS__'}]:[])]
+        for(const {node,text} of ranges.sort((a,b)=>b.node.start-a.node.start)) source=source.slice(0,node.start)+text+source.slice(node.end)
+        return source
+    }
+    assert.equal(withoutData(old),withoutData(next),'Código da loja foi alterado.')
     assert.ok(!/\bprecoBase\b|C:[\\/]Users[\\/]/i.test(after), 'Dado interno exposto.')
-    assert.equal(after.match(/const WHATSAPP_NUMBER = '([^']+)'/)[1], before.match(/const WHATSAPP_NUMBER = '([^']+)'/)[1])
+    assert.equal(after.match(/const WHATSAPP_NUMBER = '([^']+)'/)?.[1], before.match(/const WHATSAPP_NUMBER = '([^']+)'/)?.[1])
 }

@@ -34,6 +34,20 @@ test('arredondamento usa centavos e mantém exatamente 1,90 e 15%',()=>{
     assert.equal(promotionalCents({...product('Exemplo'),novidade:false,blackFriday:true}),16150)
     assert.equal(promotionalCents(product('Exemplo')),null)
 })
+
+test('campanha encerrada não é reativada por A/B -> B/C -> C/D nem por elegibilidade histórica',()=>{
+    let {products,history}=state()
+    history.campaigns={blackFriday:{active:false}}
+    const regulars=new Map(products.map(p=>[productId(p,products),p.precoRegular]))
+    let result=addBatch(products,history,[addition('C')],new Date('2026-12-04T12:00:00Z'))
+    assert.deepEqual(result.products.map(p=>p.novidade),[false,true,true])
+    assert.ok(result.products.every(p=>p.blackFriday===false&&p.precoBlackFriday===null&&promotionalCents(p)===null))
+    result=addBatch(result.products,result.history,[addition('D')],new Date('2026-12-11T12:00:00Z'))
+    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,true,true])
+    assert.ok(result.products.every(p=>p.blackFriday===false&&p.precoBlackFriday===null))
+    for(const [id,price] of regulars)assert.equal(result.products.find(p=>productId(p,result.products)===id).precoRegular,price)
+    assert.equal(result.history.campaigns.blackFriday.active,false)
+})
 test('reescrita AST preserva comentários, runtime, IDs e slugs dos homônimos',()=>{
     const one=product('Vestido Igual'),two={...product('Vestido Igual','2'),imagem:'assets/imagens/produtos/variante.png'}
     const source='// antes\nlet produtos = [\n'+JSON.stringify(one)+', // preservar\n]\nconst WHATSAPP_NUMBER = \'5511927322981\'\n// runtime intacto\n'
@@ -56,6 +70,18 @@ test('nome sozinho não vincula e diferença de acento/pequena grafia bloqueia p
     assert.equal(knownProduct([sourceItem({nome:products[0].nome,codigoFornecedor:null})],products,history),null)
     assert.equal(potentialDuplicates(sourceItem({nome:'Vestido Á',codigoFornecedor:null}),products).length,2)
     assert.equal(knownProduct([sourceItem({nome:products[0].nome,codigoFornecedor:'001'})],products,history),products[0])
+})
+
+test('mesma referência só reúne várias fotos quando todos os fingerprints já são confirmados',()=>{
+ const {products,history}=state(),first=sourceItem({nome:products[0].nome,codigoFornecedor:'001',imageSha256:'hash-0'}),second={...first,imageSha256:'foto-nova',sourceKey:'foto-segunda'}
+ assert.ok(knownProduct([first,second],products,history).review)
+ history.products[0].evidence.imageSha256Alternatives=['foto-nova']
+ assert.equal(knownProduct([first,second],products,history),products[0])
+})
+
+test('referência nova com fotos diferentes não é importada como uma peça por conveniência',async()=>{
+ const {products,history}=state(),first=sourceItem(),second={...first,imageUrl:'https://lh3.googleusercontent.com/segunda-foto=s800'}
+ await assert.rejects(()=>planUpdate({products,history,parsed:parsed([first,second]),loadImage:()=>assert.fail('Revisar antes de baixar')}),/nenhum lote será publicado parcialmente/)
 })
 test('URL histórica e nome confirmam cadastro sem usar somente DOM id',()=>{
     const {products,history}=state();history.products[0].evidence.imageUrls=['https://lh3.googleusercontent.com/produto=w1200']

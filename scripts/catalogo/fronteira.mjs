@@ -69,6 +69,7 @@ export function createAnchor(entries, {batchId}) {
             codigoFornecedor:code(entry.codigoFornecedor),
             imageSha256:typeof entry.imageSha256 === 'string' ? entry.imageSha256 : null,
             ...(alternatives.length ? {imageSha256Alternatives:alternatives} : {}),
+            ...(entry.variantIdentity === true ? {variantIdentity:true} : {}),
             imageUrls:[...new Set((entry.imageUrls || []).map(stableImageURL).filter(Boolean))],
             sourceKeys:[...new Set((entry.sourceKeys || []).filter(key => typeof key === 'string' && key))],
         }
@@ -90,6 +91,8 @@ function matchingEvidence(item, entry) {
     if(!entry.normalizedNames.includes(normalizedName(item.nome))) return null
     const actualCode = code(item.codigoFornecedor)
     if(actualCode && entry.codigoFornecedor && actualCode !== entry.codigoFornecedor) return null
+    // Grade, nome e posição iguais não distinguem variantes visuais confirmadas.
+    if(entry.variantIdentity && ![entry.imageSha256, ...(entry.imageSha256Alternatives || [])].filter(Boolean).includes(item.imageSha256)) return null
     const strong = []
     if(actualCode && actualCode === entry.codigoFornecedor) strong.push('referencia')
     if(item.sourceKey && entry.sourceKeys.includes(item.sourceKey)) strong.push('bloco-oficial')

@@ -2,6 +2,27 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createAnchor, locateFrontier, locateKnownFrontier, materialSignature, explicitType} from '../scripts/catalogo/fronteira.mjs'
 
+test('variantes visuais do mesmo nome exigem fingerprints exclusivos', () => {
+    const hashes=['a'.repeat(64),'b'.repeat(64)]
+    const items=hashes.map((imageSha256,index)=>({nome:'Conjunto Pamela',categoria:'Conjuntos',codigoFornecedor:null,supplierPriceCents:10000,tamanhos:['P'],cores:null,descricao:'Descrição sintética',sourceKey:'variante-'+index,imageSha256}))
+    const anchor=createAnchor(items.map((item,index)=>({...item,productId:'variante:'+index,precoRegular:190,sourceKeys:[item.sourceKey],variantIdentity:true})),{batchId:'variantes-confirmadas'})
+    const result=locateFrontier({items,errors:[]},anchor)
+    assert.equal(result.matchedCount,2)
+    assert.deepEqual(result.anchorMatches.map(match=>match.productId),['variante:0','variante:1'])
+    assert.throws(()=>locateFrontier({items:items.map(item=>({...item,imageSha256:undefined})),errors:[]},anchor),/Falha segura/)
+    assert.throws(()=>locateFrontier({items:items.map(item=>({...item,imageSha256:hashes[0]})),errors:[]},anchor),/Falha segura/)
+})
+
+test('fotografia alternativa confirmada continua sendo uma identidade da variante', () => {
+    const first='a'.repeat(64),alternative='b'.repeat(64),other='c'.repeat(64)
+    const item={nome:'Conjunto Pamela',categoria:'Conjuntos',codigoFornecedor:null,supplierPriceCents:10000,tamanhos:['P'],descricao:'Descrição sintética',sourceKey:'p',imageSha256:first}
+    const second={...item,sourceKey:'q',imageSha256:other}
+    const anchor=createAnchor([{...item,productId:'variante:a',precoRegular:190,variantIdentity:true,imageSha256Alternatives:[alternative]},{...second,productId:'variante:b',precoRegular:190,variantIdentity:true}],{batchId:'variantes'})
+    const result=locateFrontier({items:[item,{...item,sourceKey:'p-extra',imageSha256:alternative},second],errors:[]},anchor)
+    assert.equal(result.matchedCount,2)
+    assert.equal(result.endIndex,3)
+})
+
 const source = (nome, overrides = {}) => ({
     nome, categoria:nome.startsWith('Saia') ? 'Saias' : nome.startsWith('Blusa') ? 'Blusas' : 'Vestidos',
     codigoFornecedor:null, supplierPriceCents:10000, tamanhos:['P', 'M'], cores:null,

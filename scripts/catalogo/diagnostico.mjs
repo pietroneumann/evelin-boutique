@@ -18,9 +18,11 @@ function sameDocumentDuplicates(items){
 }
 
 /** Só a visibilidade comprovada no navegador pode excluir uma variante do HTML. */
-export function reconcileRendered(http, rendered) {
-    assert.equal(http.errors.length,0,'Leitura HTTP parcial.')
-    assert.equal((rendered.parseErrors||[]).length,0,'DOM renderizado parcial.')
+export function reconcileRendered(http, rendered, {allowPartial=false} = {}) {
+    if(!allowPartial){
+        assert.equal(http.errors.length,0,'Leitura HTTP parcial.')
+        assert.equal((rendered.parseErrors||[]).length,0,'DOM renderizado parcial.')
+    } else assert.deepEqual(http.errors,rendered.parseErrors||[],'HTTP e Chrome divergem nos problemas da fonte.')
     const original=groupByKey(http.items),dom=groupByKey(rendered.items)
     assert.deepEqual([...original.keys()].sort(),[...dom.keys()].sort(),'HTTP e Chrome apresentam conjuntos de produtos diferentes.')
     const nodes=new Map()
@@ -46,7 +48,7 @@ export function reconcileRendered(http, rendered) {
         kept.push({http:items[0],dom:actual[0],node})
     }
     kept.sort((a,b)=>a.node.visualOrder-b.node.visualOrder)
-    const update=items=>({items,errors:[],stats:{...http.stats,candidateCount:items.length,recognizedProducts:items.length,productsWithoutImages:items.filter(i=>!i.imageUrl).length}})
+    const update=items=>({items,errors:[...http.errors],stats:{...http.stats,candidateCount:items.length,recognizedProducts:items.length,productsWithoutImages:items.filter(i=>!i.imageUrl).length}})
     const visibleImage=entry=>entry.node.imageURLs?.length===1?entry.node.imageURLs[0]:entry.dom.imageUrl
     const first=update(kept.map((entry,sourceOrder)=>({...entry.http,imageUrl:visibleImage(entry),sourceOrder})))
     const browser=update(kept.map((entry,sourceOrder)=>({...entry.dom,imageUrl:visibleImage(entry),sourceOrder})))
@@ -58,22 +60,36 @@ export function reconcileRendered(http, rendered) {
 }
 
 /** Duas consultas independentes; a ordem canônica vem do DOM realmente visível. */
-export async function readVerifiedCatalog({root,fetchImpl=fetch,renderSource=renderCatalogo,capture=false}) {
+export async function readVerifiedCatalog({root,fetchImpl=fetch,renderSource=renderCatalogo,capture=false,allowPartial=false,fingerprintImages=false}) {
     const cycles=[]
     for(let i=0;i<2;i++){
+        const startedAt=new Date().toISOString()
         let response,rendered
         try{response=await requestBytes(SOURCE_URL,{kind:'html',fetchImpl})}
         catch(error){throw new Error(`Leitura HTTP ${i+1} não concluída: ${error.message}`)}
         const http=parseCatalogo(response.bytes.toString('utf8'))
-        assert.equal(http.errors.length,0,'Fonte parcial ou estruturalmente diferente.')
-        try{rendered=await renderSource({root,url:SOURCE_URL,width:1440,parsedItems:http.items,capture:capture&&i===0})}
+        if(!allowPartial)assert.equal(http.errors.length,0,'Fonte parcial ou estruturalmente diferente.')
+        try{rendered=await renderSource({root,url:SOURCE_URL,width:1440,parsedItems:http.items,capture:capture&&i===0,fingerprintImages})}
         catch(error){throw new Error(`Renderização Chrome ${i+1} não concluída: ${error.message}`)}
         assert.equal(rendered.metadata.url,SOURCE_URL,'Chrome saiu da fonte oficial.')
-        const reconciled=reconcileRendered(http,rendered)
-        cycles.push({http,rendered,...reconciled})
+        const reconciled=reconcileRendered(http,rendered,{allowPartial})
+        if(fingerprintImages){
+            const fingerprints=rendered.imageFingerprints||[]
+            for(const item of [...reconciled.parsed.items,...reconciled.browser.items]){
+                const image=fingerprints.find(image=>image.sourceKeys?.includes(item.sourceKey))
+                item.imageSha256=image?.status===200?image.sha256:null
+                if(image?.status===200&&image.visual)item.imageVisual=image.visual
+            }
+        }
+        const completedAt=new Date().toISOString()
+        const proof={id:'leitura-'+(i+1)+'-'+startedAt,startedAt,completedAt,httpChromeConsistent:true,complete:http.errors.length===0&&(rendered.parseErrors||[]).length===0,imagesComplete:fingerprintImages&&rendered.fingerprintComplete===true}
+        cycles.push({http,rendered,...reconciled,proof})
     }
-    assert.equal(materialSignature(cycles[0].parsed),materialSignature(cycles[1].parsed),'Fonte instável durante a execução.')
-    return {first:cycles[0].parsed,second:cycles[1].parsed,cycles}
+    const stable=materialSignature(cycles[0].parsed)===materialSignature(cycles[1].parsed)
+    const imageSignature=cycle=>JSON.stringify(cycle.parsed.items.map(item=>[item.sourceKey,item.imageSha256||null]))
+    const imagesStable=!fingerprintImages||imageSignature(cycles[0])===imageSignature(cycles[1])
+    if(!allowPartial){assert.ok(stable,'Fonte instável durante a execução.');assert.ok(imagesStable,'Imagens da fonte mudaram entre as leituras.')}
+    return {first:cycles[0].parsed,second:cycles[1].parsed,cycles,stable,imagesStable}
 }
 
 function frontierDiagnosis(parsed,anchor) {

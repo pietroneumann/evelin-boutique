@@ -1,0 +1,118 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import {compactReport,formatSummary,runCLI,sanitizePublic,writeReconciliationArtifacts} from '../scripts/atualizar-catalogo.mjs'
+
+const signedURL='https://sites.google.com/sitesv-images-rt/assinatura-sintetica?token=segredo-sintetico'
+const localPath='C:/Users/pessoa/projeto/diagnostico.json'
+function report(){
+    return {changed:false,dryRun:true,data:'2026-11-30T12:00:00Z',anterior:411,total:411,novos:0,novidades:29,blackFriday:275,entregaRapida:15,precosConfirmados:304,consultarPreco:107,
+        nomes:[],lotesNovidades:[{id:'atual',nome:'Coleção atual'}],imagens:[],testes:['Dados preservados'],mensagem:'Diagnóstico concluído.',
+        revisoes:[{nome:'Conjunto Pamela',motivo:'Revisão visual necessária'}],
+        reconciliacao:{counts:{present:100,absentPublic:1,archiveCandidates:0,ambiguous:2},safety:{safeToArchive:false,stable:true,readings:[]},archiveBlockedReasons:['fonte-parcial-ou-parsing-incompleto']}}
+}
+const privatePattern=/segredo-sintetico|assinatura-sintetica|supplierPriceCents|precoBase|23990|C:[\\/]Users[\\/]|https?:\/\//iu
+
+test('resumo compacto conserva contagens e remove dados internos inclusive em estruturas aninhadas',()=>{
+    const input=report()
+    input.supplierPriceCents=23990
+    input.revisoes[0].supplierPriceCents=23990
+    input.revisoes[0].nested={precoBase:23990,imageUrl:signedURL,detalhe:signedURL}
+    input.revisoes[0].preco=23990
+    input.revisoes[0].caminho=localPath
+    input.reconciliacao.sourceRows=[{supplierPriceCents:23990,imageUrl:signedURL}]
+    const output=compactReport(input),serialized=JSON.stringify(output)
+    assert.equal(output.total,411);assert.equal(output.reconciliacao.counts.absentPublic,1)
+    assert.equal(output.revisoes[0].nome,'Conjunto Pamela')
+    assert.ok(!Object.hasOwn(output.revisoes[0],'preco'))
+    assert.ok(!privatePattern.test(serialized))
+    assert.ok(!privatePattern.test(JSON.stringify(sanitizePublic({nested:[{supplierPriceCents:23990,url:signedURL,local:localPath}]}))))
+    assert.equal(input.revisoes[0].supplierPriceCents,23990)
+})
+
+test('mensagens e resumo do Actions não expõem custos, URLs assinadas ou caminhos locais',()=>{
+    const input=report()
+    input.mensagem='precoBase: 23990; '+signedURL
+    input.revisoes[0].motivo='Falha em '+localPath
+    input.nomes=[signedURL]
+    assert.ok(!privatePattern.test(JSON.stringify(compactReport(input))))
+    assert.ok(!privatePattern.test(formatSummary(input)))
+    input.mensagem='O preço do fornecedor é R$ 23990.'
+    assert.ok(!privatePattern.test(formatSummary(input)))
+    assert.match(formatSummary(report()),/Produtos antes: 411/)
+})
+
+test('CLI de dry-run usa saída segura e não grava materiais locais no Actions',async()=>{
+    const input=report();input.revisoes[0].detalhe=signedURL
+    const stdout=[],stderr=[]
+    const status=await runCLI({args:['--dry-run'],env:{GITHUB_ACTIONS:'true'},runUpdate:async options=>{assert.equal(options.dryRun,true);return input},stdout:value=>stdout.push(value),stderr:value=>stderr.push(value)})
+    assert.equal(status,0);assert.equal(stderr.length,0);assert.equal(stdout.length,1)
+    const output=JSON.parse(stdout[0]);assert.equal(output.total,411)
+    assert.ok(!Object.hasOwn(output,'relatorioReconciliacaoPath'))
+    assert.ok(!privatePattern.test(stdout[0]))
+})
+
+test('erros operacionais e diagnóstico de fronteira também passam pela sanitização pública',async()=>{
+    const stdout=[],stderr=[]
+    const error=new Error('precoBase 23990; '+signedURL);error.report=report();error.report.mensagem=error.message
+    const status=await runCLI({args:['--dry-run'],env:{GITHUB_ACTIONS:'true'},runUpdate:async()=>{throw error},stdout:value=>stdout.push(value),stderr:value=>stderr.push(value)})
+    assert.equal(status,1);assert.ok(!privatePattern.test([...stdout,...stderr].join('\n')))
+    const diagnosis=[]
+    const result=await runCLI({args:['--diagnostico-fronteira'],env:{GITHUB_ACTIONS:'true'},runDiagnosis:async()=>({report:{counts:{total:495},frontier:{accepted:false},erro:signedURL,conclusao:localPath},reportPath:'verificacao/diagnostico.json'}),stdout:value=>diagnosis.push(value),stderr:value=>stderr.push(value)})
+    assert.equal(result,1);assert.ok(!privatePattern.test(diagnosis.join('\n')))
+})
+
+function identityReport(){
+    const value=report()
+    Object.assign(value.reconciliacao,{matchingVersion:2,automaticArchivingEnabled:false,
+        identityCounts:{strong:170,legacyResolved:200,legacyUnresolved:41},
+        counts:{publicBefore:411,present:360,publicAmbiguous:51,confirmedAbsent:0,sourceGroups:402,sourceRelevantGroups:360,sourceUnrelatedGroups:30,sourceUnresolvedGroups:12,missingSource:2,archiveCandidates:0,ambiguous:63},
+        ambiguityBreakdown:{public:{'homônimo':12,'imagem mudou':1,'produto legado':38},source:{'fotografias adicionais':4,'dados insuficientes':8}},
+        identityCoverage:[{id:'produto-interno',supplierPriceCents:23990,imageUrl:signedURL}],
+        sourceGroups:[{id:'grupo-1',nome:'Vestido Exemplo',categoria:'Vestidos',positions:[1],status:'correto',classification:'fotografia-principal',relevant:true,productIds:['produto-interno']}],
+        publicRows:[{id:'produto-interno',nome:'Vestido Exemplo',categoria:'Vestidos',status:'correto',threeState:'PRESENTE',sourceIdentityStatus:'strong',lastSeenAt:'2026-11-30T12:00:00Z',lastSeenRun:'semana-1',missingSince:null,missingRuns:0,requiredMissingRuns:2}],
+        previousUnmatched:[{id:'legado-1',nome:'Vestido Legado',threeState:'AMBIGUO',reason:'produto legado'}]})
+    return value
+}
+
+test('relatório de identidade distingue cobertura, estados e relevância sem expor o mapa bruto',()=>{
+    const input=identityReport(),output=compactReport(input),summary=formatSummary(input)
+    assert.deepEqual(output.reconciliacao.identityCounts,{strong:170,legacyResolved:200,legacyUnresolved:41})
+    assert.equal(output.reconciliacao.matchingVersion,2)
+    assert.equal(output.reconciliacao.automaticArchivingEnabled,false)
+    assert.equal(output.reconciliacao.counts.publicAmbiguous,51)
+    assert.equal(output.reconciliacao.counts.sourceUnrelatedGroups,30)
+    assert.ok(!Object.hasOwn(output.reconciliacao,'identityCoverage'))
+    assert.ok(!Object.hasOwn(output.reconciliacao,'sourceGroups'))
+    assert.ok(!privatePattern.test(JSON.stringify(output)))
+    assert.match(summary,/Identidades fortes: 170; legadas\/resolvidas: 200; legacy-unresolved: 41/)
+    assert.match(summary,/presentes 360; ambíguos 51; ausentes confirmados 0/)
+    assert.match(summary,/não relacionados 30/)
+    assert.match(summary,/Arquivamento automático: desabilitado/)
+})
+
+test('artefatos novos ficam na pasta ignorada e conservam classificação e memória temporal',async()=>{
+    const parent=path.resolve('verificacao/testes-cli-identidades')
+    await fs.mkdir(parent,{recursive:true})
+    const projectRoot=await fs.mkdtemp(path.join(parent,'relatorio-'))
+    const result=await writeReconciliationArtifacts(identityReport(),{projectRoot,env:{},now:new Date('2026-11-30T12:00:00Z')})
+    assert.ok(result.directory.startsWith('verificacao/identidades-2026-11-30/dry-run-'))
+    const folder=path.join(projectRoot,result.directory),markdown=await fs.readFile(path.join(projectRoot,result.markdown),'utf8')
+    assert.match(markdown,/30 produtos anteriormente sem correspondência/)
+    assert.match(markdown,/Vestido Legado/)
+    assert.match(markdown,/homônimo \| 12/)
+    assert.match(markdown,/identidade, saúde da fonte e evidência/)
+    const rows=await fs.readFile(path.join(folder,'catalogo-publico.csv'),'utf8')
+    assert.match(rows,/'?"lastSeenAt"/)
+    assert.match(rows,/"missingRuns"/)
+    assert.match(rows,/"PRESENTE"/)
+    assert.match(rows,/"semana-1"/)
+    assert.ok((await fs.readFile(path.join(folder,'grupos-fonte.csv'),'utf8')).includes('fotografia-principal'))
+    assert.ok((await fs.readFile(path.join(folder,'trinta-anteriores.csv'),'utf8')).includes('AMBIGUO'))
+})
+
+test('mapa e evidências nunca são gravados pelo CLI no Actions e destino local não escapa de verificacao',async()=>{
+    assert.equal(await writeReconciliationArtifacts(identityReport(),{projectRoot:process.cwd(),env:{GITHUB_ACTIONS:'true'}}),null)
+    await assert.rejects(()=>writeReconciliationArtifacts(identityReport(),{projectRoot:process.cwd(),env:{CATALOG_REPORT_DIR:'fora-da-verificacao'}}),/dentro de verificacao/)
+})
