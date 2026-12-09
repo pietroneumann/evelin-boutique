@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {digest,normalize,productId,productSlug,regularPrice} from './model.mjs'
 import {explicitType} from './fronteira.mjs'
 import {compareVisual,sameDecodedImage} from './impressao-visual.mjs'
+import {quarantined} from './quarentena.mjs'
 
 const list=value=>Array.isArray(value)?value:[]
 const unique=values=>[...new Set(values)]
@@ -33,7 +34,7 @@ function sourceGroups(parsed) {
     for(const [index,item] of parsed.items.entries()){
         const key=JSON.stringify([explicitType(item.nome),name(item.nome),reference(item.codigoFornecedor),image(item)||item.sourceKey])
         if(!groups.has(key))groups.set(key,{id:'fonte:'+digest(key).slice(0,24),items:[],positions:[],item})
-        const group=groups.get(key);group.items.push(item);group.positions.push(index+1)
+        const group=groups.get(key);group.items.push(item);group.positions.push((item.sourceOrder??index)+1)
     }
     return [...groups.values()].map(group=>({...group,metadataConflict:new Set(group.items.map(item=>JSON.stringify([item.categoria,sizes(item.tamanhos),text(item.descricao),item.cores??null]))).size>1}))
 }
@@ -175,11 +176,18 @@ export function reconcileSourceIdentities({products,history,first,second,safety,
     assert.equal(new Set(map.identities.map(identity=>identity.id)).size,map.identities.length,'Identidade duplicada no mapa.')
     const identities=[...map.identities,...list(map.archivedIdentities)],byId=new Map(products.map(product=>[productId(product,products),product]))
     const byIdentity=new Map(identities.map(identity=>[identity.id,identity]))
-    const [a,b]=[globalAssignment(first,identities,byId),globalAssignment(second,identities,byId)]
+    const quarantine=safety.quarantine||{active:false,productIds:[],sourceKeys:[]}
+    const available=parsed=>({...parsed,items:parsed.items.filter(item=>!quarantined(quarantine,item))})
+    const [a,b]=[globalAssignment(available(first),identities,byId),globalAssignment(available(second),identities,byId)]
     const present=[],ambiguous=[],absentPublic=[],restoreCandidates=[],publicRows=[]
     for(const record of history.products){
+        if(record.consolidatedInto)continue // A cor é resolvida pela identidade canônica; não é produto ausente.
         const product=byId.get(record.id),identity=byIdentity.get(record.id)
         const row=publicRow(record,product,products,identity)
+        if(quarantine.productIds.includes(record.id)){
+            const value={...row,scope:'public',threeState:'AMBIGUO',status:'ambíguo',reason:'AMBIGUIDADE_QUARENTENADA',reasonCategories:['quarentena'],positions:[],sourceKeys:[]}
+            ambiguous.push(value);if(product)publicRows.push(value);continue
+        }
         const assigned=(reading)=>reading.groups.filter(group=>reading.assignments.get(group.id)?.id===record.id)
         const firstFound=assigned(a),secondFound=assigned(b)
         const sameGroups=firstFound.length>0&&secondFound.length>0&&JSON.stringify(firstFound.map(group=>group.id).sort())===JSON.stringify(secondFound.map(group=>group.id).sort())
@@ -208,7 +216,7 @@ export function reconcileSourceIdentities({products,history,first,second,safety,
         if(row.archived)continue
         const hasPriorIdentity=identity&&identityLevel(identity)!=='legacy-unresolved'&&identity.establishedRun!==runId&&Number.isFinite(Date.parse(identity.establishedAt))&&Date.parse(identity.establishedAt)<Date.parse(safety.readings[0].startedAt)
         const sourceIdentitySearchable=knownImages(identity).length>0||list(identity?.references).length>0&&first.items.some(item=>reference(item.codigoFornecedor))&&second.items.some(item=>reference(item.codigoFornecedor))
-        if(hasPriorIdentity&&sourceIdentitySearchable&&!firstFound.length&&!secondFound.length&&!possibleFirst.length&&!possibleSecond.length&&safety.reasons.length===0){
+        if(hasPriorIdentity&&sourceIdentitySearchable&&!firstFound.length&&!secondFound.length&&!possibleFirst.length&&!possibleSecond.length&&safety.reasons.length===0&&!quarantine.active){
             const value={...row,threeState:'AUSENTE_CONFIRMADO',status:'ausente-na-fonte',confirmed:true,positions:[],
                 reason:'identidade-preexistente-pesquisada-sem-correspondencia-ou-alternativa-em-duas-leituras-saudaveis',reasonCategories:[],
                 searchedEvidence:{reference:list(identity.references).length>0,typeName:true,sourceFingerprints:knownImages(identity).length,publicImageFingerprint:list(identity.publicImageHashes).length>0,historicalSourceKeys:list(identity.occurrenceBindings).length},
@@ -225,7 +233,7 @@ export function reconcileSourceIdentities({products,history,first,second,safety,
             ambiguous.push(value);publicRows.push(value)
         }
     }
-    const projectedIdentityMap=projectIdentityMemory({map,rows:publicRows,now,runId,sourceHealthy:safety.reasons.length===0})
+    const projectedIdentityMap=projectIdentityMemory({map,rows:publicRows,now,runId,sourceHealthy:safety.reasons.length===0&&!quarantine.active})
     const projectedById=new Map(projectedIdentityMap.identities.map(identity=>[identity.id,identity]))
     for(const row of publicRows){
         const identity=projectedById.get(row.id)
@@ -233,6 +241,7 @@ export function reconcileSourceIdentities({products,history,first,second,safety,
     }
     const sourceRows=second.items.map((item,index)=>({position:index+1,sourceKey:item.sourceKey,nome:item.nome,categoria:item.categoria,codigoFornecedor:item.codigoFornecedor??null,tamanhos:item.tamanhos??null,cores:item.cores??null,
         precoRegular:regularPrice(item.supplierPriceCents),descricao:item.descricao??null,imageSha256:image(item),sharedImage:item.sharedImage===true,status:'ambíguo',productIds:[]}))
+    for(const row of sourceRows)if(quarantine.sourceKeys.includes(row.sourceKey))Object.assign(row,{status:'AMBIGUIDADE_QUARENTENADA',productIds:[]})
     const grouped=[],missingSource=[]
     for(const group of b.groups){
         const edge=b.assignments.get(group.id),sameFirst=a.assignments.get(group.id)?.id===edge?.id
@@ -259,6 +268,7 @@ export function reconcileSourceIdentities({products,history,first,second,safety,
     }
     const automaticArchivingEnabled=history.reconciliation?.automaticArchivingEnabled===true
     const archiveBlockedReasons=[...safety.reasons]
+    if(quarantine.active)archiveBlockedReasons.push('ambiguidade-critica-quarentenada')
     if(!automaticArchivingEnabled)archiveBlockedReasons.push('arquivamento-automatico-desabilitado')
     if(absentPublic.length>safety.policy.limit)archiveBlockedReasons.push('retirada-em-massa-acima-do-orcamento-historico')
     const archiveCandidates=absentPublic.filter(row=>{
@@ -276,9 +286,9 @@ export function reconcileSourceIdentities({products,history,first,second,safety,
         identityCounts,identityCoverage:identities.map(identity=>({id:identity.id,status:identityLevel(identity),evidence:identity.evidence})),
         present,ambiguous,absentPublic,archiveCandidates,proposedArchiveCandidates:absentPublic,restoreCandidates,missingSource,sourceRows,publicRows,sourceGroups:grouped,homonyms,previousUnmatched,projectedIdentityMap,
         ambiguityBreakdown:{public:reasonCounts(ambiguous.filter(row=>row.scope==='public')),source:reasonCounts(ambiguous.filter(row=>row.scope==='source'))},
-        archiveBlockedReasons:unique(archiveBlockedReasons),safety:{...safety,automaticArchivingEnabled,safeToArchive:archiveBlockedReasons.length===0,safeToRestore:safety.reasons.length===0,massRemovalBlocked:absentPublic.length>safety.policy.limit},
+        archiveBlockedReasons:unique(archiveBlockedReasons),safety:{...safety,automaticArchivingEnabled,safeToArchive:archiveBlockedReasons.length===0,safeToRestore:safety.reasons.length===0&&!quarantine.active,massRemovalBlocked:absentPublic.length>safety.policy.limit},
         counts:{publicBefore:products.length,sourceOccurrences:first.items.length,sourceOccurrencesSecond:second.items.length,present:present.length,publicAmbiguous:publicRows.filter(row=>row.threeState==='AMBIGUO').length,confirmedAbsent:absentPublic.length,
             absentPublic:absentPublic.length,archiveCandidates:archiveCandidates.length,proposedArchiveCandidates:absentPublic.length,restoreCandidates:restoreCandidates.length,missingSource:missingSource.length,missingVariants:0,
             ambiguous:ambiguous.length,sourceAmbiguous:ambiguous.filter(row=>row.scope==='source').length,sourceGroups:grouped.length,sourceRelevantGroups:grouped.filter(row=>row.relevant).length,sourceUnrelatedGroups:grouped.filter(row=>!row.relevant&&row.status==='faltando').length,sourceUnresolvedGroups:grouped.filter(row=>!row.relevant&&row.status==='ambíguo').length,archived:0,restored:0},
-        planned:{archives:allowArchive&&archiveBlockedReasons.length===0?archiveCandidates.map(row=>row.id):[],restorations:allowRestore&&safety.reasons.length===0?restoreCandidates.map(row=>row.id):[]}}
+        planned:{archives:allowArchive&&archiveBlockedReasons.length===0?archiveCandidates.map(row=>row.id):[],restorations:allowRestore&&safety.reasons.length===0&&!quarantine.active?restoreCandidates.map(row=>row.id):[]}}
 }

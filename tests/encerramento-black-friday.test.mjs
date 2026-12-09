@@ -4,18 +4,18 @@ import fs from 'node:fs/promises'
 import vm from 'node:vm'
 import {parse} from 'acorn'
 import {parse as parseHTML} from 'parse5'
-import {readProducts,productId,promotionalCents,validateProducts,isBlackFridayEnabled} from '../scripts/catalogo/model.mjs'
+import {readProducts,readSite,productId,promotionalCents,validateProducts,isBlackFridayEnabled} from '../scripts/catalogo/model.mjs'
 
 const source=await fs.readFile(new URL('../script.js',import.meta.url),'utf8')
 const history=JSON.parse(await fs.readFile(new URL('../data/catalog-history.json',import.meta.url),'utf8'))
 const products=readProducts(source),ast=parse(source,{ecmaVersion:'latest'})
 const campaignNode=ast.body.flatMap(n=>n.type==='VariableDeclaration'?n.declarations:[]).find(n=>n.id.name==='campanhaBlackFriday').init
 const campaign=vm.runInNewContext('('+source.slice(campaignNode.start,campaignNode.end)+')')
-const functions=['identificarProduto','estaDisponivel','obterPrecos','moeda','resumirSacola','normalizarTexto','slugProduto','linkProduto','criarMensagem','criarMensagemSacola','tamanhoValido','validarSacola']
+const functions=['identificarProduto','estaDisponivel','obterPrecos','moeda','resumirSacola','normalizarTexto','slugProduto','linkProduto','criarMensagem','criarMensagemSacola','tamanhoValido','validarSacola','resolverProdutoId','variacoesDoProduto','produtoDaVariacao','produtoDoItem','dadosDaCor']
 function runtime(){
     const data=structuredClone(products)
     const context=vm.createContext({campanhaBlackFriday:{...campaign},produtos:data,produtosPorId:new Map(data.map(p=>[productId(p,data),p])),
-        contagemCodigos:new Map(),sacola:[],URL,location:{href:'https://evelinboutiquedelivery.com.br/'}})
+        contagemCodigos:new Map(),consolidadosPorId:new Map(readSite(source).consolidatedProducts.map(alias=>[alias.id,alias])),sacola:[],URL,location:{href:'https://evelinboutiquedelivery.com.br/'}})
     for(const name of functions){const node=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);assert.ok(node,name);vm.runInContext(source.slice(node.start,node.end),context)}
     return {context,products:data}
 }
@@ -25,7 +25,7 @@ test('catálogo real encerra a campanha sem produtos, valores promocionais ou di
     assert.equal(campaign.ativa,false)
     assert.equal(history.campaigns.blackFriday.active,false)
     assert.equal(isBlackFridayEnabled(history),false)
-    assert.ok(products.length>=416)
+    assert.equal(products.length,history.products.filter(record=>!record.archivedAt&&!record.consolidatedInto).length)
     assert.ok(products.every(p=>p.blackFriday===false&&p.precoBlackFriday===null&&p.disponivel===true))
     assert.equal(validateProducts(products,history).blackFriday,0)
 })
@@ -43,8 +43,8 @@ test('filtro da campanha encerrada fica oculto e desabilitado, preservando os de
 
 test('todos os preços conhecidos usam o regular e desconhecidos continuam a consultar',()=>{
     const {context,products:data}=runtime()
-    for(const p of data){const values=context.obterPrecos(p);if(p.precoRegular===null)assert.equal(values,null);else{
-        assert.equal(values.regular,cents(p));assert.equal(values.atual,cents(p));assert.equal(values.promocional,null)
+    for(const p of data){const display=context.produtoDaVariacao(p),values=context.obterPrecos(p);if(display.precoRegular===null)assert.equal(values,null);else{
+        assert.equal(values.regular,cents(display));assert.equal(values.atual,cents(display));assert.equal(values.promocional,null)
         assert.equal(promotionalCents(p),null)
     }}
 })
@@ -67,11 +67,13 @@ test('sacola persistida somente com IDs, tamanhos e quantidades passa a somar o 
 })
 
 test('WhatsApp individual identifica a variante e informa apenas o preço regular',()=>{
-    const {context,products:data}=runtime(),p=data.find(p=>p.slug==='conjunto-tamy-2')
+    const {context,products:data}=runtime(),alias=readSite(source).consolidatedProducts.find(alias=>alias.slug==='conjunto-tamy-2')
+    const p=alias?context.produtoDaVariacao(data.find(p=>productId(p,data)===alias.produtoId),alias.variacaoId):data.find(p=>p.slug==='conjunto-tamy-2')
     assert.ok(p)
     const message=context.criarMensagem(p)
     assert.ok(message.includes(p.nome));assert.ok(message.includes(context.moeda(cents(p))))
-    assert.ok(message.includes('?produto=conjunto-tamy-2'))
+    assert.ok(message.includes('?produto='+p.slug))
+    if(alias)assert.ok(message.includes('Cor: '+p.corSelecionada))
     assert.ok(!/Black Friday|15% OFF/u.test(message))
 })
 

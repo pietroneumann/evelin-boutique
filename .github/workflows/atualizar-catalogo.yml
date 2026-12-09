@@ -19,8 +19,9 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
-      # Pushes feitos com GITHUB_TOKEN não iniciam o build do Pages por si só.
-      pages: write
+      pages: read
+    outputs:
+      commit: ${{ steps.publicar.outputs.commit }}
     steps:
       - name: Obter main
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -63,7 +64,8 @@ jobs:
           node --check script.js
           git diff --check
 
-      - name: Criar commit validado, enviar e solicitar o build existente
+      - name: Criar commit validado e enviar para o job de publicação restrita
+        id: publicar
         if: steps.catalogo.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -84,3 +86,14 @@ jobs:
           else
             printf '%s\n' 'Resumo não gerado; consulte a etapa que falhou.'
           fi
+
+  publicar-site:
+    needs: atualizar
+    if: needs.atualizar.outputs.commit != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar-site.yml
+    with:
+      commit: ${{ needs.atualizar.outputs.commit }}

@@ -9,6 +9,7 @@ import {createAnchor, locateFrontier, locateKnownFrontier, materialSignature, ex
 import {readVerifiedCatalog} from './diagnostico.mjs'
 import {executeReconciledUpdate} from './executar-reconciliado.mjs'
 import {validateSourceIdentities} from './identidades.mjs'
+import {quarantined,assertIndependent,assertQuarantinePreserved} from './quarentena.mjs'
 
 const compact = value => normalize(value).replace(/[^a-z0-9]/g, '')
 function distance(a, b) {
@@ -23,14 +24,15 @@ function distance(a, b) {
 const sameName = (a, b) => compact(a) === compact(b)
 const safeImageURL = value => { try {return imageURL(value)} catch {return null} }
 
-export function guardSource(parsed, history) {
+export function guardSource(parsed, history, quarantine) {
     assert.ok(parsed.errors.length === 0, 'Estrutura da fonte exige revisão: ' + parsed.errors.map(e => e.code).join(', '))
     const baseline = history.source.validation
     assert.ok(baseline?.recognizedProducts > 0, 'Falta estabelecer a linha de base da fonte na migração inicial.')
     if(baseline.structuralFormat) assert.equal(parsed.stats.structuralFormat, baseline.structuralFormat, 'Formato da fonte mudou.')
     const loss = Math.max(...latestBatches(history).map(b => b.productIds.length))
     assert.ok(parsed.items.length >= baseline.recognizedProducts - loss, 'Queda suspeita na quantidade reconhecida; revisão necessária.')
-    assert.ok(parsed.stats.productsWithoutImages <= baseline.productsWithoutImages, 'Imagens ausentes além da linha de base; revisão necessária.')
+    const excludedMissing=parsed.items.filter(item=>!item.imageUrl&&quarantined(quarantine,item)).length
+    assert.ok(parsed.stats.productsWithoutImages-excludedMissing <= baseline.productsWithoutImages, 'Imagens ausentes além da linha de base; revisão necessária.')
     assert.equal(parsed.stats.orphanPriceLines, 0, 'Parsing parcial de preços.')
     assert.equal(parsed.stats.candidateCount, parsed.items.length, 'Parsing parcial de produtos.')
     assert.ok(parsed.stats.productTextBlocks > 0 && parsed.stats.imageCount > 0 && parsed.stats.sectionCount > 0, 'Estrutura da fonte mudou.')
@@ -48,26 +50,29 @@ export function groupSource(items) {
 
 export function knownProduct(group, products, history) {
     const item = group[0], code = item.codigoFornecedor
+    const confirmedPhotos = product => {
+        const photos = new Set(group.map(item => item.imageSha256 || safeImageURL(item.imageUrl)))
+        const record = history.products.find(record => record.id === productId(product, products))
+        const approved = new Set([record?.evidence.imageSha256, ...(record?.evidence.imageSha256Alternatives || []), ...(record?.evidence.sourceImageFingerprints || []).map(image => image.sha256)])
+        if(photos.size > 1 && !group.every(item => item.imageSha256 && approved.has(item.imageSha256))) return {review:'Mesma referência com fotografias diferentes sem confirmação de foto alternativa ou variante.'}
+        return product
+    }
     if(code){
         const matches = products.filter(p => p.codigoFornecedor === code)
         if(matches.length === 1 && group.every(i => i.categoria === matches[0].categoria && (sameName(i.nome, matches[0].nome) || distance(compact(i.nome), compact(matches[0].nome)) <= 2))){
-            const photos=new Set(group.map(item=>item.imageSha256||safeImageURL(item.imageUrl)))
-            const record=history.products.find(record=>record.id===productId(matches[0],products))
-            const approved=new Set([record?.evidence.imageSha256,...(record?.evidence.imageSha256Alternatives||[]),...(record?.evidence.sourceImageFingerprints||[]).map(image=>image.sha256)])
-            if(photos.size>1&&!group.every(item=>item.imageSha256&&approved.has(item.imageSha256))) return {review:'Mesma referência com fotografias diferentes sem confirmação de foto alternativa ou variante.'}
-            return matches[0]
+            return confirmedPhotos(matches[0])
         }
         if(matches.length) return {review: 'Código existente com identificação conflitante.'}
     }
     const urls = new Set(group.map(i => safeImageURL(i.imageUrl)).filter(Boolean))
     const records = history.products.filter(r => r.evidence.imageUrls.some(url => urls.has(safeImageURL(url))))
     const matches = products.filter(p => records.some(r => r.id === productId(p, products)) && p.categoria === item.categoria && sameName(p.nome, item.nome))
-    if(matches.length === 1) return matches[0]
+    if(matches.length === 1) return confirmedPhotos(matches[0])
     if(matches.length > 1) return {review: 'Imagem e nome correspondem a mais de um cadastro.'}
     if(item.imageSha256){
         const matching=history.products.filter(record=>[record.evidence.imageSha256,...(record.evidence.imageSha256Alternatives||[]),...(record.evidence.sourceImageFingerprints||[]).map(image=>image.sha256)].includes(item.imageSha256))
         const exact=products.filter(p=>matching.some(record=>record.id===productId(p,products))&&p.categoria===item.categoria&&sameName(p.nome,item.nome))
-        if(exact.length===1)return exact[0]
+        if(exact.length===1)return confirmedPhotos(exact[0])
         if(exact.length>1)return {review:'Fingerprint corresponde a mais de uma identidade; revisão necessária.'}
     }
     return null
@@ -99,8 +104,9 @@ export function addBatch(products, history, additions, now, members = []) {
     return {products: applyBatches(nextProducts, nextHistory), history: nextHistory, batch}
 }
 
-export async function planUpdate({products, history, parsed, now = new Date(), loadImage, restorable = []}) {
-    guardSource(parsed, history)
+export async function planUpdate({products, history, parsed, now = new Date(), loadImage, restorable = [],quarantine}) {
+    guardSource(parsed, history,quarantine)
+    if(quarantine?.active)assert.equal(quarantine.fatalReasons.length,0,'Quarentena não isolável.')
     const latest = latestBatches(history).at(-1)
     assert.ok(history.source.frontier?.batchId === latest?.id, 'Falha segura: fronteira do catálogo não identificada. A assinatura não pertence ao último lote conhecido.')
     assert.deepEqual(new Set(history.source.frontier.entries.map(e => e.productId)), new Set(latest.productIds), 'Falha segura: fronteira do catálogo não identificada. A assinatura não cobre os membros do lote.')
@@ -118,6 +124,8 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
     }
     const review = (group, reason) => reviews.push({nome: group[0].nome, codigo: group[0].codigoFornecedor, sourceKeys: group.map(i => i.sourceKey), motivo: reason, estado: 'revisão necessária'})
     for(const group of groups){
+        if(group.some(item=>quarantined(quarantine,item)))continue
+        for(const item of group)assertIndependent(quarantine,item)
         const item = group[0], existing = knownProduct(group, products, history)
         const previouslyObserved = (history.source.observations || []).some(o => o.sourceKey === item.sourceKey && o.identityHash === occurrenceIdentity(item))
         if(!explicitType(item.nome)){review(group, 'Tipo do produto não sustentado explicitamente pelo bloco.'); continue}
@@ -150,6 +158,7 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
         let image
         try { image = await load(item) } catch(error){throw new Error('Download/validação de imagem de ' + item.nome + ' falhou; atualização abortada: ' + error.message)}
         const {metadata, bytes} = image
+        assertIndependent(quarantine,{...item,imageSha256:metadata.sha256,imageVisual:metadata.visual})
         const hashMatches = history.products.filter(r => r.evidence.imageSha256 === metadata.sha256 || r.evidence.imageSha256Alternatives?.includes(metadata.sha256))
         if(hashMatches.length){
             const matches = products.filter(p => hashMatches.some(r => r.id === productId(p, products)) && sameName(p.nome, item.nome) && p.categoria === item.categoria)
@@ -210,6 +219,7 @@ export async function planUpdate({products, history, parsed, now = new Date(), l
         assert.ok(newFrontier.startIndex === 0 && newFrontier.endIndex === frontier.startIndex, 'Falha segura: a nova assinatura não cobre todo o bloco de lançamento.')
         result.history.source.observations = parsed.items.map(item => ({sourceKey:item.sourceKey,identityHash:occurrenceIdentity(item)}))
     }
+    assertQuarantinePreserved({quarantine,beforeProducts:products,afterProducts:result.products,beforeHistory:history,afterHistory:result.history})
     return {...result, additions, pending, reviews, frontier, historicalAmbiguities, knownCount: known.filter(match=>!match.restoring).length, sourceCount: parsed.items.length}
 }
 

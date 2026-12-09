@@ -10,7 +10,7 @@ const CATEGORIAS = new Map([
 ])
 const TAMANHO = /^(?:PP|P|M|G|GG|GGG|EXG|XG|XGG|G[1-5]|GG[1-5]|U|TU|ÚNICO|UNICO|[2-6]\d)$/u
 const REFERENCIA = /\b(?:c[oó]d(?:igo)?|ref(?:er[eê]ncia)?)[\s.:#-]*([A-Za-z]?\d{3,}[A-Za-z]?)/giu
-const DINHEIRO = /R\s*\$\s*(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})(?!\d)/giu
+const DINHEIRO = /R\s*\$\s*:?\s*(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})(?!\d)/giu
 
 function atributo(node, name) {
     return node?.attrs?.find(attr => attr.name === name)?.value ?? null
@@ -63,10 +63,28 @@ function temPreco(linha) {
 function nomeProduto(linha, {cabecalho = false} = {}) {
     const tipo = linha.match(TIPOS)
     if(!tipo) return null
-    const nome = limpar(linha.replace(/\([^)]*\)/gu, '').replace(/R\s*\$[\s\S]*$/iu, '').replace(REFERENCIA, '').replace(/\d+(?:\.\d{3})*,\d{2}[\s\S]*$/u, ''))
+    let nome = limpar(linha.replace(/\([^)]*\)/gu, '').replace(/R\s*\$[\s\S]*$/iu, '').replace(REFERENCIA, '').replace(/\d+(?:\.\d{3})*,\d{2}[\s\S]*$/u, ''))
     const sufixo = limpar(nome.slice(tipo[0].trimEnd().length))
     if(!cabecalho && /^(?:com\b|sem\b|[cs]\s*\/|mangas?\b|gola\b|tecido\b|compos[êe](?:\s|$)|peplum\b|tubinho\b|midi\b|acompanha\b|detalhes?\b|long[oa]\b|forrad[oa]\b|al[çc]as?\b)/iu.test(sufixo)) return null
-    return {nome, tipo: tipo[1], temNome: sufixo.length > 0, categoria: CATEGORIAS.get(normalizar(tipo[1])) || 'Outros'}
+    // Separa somente qualificadores técnicos explícitos depois de um nome.
+    // Não completa títulos truncados nem tenta adivinhar outros tipos de texto.
+    const tituloFonte = nome
+    const descricao = nome.match(/\s+((?:mangas?\s+(?:curtas?|longas?|3\/4)|(?:com|sem)\s+z[ií]per)\b.*)$/iu)
+    let descricaoTitulo = null
+    if(descricao && limpar(nome.slice(0, descricao.index)).length > tipo[0].trim().length){
+        descricaoTitulo = descricao[1]
+        nome = limpar(nome.slice(0, descricao.index))
+    }
+    return {nome, tituloFonte, descricaoTitulo, tipo: tipo[1], temNome: sufixo.length > 0, categoria: CATEGORIAS.get(normalizar(tipo[1])) || 'Outros'}
+}
+
+function normalizarPrecoDeslocado(linhas) {
+    // Estrutura inequívoca: título com um valor no fim, seguido da grade com
+    // marcador R$ vazio. Sem esse par explícito, o alerta de ambiguidade fica.
+    const valor = linhas[0]?.match(/\s+(\d{1,3}(?:\.\d{3})*,\d{2})\s*$/u)
+    if(!valor || temPreco(linhas[0]) || !/^\([^()]+\)\s*R\s*\$\s*:?\s*$/iu.test(linhas[1] || '')) return linhas
+    if([...linhas[0].matchAll(/\d+(?:\.\d{3})*,\d{2}/gu)].length !== 1 || linhas.slice(2).some(linha => temPreco(linha))) return linhas
+    return [linhas[0].slice(0, valor.index).trim(), linhas[1] + ' ' + valor[1], ...linhas.slice(2)]
 }
 
 function inicioProduto(linhas, index) {
@@ -143,7 +161,7 @@ function extrairCores(linhas, revisar) {
     return cores.length ? [...new Set(cores)] : null
 }
 
-function extrairDescricao(linhas) {
+function extrairDescricao(linhas, descricaoTitulo = null) {
     const partes = linhas.slice(1).filter(linha => {
         if(!linha || linha === '.' || temPreco(linha) || /\d+(?:\.\d{3})*,\d{2}/u.test(linha) || REFERENCIA.test(linha)){
             REFERENCIA.lastIndex = 0
@@ -154,6 +172,7 @@ function extrairDescricao(linhas) {
         if(/^\([^)]*\)/u.test(linha)) return false
         return true
     })
+    if(descricaoTitulo) partes.unshift(descricaoTitulo)
     return partes.length ? partes.map(parte => parte.replace(/[.;]\s*$/u, '')).join('. ') : null
 }
 
@@ -179,9 +198,14 @@ function localizarImagem(bloco, blocosProdutos, url) {
         const imagens = descendentes(node, atual => atual.tagName === 'img')
         if(imagens.length){
             const blocos = blocosProdutos.filter(outro => descendenteDe(outro, node))
-            if(blocos.length > 1) return {imageUrl: null, motivo: 'FIELD_AMBIGUOUS_IMAGE_ASSOCIATION'}
             const urls = [...new Set(imagens.map(img => urlImagem(img, url)).filter(Boolean))]
-            if(urls.length !== 1) return {imageUrl: null, motivo: 'FIELD_AMBIGUOUS_IMAGE_ASSOCIATION'}
+            if(blocos.length > 1 || urls.length !== 1){
+                const sourceBlocks=blocos.map(ancestralId)
+                return {imageUrl:null,motivo:'FIELD_AMBIGUOUS_IMAGE_ASSOCIATION',association:{
+                    scopeKey:sourceBlocks.slice().sort().join('|'),sourceBlocks,imageUrls:urls,
+                    bounded:!['section','main','body'].includes(node.tagName)&&sourceBlocks.every(Boolean)&&imagens.length===urls.length,
+                }}
+            }
             return {imageUrl: urls[0], motivo: null}
         }
         if(node.tagName === 'section') break
@@ -237,7 +261,7 @@ export function parseCatalogo(html, {url = URL_CATALOGO} = {}) {
             const segmento = linhas.slice(inicio, fim)
             titulosReconhecidos.add(segmento[0].node)
             segmento.forEach(linha => paragrafosCobertos.add(linha.node))
-            const valores = segmento.map(linha => linha.texto)
+            const valores = normalizarPrecoDeslocado(segmento.map(linha => linha.texto))
             const nome = nomeProduto(valores[0], {cabecalho: true})
             const reviewReasons = []
             const revisar = codigo => {if(!reviewReasons.includes(codigo)) reviewReasons.push(codigo)}
@@ -250,11 +274,12 @@ export function parseCatalogo(html, {url = URL_CATALOGO} = {}) {
             const tamanhos = extrairTamanhos(valores, revisar)
             const supplierPriceCents = extrairPreco(valores, revisar)
             const item = {
-                nome: nome.nome, codigoFornecedor, categoria: nome.categoria,
-                tamanhos, cores: extrairCores(valores, revisar), descricao: extrairDescricao(valores),
+                nome: nome.nome, sourceTitle: nome.tituloFonte, codigoFornecedor, categoria: nome.categoria,
+                tamanhos, cores: extrairCores(valores, revisar), descricao: extrairDescricao(valores, nome.descricaoTitulo),
                 sourcePage: url, imageUrl: imagem.imageUrl,
                 sourceKey: `${id || 'sem-identificador'}:produto:${pos + 1}`,
                 sharedImage: false, sourceOrder: items.length, supplierPriceCents, reviewReasons,
+                ...(imagem.association?{imageAssociation:imagem.association}:{}),
             }
             items.push(item)
         }

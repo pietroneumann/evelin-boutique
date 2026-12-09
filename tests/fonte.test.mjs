@@ -169,7 +169,8 @@ test('preço malformado ou contraditório é null, sem número inventado', () =>
 test('preço na linha do nome não entra na identidade textual do produto', () => {
     const result = ler(['Vestido Aurora 100,00', '(P,M) R$'])
     assert.equal(result.items[0].nome, 'Vestido Aurora')
-    assert.ok(result.items[0].reviewReasons.includes('FIELD_AMBIGUOUS_NAME_PRICE'))
+    assert.equal(result.items[0].supplierPriceCents, 10000)
+    assert.deepEqual(result.items[0].reviewReasons, [])
     assert.ok(!JSON.stringify(result.errors).includes('100,00'))
 })
 

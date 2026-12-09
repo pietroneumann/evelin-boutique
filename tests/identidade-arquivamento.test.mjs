@@ -134,14 +134,15 @@ test('identidade e slug explícitos são iguais no modelo e no código do navega
 
 test('favoritos e recentes de IDs arquivados são ignorados sem exceção',()=>{
     const active=state().products[1],id=active.identityKey
-    const context={produtosPorId:new Map([[id,active]]),limiteRecentes:8}
+    const context={produtosPorId:new Map([[id,active]]),limiteRecentes:8,resolverProdutoId:id=>id}
     assert.deepEqual([...browserFunction('validarFavoritos',context)(['arquivado',id])],[id])
     assert.deepEqual(plain(browserFunction('validarRecentes',context)(['arquivado',id,'arquivado'])),[id])
 })
 
 test('sacola ignora produto arquivado e mantém apenas item público válido',()=>{
     const active=state().products[1],id=active.identityKey
-    const context={produtosPorId:new Map([[id,active]]),tamanhoValido:(p,size)=>p.tamanhos.includes(size)}
+    const context={produtosPorId:new Map([[id,active]]),consolidadosPorId:new Map(),resolverProdutoId:id=>id,
+        variacoesDoProduto:()=>[],produtoDaVariacao:p=>p,dadosDaCor:()=>({}),tamanhoValido:(p,size)=>p.tamanhos.includes(size)}
     const result=browserFunction('validarSacola',context)([{id:'arquivado',tamanho:'P',quantidade:1},{id,tamanho:'P',quantidade:2}])
     assert.deepEqual(plain(result),[{id,tamanho:'P',quantidade:2}])
 })

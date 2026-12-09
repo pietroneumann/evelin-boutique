@@ -1,0 +1,75 @@
+name: Publicar site restrito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      commit:
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: pages-site-oficial
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Obter commit autorizado
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      - name: Conferir origem Actions, domínio, HTTPS e commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLIC_COMMIT: ${{ inputs.commit || github.sha }}
+        run: node scripts/pages-configuracao.mjs "$PUBLIC_COMMIT"
+
+      - name: Instalar dependências fixadas
+        run: npm ci --ignore-scripts
+
+      - name: Testar antes de preparar a publicação
+        run: |
+          npm test
+          node scripts/atualizar-catalogo.mjs --validate-only
+          node --check script.js
+          git diff --check
+
+      - name: Gerar somente arquivos públicos autorizados
+        run: npm run site:build
+
+      - name: Enviar exatamente o artefato validado
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: verificacao/publicacao/site
+
+      - name: Reconferir main antes do deploy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLIC_COMMIT: ${{ inputs.commit || github.sha }}
+        run: node scripts/pages-configuracao.mjs "$PUBLIC_COMMIT"
+
+      - name: Publicar artefato validado
+        id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

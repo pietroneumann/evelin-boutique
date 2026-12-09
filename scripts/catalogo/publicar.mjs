@@ -7,6 +7,7 @@ import {readProducts, readSite, productId, productSlug, validateProducts, assert
 import {archivePolicy} from './reconciliacao.mjs'
 import {projectIdentityMemory,reconciliationPeriod} from './correspondencia-global.mjs'
 import {validateSourceIdentities} from './identidades.mjs'
+import {assertArtifactPages} from '../pages-configuracao.mjs'
 
 const repository = 'pietroneumann/evelin-boutique'
 const domain = 'evelinboutiquedelivery.com.br'
@@ -69,9 +70,7 @@ async function api(endpoint, method = 'GET') {
 }
 
 export function assertPagesConfiguration(pages, repo) {
-    requireCondition(repo.default_branch === 'main', 'A branch padrão mudou; revisão necessária antes da publicação automática.')
-    requireCondition(pages.build_type === 'legacy' && pages.source?.branch === 'main' && pages.source?.path === '/', 'A origem de publicação do Pages mudou; a automação não altera essa configuração.')
-    requireCondition(pages.cname === domain && pages.https_enforced === true, 'Domínio ou HTTPS do Pages precisam de revisão; a automação não os altera.')
+    assertArtifactPages(pages,repo)
 }
 
 async function checkPages() {
@@ -184,7 +183,7 @@ export function publicationPlan({beforeSource, afterSource, history, beforeHisto
     requireCondition(idsBefore.length!==idsAfter.length || idsBefore.some(id=>!idsAfter.includes(id)), 'O commit automático exige produtos novos, restaurações ou arquivamentos confirmados.')
     const records = new Map(history.products?.map(p => [p.id, p]))
     const previousRecords = new Map(beforeHistory?.products?.map(record=>[record.id,record]) || [])
-    requireCondition(history.schemaVersion === 1 && records.size === history.products.length && [...records.values()].filter(record=>!recordArchived(record)).length === after.length, 'Histórico não corresponde ao catálogo preparado.')
+    requireCondition(history.schemaVersion === 1 && records.size === history.products.length && [...records.values()].filter(record=>!recordArchived(record)&&!record.consolidatedInto).length === after.length, 'Histórico não corresponde ao catálogo preparado.')
     requireCondition(idsAfter.every(id => records.has(id) && !recordArchived(records.get(id))), 'Produto sem registro ativo no histórico.')
     if(hasCompleteSchema(history)) validateProducts(after,history,before)
     if(hasCompleteSchema(beforeHistory)) validateProducts(before,beforeHistory)
@@ -192,6 +191,10 @@ export function publicationPlan({beforeSource, afterSource, history, beforeHisto
         const record=records.get(id)
         requireCondition(record,'Registro histórico removido definitivamente.')
         requireCondition(record.evidence?.imageSha256===prior.evidence?.imageSha256,'Fingerprint principal histórico foi alterado.')
+        if(prior.consolidatedInto) requireCondition(JSON.stringify(record.snapshot)===JSON.stringify(prior.snapshot)
+            && record.consolidatedInto===prior.consolidatedInto && record.consolidatedVariationId===prior.consolidatedVariationId
+            && record.consolidatedAt===prior.consolidatedAt && record.consolidationReason===prior.consolidationReason
+            && record.publicSlug===prior.publicSlug,'Consolidação histórica foi alterada sem revisão manual.')
         if(recordArchived(prior)&&recordArchived(record)) requireCondition(JSON.stringify(prior.snapshot)===JSON.stringify(record.snapshot) && (prior.publicSlug || prior.snapshot?.slug)===(record.publicSlug || record.snapshot?.slug),'Snapshot arquivado foi alterado sem restauração.')
     }
     const current = new Map(after.map((p, index) => [idsAfter[index], p]))
@@ -298,13 +301,7 @@ async function publish() {
     const push = git(['push', 'origin', 'HEAD:refs/heads/main'], {authenticated: true, optional: true})
     requireCondition(push.ok || remoteHead() === commit, 'Push não confirmado; confira origin/main. Não houve force nem reescrita do histórico.')
     await summary(`### Commit enviado\nCommit: \`${commit}\` em origin/main. Arquivos: ${plan.files.length}. Produtos novos: ${plan.newProducts.length}; restaurados: ${plan.restoredProducts.length}; arquivados: ${plan.archivedProducts.length}.\nRestaurados: ${plan.restoredProducts.map(product=>product.nome).join('; ') || 'Nenhum'}.\nArquivados: ${plan.archivedProducts.map(product=>product.nome).join('; ') || 'Nenhum'}.`)
-    try {
-        await api('/pages/builds', 'POST')
-        await summary('Build solicitado ao GitHub Pages já configurado, sem alterar domínio, DNS, HTTPS, CNAME ou origem da publicação. O resultado do deploy pode ser acompanhado no workflow existente de Pages.')
-    } catch(error) {
-        await summary(`### Publicação do Pages precisa de revisão\nO commit \`${commit}\` já foi enviado com dados validados, mas o GitHub não confirmou a solicitação de build. Não foi feito rollback ou outro commit. Confira a permissão pages:write e solicite novamente o build existente.`)
-        throw error
-    }
+    await summary('O job seguinte chama Publicar site restrito com este commit. Somente o artefato validado será enviado ao Pages; não é solicitado build da raiz.')
     if(process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `commit=${commit}\n`, 'utf8')
 }
 

@@ -156,7 +156,9 @@ export async function renderCatalogo({root,url=SOURCE_URL,width=1440,height=1100
             return items.map((item,domOrder)=>{
                 const rootId=item.sourceKey.split(':produto:')[0], candidates=[]
                 for(const block of roots.get(rootId)||[]){
-                    const exact=[...block.querySelectorAll('p')].filter(p=>compact(clean(p.textContent))===compact(item.nome))
+                    // O título fonte conserva descrições explícitas que o parser
+                    // separou do nome. Exige o mesmo parágrafo, nunca um prefixo.
+                    const exact=[...block.querySelectorAll('p')].filter(p=>compact(clean(p.textContent))===compact(item.sourceTitle || item.nome))
                     for(const p of exact){
                         const rect=p.getBoundingClientRect(),blockRect=block.getBoundingClientRect(),ancestors=[]
                         let visible=rect.width>0&&rect.height>0,reason=null
@@ -182,8 +184,11 @@ export async function renderCatalogo({root,url=SOURCE_URL,width=1440,height=1100
             })
         },items)
         const ordered=orderVisualNodes(nodes)
+        // Fotos candidatas são auditadas separadamente; nunca viram vínculos da legenda.
+        const associationRequests=[...new Map(parsed.items.filter(item=>item.imageAssociation).map(item=>[item.imageAssociation.scopeKey,item.imageAssociation])).values()]
+            .flatMap(scope=>scope.imageUrls.map((imageUrl,index)=>({imageUrl,sourceKey:'association:'+scope.scopeKey+':'+index})))
         const imageAudit=fingerprintImages
-            ? await fingerprintCatalogImages({items:parsed.items,evaluate:(fn,...args)=>cdp.evaluate(fn,...args),readResource:async url=>{
+            ? await fingerprintCatalogImages({items:[...parsed.items.filter(item=>item.imageUrl),...associationRequests],evaluate:(fn,...args)=>cdp.evaluate(fn,...args),readResource:async url=>{
                 const response=nativeImages.get(url)
                 if(!response)return null
                 await waitFor(()=>finishedRequests.has(response.requestId),20000)

@@ -41,11 +41,12 @@ function historicalHashes(record){
 export function buildSourceIdentities({products,history,previous=history.sourceIdentities,confirmedAt=new Date().toISOString(),runId='bootstrap-source-identities',localEvidence=[],newProductIds=[]}={}){
     assert.ok(Array.isArray(products)&&Array.isArray(history?.products))
     assert.ok(validDate(confirmedAt)&&typeof runId==='string'&&runId)
-    const prior=new Map([...list(previous?.archivedIdentities),...list(previous?.identities)].map(identity=>[identity.id,identity]))
+    const prior=new Map([...list(previous?.consolidatedIdentities),...list(previous?.archivedIdentities),...list(previous?.identities)].map(identity=>[identity.id,identity]))
     const records=new Map(history.products.map(record=>[record.id,record]))
     const publicIds=new Set(products.map(product=>productId(product,products)))
-    for(const id of prior.keys())if(!publicIds.has(id))assert.ok(records.get(id)?.archivedAt,'Identidade anterior saiu do mapa sem arquivamento histórico: '+id)
+    for(const id of prior.keys())if(!publicIds.has(id))assert.ok(records.get(id)?.archivedAt||records.get(id)?.consolidatedInto,'Identidade anterior saiu do mapa sem arquivamento histórico: '+id)
     const archivedIdentities=[...prior.values()].filter(identity=>!publicIds.has(identity.id)&&records.get(identity.id)?.archivedAt).map(identity=>structuredClone(identity))
+    const consolidatedIdentities=[...prior.values()].filter(identity=>!publicIds.has(identity.id)&&records.get(identity.id)?.consolidatedInto).map(identity=>structuredClone(identity))
     const codeCounts=new Map()
     for(const product of products)if(cleanCode(product.codigoFornecedor))codeCounts.set(product.codigoFornecedor,(codeCounts.get(product.codigoFornecedor)||0)+1)
     const identities=products.map(product=>{
@@ -87,7 +88,7 @@ export function buildSourceIdentities({products,history,previous=history.sourceI
         }
     })
     const counts={strong:identities.filter(identity=>identity.sourceIdentityStatus==='strong').length,legacyResolved:identities.filter(identity=>identity.sourceIdentityStatus==='legacy-resolved').length,legacyUnresolved:identities.filter(identity=>identity.sourceIdentityStatus==='legacy-unresolved').length}
-    const result={version:1,createdAt:previous?.createdAt||confirmedAt,runId,identities,archivedIdentities,counts}
+    const result={version:1,createdAt:previous?.createdAt||confirmedAt,runId,identities,archivedIdentities,...(consolidatedIdentities.length?{consolidatedIdentities}:{}),counts}
     assert.ok(newProductIds.every(id=>identities.some(identity=>identity.id===id&&identity.sourceIdentityStatus==='strong')),'Produto novo deve nascer com identidade forte.')
     validateSourceIdentities(result,products)
     return result
@@ -100,10 +101,12 @@ export function validateSourceIdentities(map,products){
     assert.equal(new Set(map.identities.map(identity=>identity.id)).size,products.length,'Identidade de origem duplicada.')
     assert.ok(map.archivedIdentities===undefined||Array.isArray(map.archivedIdentities),'Mapa histórico de arquivados inválido.')
     const archived=list(map.archivedIdentities)
+    const consolidated=list(map.consolidatedIdentities)
     assert.equal(new Set(archived.map(identity=>identity.id)).size,archived.length,'Identidade arquivada duplicada.')
     assert.ok(archived.every(identity=>!ids.has(identity.id)),'Identidade pública também está arquivada.')
+    assert.equal(new Set([...map.identities,...archived,...consolidated].map(i=>i.id)).size,map.identities.length+archived.length+consolidated.length,'Identidade repetida entre estados.')
     assert.ok(map.identities.every(identity=>ids.has(identity.id)),'Identidade pública fora do catálogo.')
-    for(const identity of [...map.identities,...archived]){
+    for(const identity of [...map.identities,...archived,...consolidated]){
         assert.ok(typeof identity.id==='string'&&identity.id.trim()&&levels.has(identity.sourceIdentityStatus))
         assert.ok(identity.references.every(isCode)&&identity.sourceImages.every(image=>isHash(image.sha256)))
         for(const image of identity.sourceImages)if(image.visual)validateVisualFingerprint(image.visual)

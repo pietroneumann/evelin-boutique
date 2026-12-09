@@ -27,9 +27,9 @@ function fixture() {
 }
 
 test('Pages aceita somente origem e identidade já autorizadas', () => {
-    const pages = {build_type: 'legacy', source: {branch: 'main', path: '/'}, cname: 'evelinboutiquedelivery.com.br', https_enforced: true}
+    const pages = {build_type: 'workflow', cname: 'evelinboutiquedelivery.com.br', https_enforced: true}
     assert.doesNotThrow(() => assertPagesConfiguration(pages, {default_branch: 'main'}))
-    for(const changed of [{...pages, build_type: 'workflow'}, {...pages, source: {branch: 'gh-pages', path: '/'}}, {...pages, cname: 'outro.example'}, {...pages, https_enforced: false}]){
+    for(const changed of [{...pages, build_type: 'legacy'}, {...pages, build_type: 'desconhecido'}, {...pages, cname: 'outro.example'}, {...pages, https_enforced: false}]){
         assert.throws(() => assertPagesConfiguration(changed, {default_branch: 'main'}))
     }
     assert.throws(() => assertPagesConfiguration(pages, {default_branch: 'outra'}))

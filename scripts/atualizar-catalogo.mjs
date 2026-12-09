@@ -32,6 +32,7 @@ export function formatSummary(report) {
     ]:[]
     const lines = ['## Atualização do catálogo', '', escape(report.mensagem || 'Validações concluídas.'), '',
         `- Data: ${escape(report.data || new Date().toISOString())}`,
+        ...(report.quarentena?.active?[`- Estado: ${escape(report.status)}; ambiguidades críticas: ${report.criticalAmbiguities}; grupos em quarentena: ${report.quarantinedGroups}.`,`- Identidades bloqueadas: ${report.quarentena.productIds.length}; ocorrências bloqueadas: ${report.quarentena.sourceKeys.length}; operações destrutivas e restaurações desabilitadas neste ciclo.`]:[]),
         `- Produtos antes: ${report.anterior ?? report.antes ?? counts.publicBefore ?? 'não calculado'}; produtos depois: ${report.total ?? 'não calculado'}.`,
         ...identitySummary,
         `- Novos produtos: ${report.novos || 0}; variantes novas: ${report.variantesNovas || 0}; reutilizados: ${report.reutilizados || 0}.`,
@@ -70,6 +71,8 @@ const pick=(value,keys)=>Object.fromEntries(keys.filter(key=>value?.[key]!==unde
 /** Somente contagens e segurança vão ao stdout/Actions; listas completas ficam locais. */
 export function compactReport(report,artifacts=null) {
     const output=Object.fromEntries(Object.entries(report).filter(([key])=>publicFields.has(key)))
+    Object.assign(output,pick(report,['status','criticalAmbiguities','quarantinedGroups','destructiveOperationsAllowed']))
+    if(report.quarentena)output.quarentena=pick(report.quarentena,['status','active','criticalAmbiguities','quarantinedGroups','sourceKeys','productIds','fatalReasons','destructiveOperationsAllowed'])
     if(Array.isArray(report.revisoes))output.revisoes=report.revisoes.map(review=>pick(review,['nome','codigo','sourceKeys','motivo','estado']))
     if(Array.isArray(report.lotesNovidades))output.lotesNovidades=report.lotesNovidades.map(batch=>pick(batch,['id','nome']))
     if(report.fonteProblemas) output.fonteProblemas=report.fonteProblemas.map(problem=>pick(problem,['code','blockId','sourceKey']))
@@ -79,7 +82,7 @@ export function compactReport(report,artifacts=null) {
             ...(reconciliation.identityCounts?{identityCounts:pick(reconciliation.identityCounts,['strong','legacyResolved','legacyUnresolved'])}:{}),
             counts:reconciliation.counts || {},archiveBlockedReasons:reconciliation.archiveBlockedReasons || [],
             ...(reconciliation.ambiguityBreakdown?{ambiguityBreakdown:reconciliation.ambiguityBreakdown}:{}),
-            safety:{...pick(safety,['stable','safeToArchive','safeToRestore','massRemovalBlocked','expectedRange','policy']),
+            safety:{...pick(safety,['status','stable','safeToArchive','safeToRestore','massRemovalBlocked','expectedRange','policy','destructiveOperationsAllowed']),
                 anchors:(safety.anchors || []).map(anchor=>pick(anchor,['recognized','anchorUsed','frontier','score','confidence'])),
                 readings:(safety.readings || []).map(read=>pick(read,['id','index','startedAt','completedAt','httpChromeConsistent','complete','imagesComplete','sourceCount']))}}
     }

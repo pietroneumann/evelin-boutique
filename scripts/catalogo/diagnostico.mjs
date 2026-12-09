@@ -49,8 +49,12 @@ export function reconcileRendered(http, rendered, {allowPartial=false} = {}) {
     }
     kept.sort((a,b)=>a.node.visualOrder-b.node.visualOrder)
     const update=items=>({items,errors:[...http.errors],stats:{...http.stats,candidateCount:items.length,recognizedProducts:items.length,productsWithoutImages:items.filter(i=>!i.imageUrl).length}})
-    const visibleImage=entry=>entry.node.imageURLs?.length===1?entry.node.imageURLs[0]:entry.dom.imageUrl
-    const first=update(kept.map((entry,sourceOrder)=>({...entry.http,imageUrl:visibleImage(entry),sourceOrder})))
+    const visibleImage=entry=>entry.http.imageAssociation?null:entry.node.imageURLs?.length===1?entry.node.imageURLs[0]:entry.dom.imageUrl
+    for(const entry of kept)if(entry.http.imageAssociation)assert.deepEqual(
+        [entry.http.imageAssociation.sourceBlocks,entry.http.imageAssociation.bounded,entry.http.imageAssociation.imageUrls.length],
+        [entry.dom.imageAssociation?.sourceBlocks,entry.dom.imageAssociation?.bounded,entry.dom.imageAssociation?.imageUrls.length],
+        'HTTP e Chrome divergem no escopo da associação ambígua.')
+    const first=update(kept.map((entry,sourceOrder)=>({...entry.http,...(entry.dom.imageAssociation?{imageAssociation:entry.dom.imageAssociation}:{}),imageUrl:visibleImage(entry),sourceOrder})))
     const browser=update(kept.map((entry,sourceOrder)=>({...entry.dom,imageUrl:visibleImage(entry),sourceOrder})))
     assert.equal(materialSignature(first),materialSignature(browser),'HTTP e Chrome divergem na ordem visual reconciliada.')
     const visibleKeys=new Set(kept.map(entry=>entry.http.sourceKey))
@@ -79,6 +83,10 @@ export async function readVerifiedCatalog({root,fetchImpl=fetch,renderSource=ren
                 const image=fingerprints.find(image=>image.sourceKeys?.includes(item.sourceKey))
                 item.imageSha256=image?.status===200?image.sha256:null
                 if(image?.status===200&&image.visual)item.imageVisual=image.visual
+                if(item.imageAssociation)item.associationImages=item.imageAssociation.imageUrls.map((url,index)=>{
+                    const record=fingerprints.find(image=>image.sourceKeys?.includes('association:'+item.imageAssociation.scopeKey+':'+index))
+                    return {sha256:record?.status===200?record.sha256:null,decodedPixelSha256:record?.visual?.decodedPixelSha256??null}
+                })
             }
         }
         const completedAt=new Date().toISOString()

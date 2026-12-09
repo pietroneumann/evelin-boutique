@@ -8,6 +8,7 @@ import {requestBytes, inspectImage, validateImageFiles} from './imagens.mjs'
 import {planUpdate, assertStableReadings} from './atualizador.mjs'
 import {reconcileCatalog, applyReconciliation} from './reconciliacao.mjs'
 import {buildSourceIdentities,validateSourceIdentities} from './identidades.mjs'
+import {assertQuarantinePreserved} from './quarentena.mjs'
 
 /** Lançamentos e reconciliação formam uma única transação, validada antes da escrita. */
 export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch,renderSource,now=new Date(),onReport=()=>{},automaticArchive=false,recordObservations=false}) {
@@ -34,7 +35,7 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
         reconciliation=reconcile(products,history)
         assertStableReadings(readings.first,readings.second)
         assert.equal(reconciliation.safety.reasons.length,0,'Fonte não validada contra o histórico anterior: '+reconciliation.safety.reasons.join(', '))
-        result=await planUpdate({products,history,parsed:readings.first,now,restorable:reconciliation.restoreCandidates,loadImage:async url=>{
+        result=await planUpdate({products,history,parsed:readings.first,now,quarantine:reconciliation.safety.quarantine,restorable:reconciliation.safety.safeToRestore?reconciliation.restoreCandidates:[],loadImage:async url=>{
             const item=readings.first.items.find(item=>item.imageUrl===url)
             const bytes=readings.cycles[0].rendered.imageBytes?.get(item?.sourceKey) || (await requestBytes(url,{fetchImpl})).bytes
             return {bytes,metadata:await inspectImage(bytes)}
@@ -47,15 +48,17 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
             result.history=structuredClone(result.history)
             result.history.sourceIdentities=buildSourceIdentities({products:result.products,history:result.history,previous:history.sourceIdentities,
                 confirmedAt:now.toISOString(),runId:readings.cycles[0].proof.id,newProductIds:result.additions.map(addition=>productId(addition.product,result.products))})
+            const blocked=new Set(reconciliation.safety.quarantine.productIds)
+            for(const key of ['identities','archivedIdentities','consolidatedIdentities'])if(result.history.sourceIdentities[key])result.history.sourceIdentities[key]=result.history.sourceIdentities[key].map(identity=>blocked.has(identity.id)?structuredClone(history.sourceIdentities[key].find(old=>old.id===identity.id)):identity)
         }
         // A nova âncora é validada antes de procurar ausências no catálogo inteiro.
         reconciliation=reconcile(result.products,result.history)
-        assert.ok(reconciliation.safety.reasons.length===0&&(!automaticArchive||reconciliation.safety.safeToArchive),
+        assert.ok(reconciliation.safety.reasons.length===0&&(!automaticArchive||reconciliation.safety.safeToArchive||reconciliation.safety.quarantine.active),
             'Reconciliação bloqueada: '+reconciliation.archiveBlockedReasons.join(', '))
         const preparedHistory=reconciliation.projectedIdentityMap?{...result.history,sourceIdentities:reconciliation.projectedIdentityMap}:result.history
         const transition=applyReconciliation({products:result.products,history:preparedHistory,reconciliation,now,
-            archive:automaticArchive&&reconciliation.allowArchive&&reconciliation.archiveCandidates.length>0,restore:reconciliation.restoreCandidates.length>0})
-        const observationChanged=recordObservations&&history.reconciliation?.persistObservations===true&&reconciliation.projectedIdentityMap&&
+            archive:automaticArchive&&reconciliation.safety.safeToArchive&&reconciliation.allowArchive&&reconciliation.archiveCandidates.length>0,restore:reconciliation.safety.safeToRestore&&reconciliation.restoreCandidates.length>0})
+        const observationChanged=!reconciliation.safety.quarantine.active&&recordObservations&&history.reconciliation?.persistObservations===true&&reconciliation.projectedIdentityMap&&
             JSON.stringify(reconciliation.projectedIdentityMap)!==JSON.stringify(history.sourceIdentities)
         if(observationChanged){
             transition.history=structuredClone(transition.history)
@@ -64,12 +67,15 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
                 states:reconciliation.publicRows.map(row=>({id:row.id,state:row.threeState,...(row.threeState==='PRESENTE'?{confirmedSourceImages:row.confirmedSourceImages}:{})})),previousRun:history.reconciliation?.lastObservationEvidence?.runId??null}}
         }
         const counts=validateProducts(transition.products,transition.history,products)
+        assertQuarantinePreserved({quarantine:reconciliation.safety.quarantine,beforeProducts:products,afterProducts:transition.products,beforeHistory:history,afterHistory:transition.history})
         const tombstones=transition.history.products.filter(record=>record.archivedAt).map(record=>({id:record.id,slug:record.publicSlug||record.snapshot?.slug}))
         const updatedSource=site.archiveArray?writeProducts(source,transition.products,{archivedProducts:tombstones}):writeProducts(source,transition.products)
         assertRuntimeUnchanged(source,updatedSource)
         await validateImageFiles(root,transition.products,transition.history,result.pending)
         const changed=result.additions.length>0||transition.changed||Boolean(observationChanged)
-        const report={...baseReport(),...counts,changed,novos:result.additions.length,novosLotes:result.batch?1:0,
+        const quarantine=reconciliation.safety.quarantine
+        const report={...baseReport(),...counts,changed,status:reconciliation.safety.status,criticalAmbiguities:quarantine.criticalAmbiguities,quarantinedGroups:quarantine.quarantinedGroups,destructiveOperationsAllowed:reconciliation.safety.destructiveOperationsAllowed,
+            quarentena:quarantine,novos:result.additions.length,novosLotes:result.batch?1:0,
             variantesNovas:result.additions.filter(addition=>addition.product.variantGroup).length,reutilizados:result.knownCount,
             restaurados:transition.restored.length,arquivados:transition.archived.length,
             nomes:result.additions.map(addition=>addition.product.nome),nomesRestaurados:transition.restored.map(row=>row.nome),nomesArquivados:transition.archived.map(row=>row.nome),

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {digest, normalize, productId, productSlug, regularPrice, applyBatches} from './model.mjs'
 import {explicitType, locateKnownFrontier, materialSignature} from './fronteira.mjs'
 import {reconcileSourceIdentities} from './correspondencia-global.mjs'
+import {buildQuarantine,quarantined} from './quarentena.mjs'
 
 const normalizedName = value => normalize(value).replace(/\s+/gu, '')
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/iu.test(value)
@@ -93,7 +94,7 @@ function sourceRow(item,index) {
         imageSha256:validHash(imageHash(item))?imageHash(item):null,sharedImage:item.sharedImage===true}
 }
 
-function readingProof(parsed,proof,index) {
+function readingProof(parsed,proof,index,quarantine) {
     const metadata=proof || {}
     const comparison=metadata.comparison || {}
     return {id:metadata.id || metadata.readId || null,index,
@@ -101,7 +102,7 @@ function readingProof(parsed,proof,index) {
         completedAt:metadata.completedAt || metadata.completed?.utc || null,
         httpChromeConsistent:metadata.httpChromeConsistent===true || metadata.httpDomConsistent===true || (comparison.materialDifferences===0 && comparison.httpCount===comparison.chromeCount && comparison.visibleCount===parsed.items.length),
         complete:metadata.complete===true && safeArray(parsed.errors).length===0,
-        imagesComplete:(metadata.imagesComplete===true || metadata.fingerprintsComplete===true) && parsed.items.every(item=>validHash(imageHash(item))),
+        imagesComplete:(metadata.imagesComplete===true || metadata.fingerprintsComplete===true) && parsed.items.every(item=>validHash(imageHash(item))||quarantine.active&&!quarantine.fatalReasons.length&&quarantined(quarantine,item)),
         sourceCount:parsed.items.length,
         materialSignature:materialSignature(parsed),
         imageSignature:digest(JSON.stringify(parsed.items.map(item=>[item.sourceKey,imageHash(item)]))),
@@ -122,7 +123,8 @@ export function archivePolicy(products,history) {
 }
 
 function assessSource({history,first,second,firstRead,secondRead,products}) {
-    const readings=[readingProof(first,firstRead,1),readingProof(second,secondRead,2)]
+    const quarantine=buildQuarantine({products,history,first,second})
+    const readings=[readingProof(first,firstRead,1,quarantine),readingProof(second,secondRead,2,quarantine)]
     const reasons=[]
     if(!readings.every(read=>read.id) || readings[0].id===readings[1].id) reasons.push('leituras-independentes-nao-comprovadas')
     if(!readings.every(read=>typeof read.startedAt==='string'&&Number.isFinite(Date.parse(read.startedAt))&&typeof read.completedAt==='string'&&Number.isFinite(Date.parse(read.completedAt)))) reasons.push('horarios-das-leituras-nao-comprovados')
@@ -138,8 +140,9 @@ function assessSource({history,first,second,firstRead,secondRead,products}) {
     if(!expectedRange.minimum || !expectedRange.maximum || readings.some(read=>read.sourceCount<expectedRange.minimum || read.sourceCount>expectedRange.maximum)) reasons.push('quantidade-da-fonte-fora-do-intervalo-historico')
     for(const parsed of [first,second]) {
         const stats=parsed.stats || {}
-        if((stats.candidateCount!==undefined&&stats.candidateCount!==parsed.items.length) || (stats.orphanPriceLines || 0)>0 || (stats.productsWithoutImages || 0)>0 || (history.source?.validation?.structuralFormat && stats.structuralFormat!==history.source.validation.structuralFormat)) reasons.push('estrutura-da-fonte-incompleta')
-        if(parsed.items.some(item=>safeArray(item.reviewReasons).some(reason=>/NAME|TYPE|IMAGE|REFERENCE|STRUCTURE|SOURCE/iu.test(reason)))) reasons.push('identidade-critica-ambigua-na-fonte')
+        const missing=Math.max(0,(stats.productsWithoutImages||0)-parsed.items.filter(item=>!item.imageUrl&&quarantined(quarantine,item)).length)
+        if((stats.candidateCount!==undefined&&stats.candidateCount!==parsed.items.length) || (stats.orphanPriceLines || 0)>0 || missing>0 || (history.source?.validation?.structuralFormat && stats.structuralFormat!==history.source.validation.structuralFormat)) reasons.push('estrutura-da-fonte-incompleta')
+        if(parsed.items.some(item=>!quarantined(quarantine,item)&&safeArray(item.reviewReasons).some(reason=>/NAME|TYPE|IMAGE|REFERENCE|STRUCTURE|SOURCE/iu.test(reason)))) reasons.push('identidade-critica-ambigua-na-fonte')
     }
     const anchors=[]
     for(const parsed of [first,second]) {
@@ -148,7 +151,13 @@ function assessSource({history,first,second,firstRead,secondRead,products}) {
     }
     if(!anchors.every(anchor=>anchor.recognized)) reasons.push('ancora-nao-reconhecida')
     else if(anchors[0].anchorUsed!==anchors[1].anchorUsed || anchors[0].frontier!==anchors[1].frontier) reasons.push('fronteiras-divergentes')
-    return {readings,stable,expectedRange,anchors,reasons:unique(reasons),policy:archivePolicy(products,history)}
+    for(const found of anchors.filter(anchor=>anchor.recognized)){
+        const anchor=[history.source.frontier,...safeArray(history.source.fallbackFrontiers)].find(anchor=>anchor?.batchId===found.anchorUsed)
+        if(anchor?.entries.some(entry=>quarantine.productIds.includes(entry.productId)||safeArray(entry.sourceKeys).some(key=>quarantine.sourceKeys.includes(key))))reasons.push('quarentena-intersecta-ancora-utilizada')
+    }
+    reasons.push(...quarantine.fatalReasons)
+    return {readings,stable,expectedRange,anchors,reasons:unique(reasons),policy:archivePolicy(products,history),quarantine,
+        status:reasons.length?'blocked':quarantine.status,destructiveOperationsAllowed:!quarantine.active&&reasons.length===0}
 }
 
 /** Reconciliação conservadora: nenhuma decisão visual é inferida pela cor ou pelo nome. */
@@ -161,6 +170,7 @@ export function reconcileCatalog({products,history,first,second,firstRead,second
     const safety=assessSource({products,history,first,second,firstRead,secondRead})
     if(history.sourceIdentities?.version===1)return reconcileSourceIdentities({products,history,first,second,firstRead,secondRead,safety,now,allowArchive,allowRestore})
     const matches=parsed=>parsed.items.map((item,index)=>{
+        if(quarantined(safety.quarantine,item))return {item,index,strong:[],plausible:[]}
         const sameCodePhotos=code(item.codigoFornecedor)?parsed.items.filter(other=>code(other.codigoFornecedor)===code(item.codigoFornecedor)&&other.categoria===item.categoria&&normalizedName(other.nome)===normalizedName(item.nome)):[]
         const multipleCodePhotos=new Set(sameCodePhotos.map(other=>imageHash(other)||other.sourceKey)).size>1
         const candidates=records.map(record=>({record,product:byId.get(record.id),evidence:evidenceFor(item,record,byId.get(record.id),multipleCodePhotos)})).filter(entry=>entry.evidence)
@@ -174,6 +184,10 @@ export function reconcileCatalog({products,history,first,second,firstRead,second
     for(const record of records) {
         const product=byId.get(record.id)
         const known=publicRecord(record,product,products)
+        if(safety.quarantine.productIds.includes(record.id)){
+            const row={...known,scope:'public',threeState:'AMBIGUO',status:'ambíguo',reason:'AMBIGUIDADE_QUARENTENADA',positions:[]}
+            ambiguous.push(row);if(product)publicRows.push(row);continue
+        }
         const foundFirst=firstMatches.filter(match=>uniqueMatch(match,record.id))
         const foundSecond=secondMatches.filter(match=>uniqueMatch(match,record.id))
         const belongsToDifferentKnownIdentity=match=>{
@@ -204,11 +218,11 @@ export function reconcileCatalog({products,history,first,second,firstRead,second
             ambiguous.push(value);publicRows.push(value);continue
         }
         const searched={reference:Boolean(known.codigoFornecedor),typeName:true,sourceFingerprints:sourceHashes(record).length,publicImageFingerprint:validHash(record.evidence?.imageSha256),historicalSourceKeys:safeArray(record.evidence?.sourceKeys).length,descriptionAvailable:Boolean(description(snapshots(record,product).descricao)),sizesAvailable:Array.isArray(snapshots(record,product).tamanhos)}
-        const value={...known,status:safety.reasons.length?'ausencia-nao-confirmada':'ausente-na-fonte',confirmed:safety.reasons.length===0,reason:'nenhuma-identidade-confiavel-ou-correspondencia-plausivel-nas-duas-leituras',searchedEvidence:searched,readings:safety.readings,positions:[]}
+        const value={...known,status:safety.reasons.length||safety.quarantine.active?'ausencia-nao-confirmada':'ausente-na-fonte',confirmed:safety.reasons.length===0&&!safety.quarantine.active,reason:'nenhuma-identidade-confiavel-ou-correspondencia-plausivel-nas-duas-leituras',searchedEvidence:searched,readings:safety.readings,positions:[]}
         absentPublic.push(value);publicRows.push(value)
-        if(!safety.reasons.length) archiveCandidates.push({...value,status:'candidato-a-arquivamento'})
+        if(!safety.reasons.length&&!safety.quarantine.active) archiveCandidates.push({...value,status:'candidato-a-arquivamento'})
     }
-    const unresolved=secondMatches.filter(match=>!sourceRows[match.index].productIds.length)
+    const unresolved=secondMatches.filter(match=>!sourceRows[match.index].productIds.length&&!quarantined(safety.quarantine,match.item))
     const groups=new Map()
     for(const match of unresolved) {
         const item=match.item
@@ -236,6 +250,7 @@ export function reconcileCatalog({products,history,first,second,firstRead,second
         for(const entry of group)sourceRows[entry.index].status=row.status
     }
     const archiveBlockedReasons=[...safety.reasons]
+    if(safety.quarantine.active)archiveBlockedReasons.push('ambiguidade-critica-quarentenada')
     if(absentPublic.length>safety.policy.limit) archiveBlockedReasons.push('retirada-em-massa-acima-do-orcamento-historico')
     const safeToMutate=archiveBlockedReasons.length===0
     for(const candidate of archiveCandidates)candidate.eligibleForArchive=safeToMutate
