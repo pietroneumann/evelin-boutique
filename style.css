@@ -288,7 +288,7 @@ nav a:hover {
     padding: 60px 8%;
     box-sizing: border-box;
     background-color: #FAF7F2;
-    background-image: linear-gradient(90deg, #FAF7F2 0%, rgba(250, 247, 242, .97) 30%, rgba(250, 247, 242, .65) 46%, rgba(250, 247, 242, 0) 65%), url('assets/imagens/banner-vestido-rejane.png');
+    background-image: linear-gradient(90deg, #FAF7F2 0%, rgba(250, 247, 242, .97) 30%, rgba(250, 247, 242, .65) 46%, rgba(250, 247, 242, 0) 65%), none;
     background-size: 100% 100%, auto 100%;
     background-position: center, right center;
     background-repeat: no-repeat;
@@ -2056,7 +2056,7 @@ header nav { align-items: center; }
     #inicio {
         min-height: 0;
         padding: 36px 20px 420px;
-        background-image: linear-gradient(180deg, #FAF7F2 0%, #FAF7F2 calc(100% - 400px), rgba(250, 247, 242, 0) calc(100% - 388px)), url('assets/imagens/banner-vestido-rejane.png');
+        background-image: linear-gradient(180deg, #FAF7F2 0%, #FAF7F2 calc(100% - 400px), rgba(250, 247, 242, 0) calc(100% - 388px)), none;
         background-size: 100% 100%, auto 400px;
         background-position: center, right bottom;
     }
@@ -2214,6 +2214,7 @@ section {
         flex-direction: column;
     }
 }
+/* Loja: hierarquia comercial e controles de escolha. */
 .variacoes-produto {
     border: 0;
     padding: 0;
@@ -2272,3 +2273,84 @@ section {
     text-decoration: underline;
     cursor: pointer;
 }
+/* 15. Experiência de boutique */
+body { color:#322b2c; background:#fcfaf7; }
+button, input, select { font:inherit; }
+button { margin-top:0; }
+header { background:#fffaf6; border-bottom:1px solid #e9ddd7; }
+.marca h1 { font-size:21px; letter-spacing:-.5px; }
+.marca p { font-size:12px; }
+#inicio { background:#f1e5df !important; display:grid; grid-template-columns:1.05fr 1fr; align-items:center; min-height:0; padding:0; overflow:hidden; }
+#inicio .hero-conteudo { padding:64px max(28px,calc((100vw - 1200px)/2)); padding-right:45px; max-width:none; }
+#inicio h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(34px,4.3vw,64px); line-height:1.06; letter-spacing:-1.5px; }
+.hero-foto-real { width:100%; height:610px; object-fit:contain; background:#eee4dc; display:block; }
+.hero-botoes { display:flex; flex-wrap:wrap; gap:12px; }
+.hero-botoes > * { min-height:48px; box-sizing:border-box; }
+.beneficios-loja { display:flex; justify-content:center; gap:50px; padding:22px; border-bottom:1px solid #e9ddd7; font-size:14px; }
+#novidades,#categorias,#catalogo,#entrega-selecao,#como-comprar { padding:60px 24px; }
+section h2 { font-family:Georgia,serif; font-size:clamp(28px,3vw,40px); font-weight:400; }
+.link-colecao { background:transparent; border:0; text-decoration:underline; margin:0 0 26px; }
+.produtos { max-width:1100px; gap:24px; }
+.produto { border:1px solid #e9ddd7; border-radius:14px; padding:14px; background:#fff; box-shadow:0 4px 20px #322b2c06; text-align:left; display:flex; flex-direction:column; }
+.produto h3 { font-size:18px; font-weight:500; margin:16px 0 6px; }
+.produto .preco { font-size:23px; font-weight:700; color:#503a40; margin:12px 0; }
+.produto .area-imagem-produto { background:#f7f3ee; border-radius:9px; }
+.produto .area-imagem-produto img { object-fit:contain; }
+.produto .categoria-produto,.tamanhos-produto { color:#73646a; font-size:13px; }
+.produto .escolha-tamanho { margin-top:auto; }
+.produto .adicionar-sacola { width:100%; background:#663e4c; color:#fff; border-color:#663e4c; min-height:48px; }
+.produto .acoes-secundarias { display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; margin-top:10px; }
+.produto .botao-whatsapp { background:transparent; color:#503a40; padding:12px 0; font-size:13px; text-decoration:underline; }
+.categorias { gap:16px; max-width:1100px; margin:auto; }
+#entrega-selecao { text-align:center; background:#f2ebe6; }
+#entrega-selecao .produtos { margin-top:30px; }
+#dialogo-produto { width:min(1050px,calc(100vw - 32px)); max-width:1050px; }
+#conteudo-detalhe > .produto { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:30px; box-shadow:none; border:0; }
+#conteudo-detalhe .area-imagem-produto { grid-column:1; grid-row:1 / span 14; height:650px; position:sticky; top:0; }
+#conteudo-detalhe .produto > :not(.abrir-detalhe) { grid-column:2; min-width:0; }
+#conteudo-detalhe .produto .preco { grid-row:3; font-size:30px; }
+.chips-tamanho { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.chips-tamanho button { min-width:44px; min-height:44px; background:#fff; }
+.chips-tamanho button[aria-pressed=true] { background:#663e4c; color:#fff; border-color:#663e4c; }
+.quantidade-produto { display:flex; align-items:center; gap:10px; margin:15px 0; }
+.quantidade-produto button { min-width:44px; min-height:44px; padding:8px; }
+.quantidade-produto input { width:54px; padding:10px 4px; text-align:center; border:1px solid #cbb5bc; border-radius:8px; }
+.quantidade-produto label { font-size:12px; display:grid; gap:4px; }
+.item-sacola { background:#fff; border:1px solid #e9ddd7; border-radius:12px; padding:16px; }
+#whatsapp-sacola { background:#663e4c; color:#fff; width:100%; box-sizing:border-box; text-align:center; min-height:48px; }
+#abrir-filtros,.navegacao-mobile { display:none; }
+#dialogo-filtros { width:min(500px,calc(100vw - 36px)); max-height:85dvh; box-sizing:border-box; border:0; border-radius:18px; padding:22px; }
+#dialogo-filtros::backdrop { background:#322b2c80; }
+.cabecalho-filtros { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+#conteudo-filtros { display:grid; gap:20px; margin:20px 0; }
+#conteudo-filtros select { width:100%; min-height:46px; }
+#conteudo-filtros > div > label { display:block; margin-bottom:8px; }
+@media(max-width:1000px) { .beneficios-loja { gap:20px; } #inicio .hero-conteudo { padding:35px 25px; } .hero-foto-real { height:530px; } }
+@media(max-width:768px) {
+ header { padding:12px 18px; } .marca h1 { font-size:18px; } .marca img { width:45px; height:45px; } .marca p { font-size:11px; }
+ header .acoes-cliente { display:none; } header nav { gap:16px; justify-content:center; } header nav a { font-size:13px; }
+ #inicio { grid-template-columns:1fr 1fr; } #inicio .hero-conteudo { padding:26px 20px; } #inicio h2 { font-size:36px; } .hero-foto-real { height:490px; }
+ .beneficios-loja { gap:12px; font-size:11px; padding:16px 12px; text-align:center; }
+ #abrir-filtros { display:block; width:100%; margin:18px 0; min-height:48px; }
+ #novidades,#categorias,#catalogo,#entrega-selecao,#como-comprar { padding:40px 18px; }
+ .navegacao-mobile { display:flex; position:fixed; bottom:0; left:0; right:0; background:#fffaf6; z-index:1001; border-top:1px solid #ddc9cd; padding:8px 6px max(8px,env(safe-area-inset-bottom)); gap:4px; justify-content:space-around; }
+ .navegacao-mobile > * { display:flex; align-items:center; justify-content:center; gap:4px; border:0; background:transparent; color:#503a40; padding:10px 6px; min-height:44px; box-sizing:border-box; text-decoration:none; font-size:13px; }
+ body { padding-bottom:78px; } .voltar-topo { bottom:90px; } .status-preferencias { bottom:90px; }
+ #conteudo-detalhe > .produto { display:flex; padding:0; } #conteudo-detalhe .area-imagem-produto { position:static; height:430px; flex-shrink:0; }
+ #dialogo-produto { padding:18px; } .quantidade-sacola { flex-wrap:wrap; }
+}
+@media(max-width:480px) { #inicio { grid-template-columns:1fr; } #inicio .hero-conteudo { padding:35px 22px; } #inicio h2 { font-size:43px; } .hero-foto-real { height:390px; } .hero-botoes { flex-wrap:nowrap; } .hero-botoes > * { font-size:13px; padding:13px; } .produtos { grid-template-columns:minmax(0,1fr); } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+
+.busca-header { display:flex; gap:5px; max-width:240px; } .busca-header input { width:145px; min-width:0; padding:10px; border:1px solid #ddc9cd; border-radius:8px; } .busca-header button { padding:10px; } @media(min-width:1001px) { header nav a[href='#categorias'],header nav a[href='#sobre'],header nav a[href='#contato'] { display:none; } } @media(max-width:768px) { .busca-header { display:none; } }
+/* Evita que largura mais padding recorte o conteúdo do hero. */
+#inicio .hero-conteudo { box-sizing:border-box; min-width:0; width:100%; }
+#inicio h2,.hero-texto { max-width:100%; overflow-wrap:break-word; }
+@media(min-width:1001px) {
+ .header-recolhivel .conteudo-header-interno { display:grid; grid-template-columns:minmax(230px,1fr) auto 190px auto; align-items:center; gap:18px; width:100%; }
+ .busca-header { max-width:190px; } .busca-header input { width:110px; } header nav { gap:15px; } .acoes-cliente { gap:8px; }
+}
+@media(min-width:1001px) and (max-width:1250px) { .header-recolhivel .conteudo-header-interno { grid-template-columns:minmax(230px,1fr) auto auto; } .busca-header { display:none; } }
+@media(max-width:768px) { header nav a:not([href='#novidades']):not([href*='instagram.com']) { display:none; } #inicio .hero-botoes > * { max-width:100%; } }
+
+@media(min-width:769px) { #conteudo-detalhe .produto > .abrir-detalhe { grid-column:1; grid-row:1 / span 12; margin:0; padding:0; align-self:start; position:sticky; top:0; } #conteudo-detalhe .area-imagem-produto { position:static; width:100%; } }

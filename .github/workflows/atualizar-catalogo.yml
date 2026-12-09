@@ -3,7 +3,7 @@ name: Atualizar catálogo
 on:
   workflow_dispatch:
   schedule:
-    - cron: '10 9 * * 5'
+    - cron: '5 14,16,18 * * 5'
       timezone: "America/Sao_Paulo"
 
 permissions: {}
@@ -63,6 +63,7 @@ jobs:
           node scripts/atualizar-catalogo.mjs --validate-only
           node --check script.js
           git diff --check
+          node scripts/site-publico.mjs verificacao/pre-publicacao/site
 
       - name: Criar commit validado e enviar para o job de publicação restrita
         id: publicar

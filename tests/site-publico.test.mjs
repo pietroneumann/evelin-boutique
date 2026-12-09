@@ -6,7 +6,8 @@ import {publicFiles,validatePagesSource,parsePagesConfig,auditPublicText,buildPu
 const root=process.cwd()
 test('Pages exclui diretórios internos e sua superfície corresponde à allowlist de assets ativos',async()=>{
  const result=await validatePagesSource(root)
- assert(result.allowed.includes('assets/imagens/banner-vestido-rejane.png'))
+ assert(result.allowed.includes('assets/imagens/produtos/vestido-carmita-81477ad2e932.jpg'))
+ assert(!result.allowed.includes('assets/imagens/banner-vestido-rejane.png'))
  assert(!result.eligible.some(file=>/^(?:tests|scripts|data|verificacao)\//u.test(file)))
 })
 test('configurações capazes de sobrepor exclusões são rejeitadas',()=>{

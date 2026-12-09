@@ -42,7 +42,7 @@ Os dados dos produtos ficam no JavaScript. Informações desconhecidas são repr
 
 O campo independente `entregaRapida` define somente o benefício de entrega: **15 produtos** confirmados possuem `entregaRapida: true` e exibem o selo **ENTREGA RÁPIDA**; os **427 demais** possuem `entregaRapida: false`, continuam normalmente compráveis e não recebem selo de estado. Os filtros **Entrega rápida** e **Outros produtos** usam esse campo e contagens dinâmicas. Entrega rápida não altera preços nem novidades. Imagens continuam coloridas e itens salvos anteriormente na sacola são preservados, sem limpeza do localStorage. A confirmação do pedido e das condições de entrega acontece pelo atendimento; a página não representa estoque automático.
 
-A seção **Como comprar** orienta o uso do catálogo, da sacola e do WhatsApp. O Instagram oficial é **[@contato.evelinboutique](https://www.instagram.com/contato.evelinboutique/)**, também acessível no cabeçalho, no contato e no rodapé.
+A seção **Como comprar** orienta o uso do catálogo, da sacola e do WhatsApp. O Instagram oficial é **[@evelinboutiquedelivery](https://www.instagram.com/evelinboutiquedelivery/)**, também acessível no cabeçalho, no contato e no rodapé.
 
 Layout responsivo para desktop, tablet e celular; identidade rosada/bege, apresentação, novidades, categorias, catálogo, Sobre, Contato e footer preservados. Controles possuem labels, foco visível e ações por botões/links adequados.
 
@@ -65,7 +65,7 @@ O comando **npm run site:build** gera somente index.html, style.css, script.js, 
 
 ## Atualização automática do catálogo
 
-**Automação semanal ativa:** toda **sexta-feira às 09:10**, no timezone **America/Sao_Paulo**, com cron `10 9 * * 5`. O workflow **Atualizar catálogo** (`.github/workflows/atualizar-catalogo.yml`) consulta o [catálogo público autorizado da Maria Amore](https://sites.google.com/view/mariaamorecatalogo/cat%C3%A1logo). A execução manual por `workflow_dispatch` continua disponível. O GitHub pode atrasar o início das execuções; o horário configurado não é garantia de início exato.
+**Automação semanal ativa:** toda **sexta-feira às 14:05, 16:05 e 18:05**, no timezone **America/Sao_Paulo**, com cron `5 14,16,18 * * 5`. O workflow **Atualizar catálogo** (`.github/workflows/atualizar-catalogo.yml`) consulta o [catálogo público autorizado da Maria Amore](https://sites.google.com/view/mariaamorecatalogo/cat%C3%A1logo). A execução manual por `workflow_dispatch` continua disponível. O GitHub pode atrasar o início das execuções; o horário configurado não é garantia de início exato.
 
 Por padrão, os produtos dos **dois lotes mais recentes** recebem NOVO. Nesta revisão há uma retenção expressamente autorizada dos lotes anteriores, resultando nas 38 novidades descritas acima; a exceção expira com o próximo lançamento. A detecção busca uma subsequência ordenada e compacta do último lote conhecido e considera candidatos somente os blocos anteriores a essa fronteira. A âncora principal local representa os 11 modelos da Coleção especial Fim de Ano, admitindo as duas fotos confirmadas da Melania. As âncoras históricas continuam como alternativas, sem mudança silenciosa de identidade. Pamela e Mikaelly têm um cadastro canônico por modelo; IDs e slugs anteriores redirecionam à opção correspondente. Inclusões históricas confirmadas abaixo da fronteira não rotacionam os lotes nem recebem NOVO. Inclusões pendentes nunca publicadas exigem comprovação e autorização próprias para retirada; isso não habilita arquivamento automático de produtos publicados.
 
@@ -110,3 +110,9 @@ O comando `npm run catalogo:dry-run` apenas calcula e relata o plano; não grava
 - IDs e slugs existentes são preservados; mudanças futuras de identidade exigem migração explícita das preferências e dos links.
 - Compartilhamento e cópia dependem do suporte e das permissões do navegador.
 - Identificações ambíguas e imagens com enquadramento/resolução limitada ficam documentadas para revisão humana.
+
+## Experiência de loja
+
+A home usa fotografia do Vestido Carmita fornecida no catálogo, CTAs de novidades e catálogo, benefícios confirmados e seleção de Entrega rápida. A navegação mobile inclui atalhos de Início, Catálogo, Favoritos e Sacola. Filtros mobile ficam em modal nativo, mantendo chips removíveis. O detalhe apresenta tamanhos por botões e quantidade; a finalização segue pelo WhatsApp.
+
+O atualizador tenta as três verificações de sexta, sem commit quando não há mudança. Grades só mudam com ocorrência e hash já vinculados, duas leituras concordantes e fora das pendências protegidas. Fotos/variantes não confirmadas continuam para revisão, sem cores inventadas. Arquivamento automático permanece desligado.

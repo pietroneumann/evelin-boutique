@@ -1,8 +1,9 @@
+import {planSizeUpdates} from './grades-automaticas.mjs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {readSite, productId, validateProducts, latestBatches, writeProducts, assertRuntimeUnchanged} from './model.mjs'
+import {readSite, digest, productId, validateProducts, latestBatches, writeProducts, assertRuntimeUnchanged} from './model.mjs'
 import {readVerifiedCatalog} from './diagnostico.mjs'
 import {requestBytes, inspectImage, validateImageFiles} from './imagens.mjs'
 import {planUpdate, assertStableReadings} from './atualizador.mjs'
@@ -66,13 +67,16 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
                 readings:reconciliation.safety.readings,sourceSafety:{anchors:reconciliation.safety.anchors,expectedRange:reconciliation.safety.expectedRange,stable:reconciliation.safety.stable},
                 states:reconciliation.publicRows.map(row=>({id:row.id,state:row.threeState,...(row.threeState==='PRESENTE'?{confirmedSourceImages:row.confirmedSourceImages}:{})})),previousRun:history.reconciliation?.lastObservationEvidence?.runId??null}}
         }
-        const counts=validateProducts(transition.products,transition.history,products)
+        const gradePlan=planSizeUpdates({products:transition.products,history:transition.history,first:readings.first,second:readings.second,quarantine:reconciliation.safety.quarantine})
+        const originalForValidation=planSizeUpdates({products,history,first:readings.first,second:readings.second,quarantine:reconciliation.safety.quarantine}).products
+        if(gradePlan.changes.length){transition.products=gradePlan.products;transition.history=structuredClone(!result.additions.length&&!transition.changed&&!observationChanged?history:transition.history);transition.history.lastSizeUpdate={at:now.toISOString(),readings:reconciliation.safety.readings,quarantine:reconciliation.safety.quarantine,changes:gradePlan.changes,productsDigest:digest(JSON.stringify(originalForValidation))}}
+        const counts=validateProducts(transition.products,transition.history,originalForValidation)
         assertQuarantinePreserved({quarantine:reconciliation.safety.quarantine,beforeProducts:products,afterProducts:transition.products,beforeHistory:history,afterHistory:transition.history})
         const tombstones=transition.history.products.filter(record=>record.archivedAt).map(record=>({id:record.id,slug:record.publicSlug||record.snapshot?.slug}))
         const updatedSource=site.archiveArray?writeProducts(source,transition.products,{archivedProducts:tombstones}):writeProducts(source,transition.products)
         assertRuntimeUnchanged(source,updatedSource)
         await validateImageFiles(root,transition.products,transition.history,result.pending)
-        const changed=result.additions.length>0||transition.changed||Boolean(observationChanged)
+        const changed=gradePlan.changes.length>0||result.additions.length>0||transition.changed||Boolean(observationChanged)
         const quarantine=reconciliation.safety.quarantine
         const report={...baseReport(),...counts,changed,status:reconciliation.safety.status,criticalAmbiguities:quarantine.criticalAmbiguities,quarantinedGroups:quarantine.quarantinedGroups,destructiveOperationsAllowed:reconciliation.safety.destructiveOperationsAllowed,
             quarentena:quarantine,novos:result.additions.length,novosLotes:result.batch?1:0,

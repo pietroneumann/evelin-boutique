@@ -1,9 +1,10 @@
+import {assertSizeEvidence} from './grades-automaticas.mjs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
-import {readProducts, readSite, productId, productSlug, validateProducts, assertRuntimeUnchanged} from './model.mjs'
+import {writeProducts, readProducts, readSite, productId, productSlug, validateProducts, assertRuntimeUnchanged} from './model.mjs'
 import {archivePolicy} from './reconciliacao.mjs'
 import {projectIdentityMemory,reconciliationPeriod} from './correspondencia-global.mjs'
 import {validateSourceIdentities} from './identidades.mjs'
@@ -176,6 +177,20 @@ function observationPublicationPlan({beforeSource,afterSource,history,beforeHist
 
 export function publicationPlan({beforeSource, afterSource, history, beforeHistory, changedPaths, trackedPaths}) {
     requireCondition(JSON.stringify(beforeHistory?.campaigns ?? null) === JSON.stringify(history.campaigns ?? null), 'A atualização automática não pode alterar o estado das campanhas.')
+    const sizeProof=history.lastSizeUpdate
+    if(sizeProof && JSON.stringify(sizeProof)!==JSON.stringify(beforeHistory?.lastSizeUpdate)){
+        const prior=readProducts(beforeSource),graded=assertSizeEvidence({proof:sizeProof,products:prior,history:beforeHistory})
+        const gradedSource=writeProducts(beforeSource,graded)
+        if(JSON.stringify(readProducts(afterSource))===JSON.stringify(graded)){
+            const expected={...beforeHistory,lastSizeUpdate:sizeProof}
+            requireCondition(JSON.stringify(history)===JSON.stringify(expected),'Grade isolada alterou outro histórico.')
+            assertRuntimeUnchanged(beforeSource,afterSource)
+            requireCondition(JSON.stringify([...changedPaths].sort())===JSON.stringify(['data/catalog-history.json','script.js']),'Grade alterou arquivos indevidos.')
+            return {files:['script.js',historyPath],newProducts:[],restoredProducts:[],archivedProducts:[],imageRecords:[]}
+        }
+        // Revalida o restante com a grade comprovada como base, sem liberar outros campos.
+        return publicationPlan({beforeSource:gradedSource,afterSource,history,beforeHistory:{...beforeHistory,lastSizeUpdate:sizeProof},changedPaths,trackedPaths})
+    }
     const before = readProducts(beforeSource), after = readProducts(afterSource)
     const idsBefore = before.map(p => productId(p, before)), idsAfter = after.map(p => productId(p, after))
     requireCondition(new Set(idsAfter).size === after.length, 'O commit automático exige produtos novos sem colisão de identidade.')

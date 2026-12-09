@@ -35,9 +35,9 @@
                         <a href="#catalogo">Catálogo</a>
                         <a href="#sobre">Sobre</a>
                         <a href="#contato">Contato</a>
-                        <a href="https://www.instagram.com/contato.evelinboutique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Evelin Boutique Delivery (abre em nova aba)">Instagram ↗</a>
+                        <a href="https://www.instagram.com/evelinboutiquedelivery/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Evelin Boutique Delivery (abre em nova aba)">Instagram ↗</a>
                     </nav>
-                    <div class="acoes-cliente" role="group" aria-label="Suas escolhas">
+                    <form class="busca-header" role="search"><label class="somente-leitor" for="busca-header">Buscar peças no catálogo</label><input type="search" id="busca-header" placeholder="Buscar peças"><button type="submit" aria-label="Buscar no catálogo">Buscar</button></form><div class="acoes-cliente" role="group" aria-label="Suas escolhas">
                         <button type="button" id="abrir-favoritos" aria-label="Abrir favoritos: 0 peças salvas" aria-haspopup="dialog" aria-controls="dialogo-escolhas">
                             <svg class="icone-escolhas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                                 <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path>
@@ -65,19 +65,21 @@
             <section id="inicio">
                 <div class="hero-conteudo">
                     <p class="hero-destaque">Evelin Boutique Delivery</p>
-                    <h2>Elegância e praticidade para o seu dia a dia</h2>
-                    <p class="hero-texto">Peças femininas selecionadas com carinho, atendimento personalizado e pedido fácil pelo WhatsApp.</p>
+                    <h2>Encontre sua próxima peça favorita</h2>
+                    <p class="hero-texto">Novidades, tamanhos e escolhas para o seu estilo. Monte sua sacola e converse com a boutique.</p>
                     <div class="hero-botoes">
                         <a href="#novidades" class="botao-principal">Ver novidades</a>
-                        <a href="https://wa.me/5511927322981" target="_blank" rel="noopener noreferrer" class="botao-secundario">Falar no WhatsApp</a>
+                        <button type="button" class="botao-secundario" data-loja="catalogo">Ver catálogo</button>
                     </div>
                 </div>
+                <img class="hero-foto-real" src="assets/imagens/produtos/vestido-carmita-81477ad2e932.jpg" alt="Vestido Carmita do catálogo Evelin" width="900" height="1570" fetchpriority="high">
             </section>
+            <div class="beneficios-loja" aria-label="Benefícios da boutique"><span>Atendimento pelo WhatsApp</span><span>Delivery em Guarulhos</span><span>Entrega rápida em peças selecionadas</span></div>
             <section id="novidades" aria-labelledby="titulo-novidades">
                 <p class="secao-destaque">Escolhidas para você</p>
-                <h2 id="titulo-novidades">Novidades</h2>
+                <h2 id="titulo-novidades">Novos na Evelin</h2>
                 <p class="secao-descricao">Conheça a coleção mais recente da Evelin Boutique Delivery.</p>
-                <div class="produtos" id="produtos-novidades">
+                <button type="button" class="link-colecao" data-loja="novidades">Ver todas as novidades →</button><div class="produtos" id="produtos-novidades">
                 </div>
             </section>
             <section id="categorias" aria-labelledby="titulo-categorias">
@@ -110,10 +112,11 @@
                         </span>
                     </button>
                     <div id="painel-catalogo" hidden>
+                        <button type="button" id="abrir-filtros" aria-haspopup="dialog" aria-controls="dialogo-filtros">Filtrar</button>
                         <div class="catalogo-controles">
                             <div class="controle-busca">
                                 <label for="busca">Buscar por nome ou categoria</label>
-                                <input type="search" id="busca" placeholder="Ex.: Jéssica, camisas…" autocomplete="off">
+                                <input type="search" id="busca" placeholder="Buscar vestido, blusa, saia..." autocomplete="off">
                             </div>
                             <div class="controle-tamanho">
                                 <label for="filtro-tamanho">Tamanho</label>
@@ -172,20 +175,21 @@
                     </div>
                 </div>
             </section>
+            <section id="entrega-selecao" aria-labelledby="titulo-entrega-selecao"><p class="secao-destaque">Para escolher com praticidade</p><h2 id="titulo-entrega-selecao">Seleção com Entrega rápida</h2><p>Consulte as condições de entrega pelo WhatsApp.</p><button type="button" data-loja="entrega">Ver peças com Entrega rápida →</button><div class="produtos" id="produtos-entrega"></div></section>
             <section id="como-comprar" aria-labelledby="titulo-como-comprar">
                 <p class="secao-destaque">Atendimento com carinho</p>
                 <h2 id="titulo-como-comprar">Como comprar</h2>
                 <ol class="passos-compra">
                     <li><h3>Encontre sua peça</h3><p>Explore o catálogo e filtre por categoria, tamanho e entrega rápida.</p></li>
                     <li><h3>Monte sua sacola</h3><p>Escolha o tamanho e ajuste a quantidade na sacola de orçamento. Todas as peças podem ser pedidas; o selo Entrega rápida indica apenas um benefício de entrega.</p></li>
-                    <li><h3>Converse com a boutique</h3><p>Envie suas escolhas pelo WhatsApp para confirmar o pedido, os valores e as condições de entrega.</p></li>
+                    <li><h3>Finalize pelo WhatsApp</h3><p>Envie suas escolhas pelo WhatsApp para confirmar o pedido, os valores e as condições de entrega.</p></li>
                 </ol>
             </section>
             <section id="instagram" aria-labelledby="titulo-instagram">
                 <p class="secao-destaque">Fique por perto</p>
                 <h2 id="titulo-instagram">Acompanhe a Evelin Boutique Delivery</h2>
                 <p>Descubra novidades e acompanhe as atualizações da boutique no nosso Instagram.</p>
-                <a class="botao-secundario" href="https://www.instagram.com/contato.evelinboutique/" target="_blank" rel="noopener noreferrer">@contato.evelinboutique <span class="somente-leitor">(abre em nova aba)</span> ↗</a>
+                <a class="botao-secundario" href="https://www.instagram.com/evelinboutiquedelivery/" target="_blank" rel="noopener noreferrer">@evelinboutiquedelivery <span class="somente-leitor">(abre em nova aba)</span> ↗</a>
             </section>
             <section id="recentes" aria-labelledby="titulo-recentes" hidden>
                 <p class="secao-destaque">Suas descobertas</p>
@@ -232,10 +236,10 @@
                         <p>Atendimento rápido para pedidos, dúvidas e consulta de tamanhos.</p>
                         <span>Falar agora</span>
                     </a>
-                    <a href="https://www.instagram.com/contato.evelinboutique/" target="_blank" rel="noopener noreferrer" class="contato-card">
+                    <a href="https://www.instagram.com/evelinboutiquedelivery/" target="_blank" rel="noopener noreferrer" class="contato-card">
                         <h3>Instagram</h3>
                         <p>Acompanhe novidades, peças e atualizações da loja.</p>
-                        <span>@contato.evelinboutique ↗</span>
+                        <span>@evelinboutiquedelivery ↗</span>
                     </a>
                 </div>
             </section>
@@ -259,7 +263,7 @@
                 <div class="footer-atendimento">
                     <h4>Atendimento</h4>
                     <p>Pedidos e dúvidas pelo WhatsApp e Instagram.</p>
-                    <a href="https://www.instagram.com/contato.evelinboutique/" target="_blank" rel="noopener noreferrer">@contato.evelinboutique ↗</a>
+                    <a href="https://www.instagram.com/evelinboutiquedelivery/" target="_blank" rel="noopener noreferrer">@evelinboutiquedelivery ↗</a>
                 </div>
             </div>
             <div class="footer-final">
@@ -298,10 +302,12 @@
                 </p>
                 <div id="conteudo-escolhas">
                 </div>
-                <a id="whatsapp-sacola" class="botao-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Solicitar orçamento pelo WhatsApp</a>
+                <a id="whatsapp-sacola" class="botao-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Finalizar pelo WhatsApp</a>
             </div>
         </dialog>
         <p id="status-preferencias" class="status-preferencias" role="status" aria-live="polite" aria-atomic="true"></p>
+        <dialog id="dialogo-filtros" aria-labelledby="titulo-filtros"><div class="cabecalho-filtros"><h2 id="titulo-filtros">Encontre sua peça</h2><button type="button" data-loja="fechar-filtros" aria-label="Fechar filtros">Fechar ×</button></div><div id="conteudo-filtros"></div><button type="button" data-loja="fechar-filtros">Ver resultados</button></dialog>
+        <nav class="navegacao-mobile" aria-label="Navegação rápida"><a href="#inicio">Início</a><button type="button" data-loja="catalogo">Catálogo</button><button type="button" data-loja="favoritos">Favoritos <span data-contador-mobile="favoritos">0</span></button><button type="button" data-loja="sacola">Sacola <span data-contador-mobile="sacola">0</span></button></nav>
         <script src="script.js">
         </script>
     </body>

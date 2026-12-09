@@ -28,3 +28,4 @@ exclude:
   - "assets/imagens/produtos/vestido-thereza.jpg"
   - "package-lock.json"
   - "package.json"
+  - "assets/imagens/banner-vestido-rejane.png"

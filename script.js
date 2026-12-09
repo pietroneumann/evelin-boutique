@@ -10409,6 +10409,7 @@ function atualizarVariacaoDoCard(card, variacaoId) {
     }
     card.querySelectorAll('[data-acao="variacao"]').forEach(botao => botao.setAttribute('aria-pressed', String(botao.dataset.variacao === variacaoId)))
     card.querySelector('.botao-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(criarMensagem(produto, seletor.value || null))
+    sincronizarChipsTamanho(card)
     avisarPreferencia(produto.corSelecionada + ' selecionada. ' + (produto.tamanhos === null ? 'Consulte os tamanhos.' : 'Tamanhos: ' + produto.tamanhos.join(', ') + '.'))
 }
 
@@ -10650,6 +10651,7 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
 
     card.appendChild(categoriaP)
 
+    card.appendChild(preco)
     const variacoes = variacoesDoProduto(produto)
     if(emDetalhe && variacoes.length > 1){
         const cores = document.createElement('fieldset')
@@ -10695,7 +10697,6 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
         card.appendChild(descricao)
     }
 
-    card.appendChild(preco)
 
     const escolha = document.createElement('div')
     escolha.className = 'escolha-tamanho'
@@ -10717,7 +10718,19 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
     adicionar.dataset.acao = 'adicionar-sacola'
     adicionar.textContent = 'Adicionar à sacola'
     adicionar.setAttribute('aria-label', 'Adicionar ' + produto.nome + ' à sacola')
-    escolha.append(label, seletor, adicionar)
+    escolha.append(label, seletor)
+    if(emDetalhe){
+        const chips = document.createElement("div")
+        chips.className = "chips-tamanho"
+        chips.setAttribute("role", "group")
+        chips.setAttribute("aria-label", "Escolher tamanho")
+        escolha.appendChild(chips)
+        const quantidade = document.createElement("div")
+        quantidade.className = "quantidade-produto"
+        quantidade.innerHTML = '<button type="button" data-quantidade="-1" aria-label="Diminuir quantidade">−</button><label>Quantidade <input type="number" min="1" max="99" value="1" aria-label="Quantidade da peça"></label><button type="button" data-quantidade="1" aria-label="Aumentar quantidade">+</button>'
+        escolha.appendChild(quantidade)
+    }
+    escolha.appendChild(adicionar)
     card.appendChild(escolha)
 
     const acoes = document.createElement('div')
@@ -10732,6 +10745,7 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
     acoes.appendChild(compartilhar)
     card.appendChild(acoes)
 
+    if(emDetalhe) sincronizarChipsTamanho(card)
     return card
 }
 
@@ -10741,6 +10755,9 @@ function renderizarProdutos(area, lista) {
         const mensagem = document.createElement('p')
         mensagem.className = 'mensagem-vazia'
         mensagem.textContent = 'Nenhum produto encontrado. Tente outro nome ou categoria.'
+        const limpar = document.createElement('button')
+        limpar.type = 'button'; limpar.textContent = 'Limpar filtros'; limpar.addEventListener('click', mostrarTodos)
+        mensagem.appendChild(limpar)
         area.appendChild(mensagem)
         return
     }
@@ -11010,7 +11027,7 @@ function renderizarEscolhas() {
         area.className = 'produtos favoritos-produtos'
         const lista = produtos.filter(produto => favoritos.has(identificarProduto(produto)))
         if(lista.length) lista.forEach(produto => area.appendChild(criarCard(produto)))
-        else area.appendChild(estadoVazioEscolhas('Você ainda não tem favoritos. Toque no coração de uma peça para guardar suas escolhas.'))
+        else area.appendChild(estadoVazioEscolhas('Você ainda não salvou nenhuma peça.'))
     } else {
         area.className = 'itens-sacola'
         if(sacola.length === 0) area.appendChild(estadoVazioEscolhas('Sua sacola está vazia. Escolha um tamanho e adicione suas peças favoritas para consultar um orçamento.'))
@@ -11238,7 +11255,7 @@ async function compartilharProduto(id) {
 
 /* 12. Mensagens do WhatsApp */
 
-function criarMensagem(produto, tamanho = null) {
+function criarMensagem(produto, tamanho = null, quantidade = 1) {
 
     produto = produtoDaVariacao(produto, produto?.variacaoId)
     if(!estaDisponivel(produto)) return ''
@@ -11269,6 +11286,7 @@ function criarMensagem(produto, tamanho = null) {
             ` O valor ${valores.promocional !== null ? 'Black Friday (15% OFF)' : 'informado'} é ${moeda(valores.atual)}. Gostaria de consultar a disponibilidade.`
     }
 
+    if(Number.isSafeInteger(quantidade) && quantidade > 1 && quantidade <= 99) mensagem += '\nQuantidade: ' + quantidade
     if(produto.corSelecionada) mensagem += '\nCor: ' + produto.corSelecionada
     if(tamanho && tamanhoValido(produto, tamanho)) mensagem += '\nTamanho escolhido: ' + tamanho
     if(produto.variantGroup || produto.variacaoId) mensagem += '\nProduto escolhido: ' + linkProduto(produto)
@@ -11373,7 +11391,7 @@ document.addEventListener('click', evento => {
         const id = card.dataset.produto
         const produto = produtoDaVariacao(produtosPorId.get(id), card.dataset.variacao)
         if(!produto || !estaDisponivel(produto) || link.getAttribute('aria-disabled') === 'true'){ evento.preventDefault(); return }
-        link.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(criarMensagem(produto, card.querySelector('.tamanho-sacola')?.value || null))
+        link.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(criarMensagem(produto, card.querySelector('.tamanho-sacola')?.value || null, Number(card.querySelector('.quantidade-produto input')?.value || 1)))
         // Atualizar a faixa após a ação padrão do link, sem interromper o WhatsApp.
         setTimeout(() => registrarRecente(id), 0)
     }
@@ -11411,11 +11429,13 @@ document.addEventListener('click', evento => {
             avisarPreferencia('Escolha um tamanho para adicionar esta peça à sacola.')
             return
         }
+        const quantidade = Number(card.querySelector(".quantidade-produto input")?.value || 1)
+        if(!Number.isSafeInteger(quantidade) || quantidade < 1 || quantidade > 99) return
         const item = sacola.find(entrada => entrada.id === id && entrada.tamanho === tamanho && entrada.variacaoId === produto.variacaoId)
         if(item){
             if(!Number.isSafeInteger(item.quantidade + 1)) return
             item.quantidade++
-        } else sacola.push({id, tamanho, quantidade: 1, ...dadosDaCor(produto)})
+        } else sacola.push({id, tamanho, quantidade, ...dadosDaCor(produto)})
         salvarPreferencia('evelinSacola', sacola)
         atualizarContadoresEscolhas()
         if(armazenamentoDisponivel) avisarPreferencia('Peça adicionada à sacola: ' + produto.nome + '.')
@@ -11620,3 +11640,39 @@ function inicializarHeader() {
 }
 
 inicializarHeader()
+
+/* Experiência de loja: controles complementares, sem duplicar estado do catálogo. */
+function sincronizarChipsTamanho(card) {
+ const area=card.querySelector('.chips-tamanho'),select=card.querySelector('.tamanho-sacola')
+ if(!area)return
+ const existing=[...area.querySelectorAll('button')],values=[...select.options].map(o=>o.value).filter(Boolean)
+ if(existing.length===values.length&&existing.every((b,i)=>b.textContent===values[i])){existing.forEach(b=>b.setAttribute('aria-pressed',String(select.value===b.textContent)));return}
+ area.replaceChildren()
+ for(const option of select.options){if(!option.value)continue;const button=document.createElement('button');button.type='button';button.textContent=option.value;button.setAttribute('aria-pressed',String(select.value===option.value));button.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));sincronizarChipsTamanho(card)});area.appendChild(button)}
+}
+const filtrosLoja=document.querySelector('#dialogo-filtros'),alvoFiltros=document.querySelector('#conteudo-filtros'),filtrosMovidos=[]
+function organizarFiltrosLoja(){
+ if(innerWidth<=768 && !filtrosMovidos.length){for(const node of document.querySelectorAll('.catalogo-controles > :not(.controle-busca),#filtros-categorias,.filtros-especiais')){const marker=document.createComment('posição dos filtros');node.before(marker);filtrosMovidos.push({node,marker});alvoFiltros.appendChild(node)}}
+ else if(innerWidth>768 && filtrosMovidos.length){if(filtrosLoja.open)filtrosLoja.close();for(const {node,marker} of filtrosMovidos){marker.replaceWith(node)}filtrosMovidos.length=0}
+}
+document.querySelector('#abrir-filtros').addEventListener('click',()=>filtrosLoja.showModal())
+document.addEventListener('click',event=>{
+ const action=event.target.closest('[data-loja]')?.dataset.loja
+ if(action==='fechar-filtros')filtrosLoja.close()
+ if(action==='catalogo'){if(dialogoEscolhas.open)dialogoEscolhas.close();mostrarTodos()}
+ if(action==='novidades'){mostrarTodos();document.querySelector('#filtro-novidades').checked=true;document.querySelector('#filtro-novidades').dispatchEvent(new Event('change',{bubbles:true}))}
+ if(action==='entrega'){mostrarTodos();campoEntrega.value='entrega-rapida';campoEntrega.dispatchEvent(new Event('change',{bubbles:true}))}
+ if(action==='favoritos')document.querySelector('#abrir-favoritos').click()
+ if(action==='sacola')document.querySelector('#abrir-sacola').click()
+ const step=event.target.closest('[data-quantidade]');if(step){const input=step.parentElement.querySelector('input');input.value=String(Math.min(99,Math.max(1,Number(input.value||1)+Number(step.dataset.quantidade))));input.dispatchEvent(new Event('change',{bubbles:true}))}
+})
+addEventListener('resize',organizarFiltrosLoja);organizarFiltrosLoja()
+const sincronizarControlesLoja=()=>{for(const type of ['favoritos','sacola'])document.querySelector('[data-contador-mobile="'+type+'"]').textContent=document.querySelector('#contador-'+type).textContent;const n=document.querySelector('#filtros-ativos').querySelectorAll('button').length;document.querySelector('#abrir-filtros').textContent='Filtrar'+(n?' ('+n+')':'')}
+new MutationObserver(sincronizarControlesLoja).observe(document.querySelector('#filtros-ativos'),{childList:true})
+for(const type of ['favoritos','sacola'])new MutationObserver(sincronizarControlesLoja).observe(document.querySelector('#contador-'+type),{childList:true,subtree:true})
+sincronizarControlesLoja()
+renderizarProdutos(document.querySelector('#produtos-entrega'),produtos.filter(p=>p.entregaRapida).slice(0,3))
+
+document.querySelector('.busca-header').addEventListener('submit',event=>{event.preventDefault();mostrarTodos();campoBusca.value=document.querySelector('#busca-header').value;campoBusca.dispatchEvent(new Event('input',{bubbles:true}));campoBusca.focus()})
+
+document.addEventListener('change',event=>{const card=event.target.closest('.produto');if(!card||!event.target.matches('.tamanho-sacola,.quantidade-produto input'))return;const product=produtoDaVariacao(produtosPorId.get(card.dataset.produto),card.dataset.variacao),quantity=Number(card.querySelector('.quantidade-produto input')?.value||1);card.querySelector('.botao-whatsapp').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(criarMensagem(product,card.querySelector('.tamanho-sacola').value||null,quantity));sincronizarChipsTamanho(card)})
