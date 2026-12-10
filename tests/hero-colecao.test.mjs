@@ -22,6 +22,12 @@ test('fundos derivados de imagens permanecem claros e diferentes, sem mudar as c
  vm.runInContext(functions,context)
  const red=context.corSuaveHero({naturalWidth:100,naturalHeight:200});rgb=[20,50,180];const blue=context.corSuaveHero({naturalWidth:100,naturalHeight:200})
  assert.notEqual(red,blue)
- for(const color of [red,blue])assert(color.match(/\d+/g).every(c=>Number(c)>=224))
+ const channels=color=>color.match(/\d+/g).map(Number)
+ assert(channels(red).some((channel,i)=>Math.abs(channel-channels(blue)[i])>=36))
+ const luminance=rgb=>rgb.map(c=>c/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+   .reduce((sum,c,i)=>sum+c*[.2126,.7152,.0722][i],0)
+ for(const rgb of [channels(red),channels(blue),[179,179,179]]){
+   assert((luminance(rgb)+.05)/(luminance([80,58,64])+.05)>=4.5)
+ }
  assert.deepEqual(site.products.map(p=>p.cores),readSite(source).products.map(p=>p.cores))
 })

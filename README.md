@@ -120,4 +120,4 @@ O atualizador tenta as três verificações de sexta, sem commit quando não há
 
 ## Hero da coleção atual
 
-Carrossel sem biblioteca, com até cinco fotografias existentes de produtos Novo, priorizando Vestidos/Conjuntos com preço e imagens exclusivas, por ordem do catálogo. Rotação a cada cinco segundos, setas, indicadores, teclado e swipe horizontal. Interação pausa a rotação; o controle Reproduzir retoma. Redução de movimento desativa autoplay e transições. Fora da tela ou com aba oculta, a rotação fica suspensa. O fundo usa pixels centrais da fotografia clareados com branco, sem registrar nomes de cores nos produtos.
+Carrossel sem biblioteca, com até cinco fotografias existentes de produtos Novo, priorizando Vestidos/Conjuntos com preço e imagens exclusivas, por ordem do catálogo. Rotação a cada cinco segundos, com barras clicáveis que mostram o tempo restante, setas, teclado e swipe horizontal. A troca manual reinicia a barra. Foco visível por teclado, preferência por movimento reduzido, aba oculta ou hero fora da tela suspendem a rotação. O fundo usa pixels centrais da fotografia clareados com branco, sem registrar nomes de cores nos produtos.

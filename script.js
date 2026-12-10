@@ -11712,40 +11712,55 @@ function corSuaveHero(imagem) {
         const dominant=[...buckets.values()].sort((a,b)=>b.count-a.count)[0]
         if(!dominant) return 'rgb(241, 229, 223)'
         // Mistura com branco garante um fundo claro; não cria dados de cor do produto.
-        return 'rgb('+dominant.sum.map(c=>Math.round(255*.88+(c/dominant.count)*.12)).join(', ')+')'
+        return 'rgb('+dominant.sum.map(c=>Math.round(255*.70+(c/dominant.count)*.30)).join(', ')+')'
     } catch { return 'rgb(241, 229, 223)' }
 }
 
 function inicializarCarrosselHero() {
     const area=document.querySelector('#inicio'), slides=selecionarDestaquesHero(produtos)
     if(!slides.length){area.querySelector('.hero-midia').hidden=true;area.querySelector('#hero-produto').hidden=true;return}
-    const controles=area.querySelector('.hero-controles'), dots=area.querySelector('#hero-indicadores')
-    const pausa=area.querySelector('#hero-pausa'), texto=area.querySelector('#hero-produto')
+    const controles=area.querySelector('.hero-controles'), indicadores=area.querySelector('#hero-indicadores')
+    const texto=area.querySelector('#hero-produto')
     const status=area.querySelector('#hero-status'), reduz=matchMedia('(prefers-reduced-motion: reduce)')
-    let atual=0, pedido=0, timer=null, tocando=!reduz.matches, visivel=true
+    let atual=0, pedido=0, visivel=true, progresso=null, mouseNaFoto=false
     const botoes=slides.map((p,i)=>{
         const button=document.createElement('button')
         button.type='button';button.setAttribute('aria-label','Mostrar '+p.nome+' — '+(i+1)+' de '+slides.length)
-        button.addEventListener('click',()=>{parar();mostrar(i,true)})
-        dots.appendChild(button);return button
+        const barra=document.createElement('span'), preenchimento=document.createElement('span')
+        barra.className='hero-barra';barra.setAttribute('aria-hidden','true')
+        preenchimento.className='hero-progresso'
+        barra.append(preenchimento);button.append(barra)
+        button.addEventListener('click',()=>mostrar(i,true))
+        indicadores.appendChild(button);return button
     })
-    function agendar(){
-        clearTimeout(timer)
-        if(tocando && visivel && !document.hidden && !reduz.matches && slides.length>1)
-            timer=setTimeout(()=>mostrar(atual+1),5000)
+    function sincronizarProgresso(){
+        if(!progresso || progresso.playState==='finished')return
+        const foco=area.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
+        if(!visivel || document.hidden || reduz.matches || foco || mouseNaFoto)progresso.pause()
+        else progresso.play()
     }
-    function estado(){
-        pausa.textContent=tocando?'Pausar':'Reproduzir'
-        pausa.setAttribute('aria-label',tocando?'Pausar rotação automática':'Iniciar rotação automática')
-        pausa.disabled=reduz.matches || slides.length<2
-        botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===atual)))
+    function iniciarProgresso(){
+        progresso?.cancel()
+        progresso=null
+        if(reduz.matches || slides.length<2)return
+        progresso=botoes[atual].querySelector('.hero-progresso').animate(
+            [{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5000,fill:'forwards'})
+        const versao=pedido
+        progresso.onfinish=()=>{
+            if(versao===pedido)mostrar(atual+1,false,true)
+        }
+        sincronizarProgresso()
     }
-    function parar(){tocando=false;clearTimeout(timer);estado()}
-    async function mostrar(index,manual=false){
+    async function mostrar(index,manual=false,automatica=false){
+        if(manual)progresso?.pause()
         const versao=++pedido, destino=(index+slides.length)%slides.length, p=slides[destino]
         const imagem=new Image();imagem.fetchPriority=destino===0?'high':'auto';imagem.src=produtoDaVariacao(p).imagem
-        try{await imagem.decode()}catch{agendar();return}
+        try{await imagem.decode()}catch{if(versao===pedido && area.dataset.heroIndex!==undefined)iniciarProgresso();return}
         if(versao!==pedido)return
+        const foco=area.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
+        if(automatica && (!visivel || document.hidden || reduz.matches || foco || mouseNaFoto)){
+            iniciarProgresso();return
+        }
         const anterior=area.querySelector('.hero-ativa'), proxima=area.querySelector('.hero-reserva')
         proxima.src=imagem.src;proxima.alt=p.nome;proxima.removeAttribute('aria-hidden')
         anterior.setAttribute('aria-hidden','true');anterior.alt=''
@@ -11754,27 +11769,32 @@ function inicializarCarrosselHero() {
         area.style.setProperty('--hero-fundo',corSuaveHero(imagem))
         texto.textContent=p.nome+' · '+(atual+1)+' / '+slides.length
         if(manual)status.textContent='Destaque '+(atual+1)+' de '+slides.length+': '+p.nome
-        estado();agendar()
+        botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===atual)))
+        iniciarProgresso()
     }
-    area.querySelector('#hero-anterior').addEventListener('click',()=>{parar();mostrar(atual-1,true)})
-    area.querySelector('#hero-proximo').addEventListener('click',()=>{parar();mostrar(atual+1,true)})
-    pausa.addEventListener('click',()=>{tocando=!tocando;estado();agendar()})
-    area.addEventListener('focusin',event=>{if(event.target!==pausa)parar()})
-    area.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')parar()})
+    area.querySelector('#hero-anterior').addEventListener('click',()=>mostrar(atual-1,true))
+    area.querySelector('#hero-proximo').addEventListener('click',()=>mostrar(atual+1,true))
+    area.addEventListener('focusin',sincronizarProgresso)
+    area.addEventListener('focusout',()=>queueMicrotask(sincronizarProgresso))
+    const midia=area.querySelector('.hero-midia')
+    midia.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){mouseNaFoto=true;sincronizarProgresso()}})
+    midia.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse'){mouseNaFoto=false;sincronizarProgresso()}})
     area.addEventListener('keydown',event=>{
         if(!['ArrowLeft','ArrowRight'].includes(event.key))return
-        event.preventDefault();parar();mostrar(atual+(event.key==='ArrowRight'?1:-1),true)
+        event.preventDefault();mostrar(atual+(event.key==='ArrowRight'?1:-1),true)
     })
     let inicio=null
     area.querySelector('.hero-midia').addEventListener('touchstart',event=>{const t=event.touches[0];inicio={x:t.clientX,y:t.clientY}},{passive:true})
     area.querySelector('.hero-midia').addEventListener('touchend',event=>{
         if(!inicio)return
         const t=event.changedTouches[0],dx=t.clientX-inicio.x,dy=t.clientY-inicio.y;inicio=null
-        if(Math.abs(dx)>=50 && Math.abs(dx)>Math.abs(dy)*1.5){parar();mostrar(atual+(dx<0?1:-1),true)}
+        if(Math.abs(dx)>=50 && Math.abs(dx)>Math.abs(dy)*1.5)mostrar(atual+(dx<0?1:-1),true)
     },{passive:true})
-    document.addEventListener('visibilitychange',agendar)
-    reduz.addEventListener('change',()=>{if(reduz.matches)parar();estado()})
-    if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{visivel=entries[0].isIntersecting;agendar()}).observe(area)
-    controles.hidden=false;estado();mostrar(0)
+    document.addEventListener('visibilitychange',sincronizarProgresso)
+    reduz.addEventListener('change',()=>{if(area.dataset.heroIndex!==undefined)iniciarProgresso()})
+    if(typeof IntersectionObserver==='function')
+        new IntersectionObserver(entries=>{visivel=entries[0].isIntersecting;sincronizarProgresso()}).observe(area)
+    controles.hidden=slides.length<2
+    mostrar(0)
 }
 inicializarCarrosselHero()
