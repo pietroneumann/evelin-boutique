@@ -7,12 +7,13 @@ Catálogo de moda feminina para descobrir peças, guardar escolhas e solicitar u
 **Estado do catálogo:** **442 produtos**, incluindo 11 modelos da Coleção especial Fim de Ano. O candidato histórico Malu foi retirado antes de sua primeira publicação após confirmação de ausência na fonte atual. As inclusões históricas anteriores, 16 retiradas controladas e quatro consolidações por apresentação permanecem preservadas. Imagens, identidades e snapshots históricos são mantidos. A agenda semanal foi preservada; a publicação foi preparada para usar um artefato restrito.
 
 - **442 produtos** em **7 categorias**: Vestidos, Blusas, Saias, Conjuntos, Camisas, Blazers e Outros.
+- Prévia de **6 novidades na home**, com botão **Ver todas as novidades** para abrir o catálogo filtrado. Coleções compactas, com imagem e contagem, ficam logo abaixo dos benefícios.
 - **11 novidades**: somente os produtos da **Coleção especial Fim de Ano**, último lote confirmado. Cada lançamento substitui o anterior na seleção Novo; produtos antigos continuam no catálogo.
 - **Variações em 52 modelos**, com 123 opções: miniaturas, foto, grade e preço próprios no detalhe. Versões técnicas conservam suas descrições de tecido/modelagem. Denominações não confirmadas usam rótulos neutros como **Variação 1**. Fotos adicionais e modelos homônimos de construção diferente não viram cores automaticamente. Peças distintas podem reutilizar uma fotografia compartilhada confirmada, mantendo identidade e descrição próprias.
 - Catálogo completo inicialmente fechado, sem renderizar seus produtos; CTA **Explorar catálogo completo** com quantidade dinâmica.
 - Busca por nome e categoria, sem distinção de acentos ou maiúsculas/minúsculas, por início de palavra.
 - Categorias dinâmicas e filtros por tamanho, entrega rápida, faixa de preço e **Novidades**, combináveis com busca e ordenação. Os filtros mostram contagens e seleções ativas removíveis.
-- Seleção da boutique e ordenação por nome **A–Z / Z–A** ou **menor / maior preço**. Produtos com preço a consultar ficam no fim das duas ordenações por preço.
+- Seleção da boutique e ordenação por nome **A–Z / Z–A** na ordenação geral. **Menor / maior preço** ficam junto da faixa de preço, em um controle separado; escolher uma ordenação substitui a outra. Produtos com preço a consultar ficam no fim das duas ordenações por preço.
 - Paginação incremental de **24 produtos**, contador total e quantidade exibida. Alterar filtros, busca ou ordenação reinicia o lote; **Limpar filtros** restaura a seleção inicial.
 - Imagens proporcionais com lazy loading, tamanhos conhecidos e etiquetas que destacam novidades e Entrega rápida.
 

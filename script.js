@@ -10309,6 +10309,7 @@ produtos.forEach(produto => {
 const produtosPorId = new Map(produtos.map(produto => [identificarProduto(produto), produto]))
 const campoBusca = document.querySelector('#busca')
 const campoOrdem = document.querySelector('#ordenacao')
+const campoOrdemPreco = document.querySelector('#ordenacao-preco')
 const campoTamanho = document.querySelector('#filtro-tamanho')
 const campoEntrega = document.querySelector('#filtro-disponibilidade')
 const campoPreco = document.querySelector('#filtro-preco')
@@ -10895,6 +10896,7 @@ function mostrarTodos() {
     campoBusca.value = ''
     campoTamanho.value = ''
     campoOrdem.value = 'original'
+    campoOrdemPreco.value = ''
     abrirCatalogo()
 }
 
@@ -10934,7 +10936,7 @@ function criarCategorias() {
         titulo.className = 'categoria-titulo'
         titulo.textContent = categoria
         const quantidade = document.createElement('span')
-        quantidade.textContent = `${colecao.length} ${colecao.length === 1 ? 'peça' : 'peças'} · Ver coleção`
+        quantidade.textContent = `${colecao.length} ${colecao.length === 1 ? 'peça' : 'peças'}`
         overlay.append(titulo, quantidade)
         botao.appendChild(overlay)
         area.appendChild(botao)
@@ -11317,6 +11319,12 @@ campoBusca.addEventListener('input', () => {
 })
 campoOrdem.addEventListener('change', () => {
     ordemAtual = campoOrdem.value
+    campoOrdemPreco.value = ''
+    mostrarProdutos()
+})
+campoOrdemPreco.addEventListener('change', () => {
+    ordemAtual = campoOrdemPreco.value || 'original'
+    campoOrdem.value = 'original'
     mostrarProdutos()
 })
 campoTamanho.addEventListener('change', () => {
@@ -11498,7 +11506,7 @@ campoTamanho.add(new Option('Todos os tamanhos', ''))
 tamanhosDisponiveis.forEach(tamanho => campoTamanho.add(new Option(tamanho, tamanho)))
 campoTamanho.add(new Option('Consultar tamanho', 'consultar'))
 
-renderizarProdutos(document.querySelector('#produtos-novidades'), selecionarProdutos(undefined, '', true).sort((a, b) => a.ordemCatalogo - b.ordemCatalogo))
+renderizarProdutos(document.querySelector('#produtos-novidades'), selecionarProdutos(undefined, '', true).sort((a, b) => a.ordemCatalogo - b.ordemCatalogo).slice(0, 6))
 criarCategorias()
 atualizarFiltrosCatalogo()
 if(location.hash === '#catalogo') abrirCatalogo(false)

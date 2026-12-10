@@ -77,13 +77,6 @@
                 <div class="hero-midia"><img class="hero-foto-real hero-ativa" alt="" aria-hidden="true"><img class="hero-foto-real hero-reserva" alt="" aria-hidden="true"></div>
             </section>
             <div class="beneficios-loja" aria-label="Benefícios da boutique"><span>Atendimento pelo WhatsApp</span><span>Delivery em Guarulhos</span><span>Entrega rápida em peças selecionadas</span></div>
-            <section id="novidades" aria-labelledby="titulo-novidades">
-                <p class="secao-destaque">Escolhidas para você</p>
-                <h2 id="titulo-novidades">Novos na Evelin</h2>
-                <p class="secao-descricao">Conheça a coleção mais recente da Evelin Boutique Delivery.</p>
-                <button type="button" class="link-colecao" data-loja="novidades">Ver todas as novidades →</button><div class="produtos" id="produtos-novidades">
-                </div>
-            </section>
             <section id="categorias" aria-labelledby="titulo-categorias">
                 <div class="categorias-conteudo">
                     <p class="secao-destaque">Encontre seu estilo</p>
@@ -99,6 +92,14 @@
                         </span>
                     </button>
                 </div>
+            </section>
+            <section id="novidades" aria-labelledby="titulo-novidades">
+                <p class="secao-destaque">Escolhidas para você</p>
+                <h2 id="titulo-novidades">Novos na Evelin</h2>
+                <p class="secao-descricao">Conheça a coleção mais recente da Evelin Boutique Delivery.</p>
+                <div class="produtos" id="produtos-novidades">
+                </div>
+                <button type="button" class="botao-novidades" data-loja="novidades" aria-controls="painel-catalogo">Ver todas as novidades <span aria-hidden="true">→</span></button>
             </section>
             <section id="catalogo" aria-labelledby="titulo-catalogo">
                 <div class="catalogo-conteudo">
@@ -126,13 +127,11 @@
                                 </select>
                             </div>
                             <div class="controle-ordem">
-                                <label for="ordenacao">Ordenar por</label>
+                                <label for="ordenacao">Ordenação geral</label>
                                 <select id="ordenacao">
                                     <option value="original">Seleção da boutique</option>
                                     <option value="az">Nome A–Z</option>
                                     <option value="za">Nome Z–A</option>
-                                    <option value="preco-menor">Menor preço</option>
-                                    <option value="preco-maior">Maior preço</option>
                                 </select>
                             </div>
                             <div class="controle-disponibilidade">
@@ -151,6 +150,12 @@
                                     <option value="200-400">Acima de R$ 200 até R$ 400</option>
                                     <option value="acima-400">Acima de R$ 400</option>
                                     <option value="consultar">Consultar preço</option>
+                                </select>
+                                <label for="ordenacao-preco">Ordenação por preço</label>
+                                <select id="ordenacao-preco">
+                                    <option value="">Sem ordenação por preço</option>
+                                    <option value="preco-menor">Menor preço</option>
+                                    <option value="preco-maior">Maior preço</option>
                                 </select>
                             </div>
                         </div>

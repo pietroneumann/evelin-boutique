@@ -2371,6 +2371,32 @@ section h2 { font-family:Georgia,serif; font-size:clamp(28px,3vw,40px); font-wei
 @media(max-width:768px) { .hero-midia { height:490px; } }
 @media(max-width:480px) { .hero-midia { height:360px; } .hero-controles { gap:0; margin-top:18px; } #hero-indicadores button { min-width:34px; padding:10px; } }
 #hero-indicadores button::after { background:#967580; }
+/* Coleções compactas logo após os benefícios e uma prévia das novidades. */
+#categorias { margin-top:0; padding:36px 24px; background:#fffaf6; }
+#categorias .categorias { grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; }
+#categorias .categoria { height:140px; background-position:center 30%; }
+#categorias .categoria-overlay { padding:12px; background:linear-gradient(transparent 15%,rgba(41,37,37,.88)); }
+#categorias .categoria-titulo { font-size:18px; margin-bottom:4px; }
+#categorias .categoria-overlay > span:last-child { font-size:12px; }
+#categorias #ver-catalogo { margin-top:24px; }
+#novidades { margin-top:0; padding-top:44px; }
+.botao-novidades { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:50px; margin:30px 0 0; padding:14px 26px; border:1px solid #663e4c; border-radius:10px; background:#663e4c; color:#fff; font:inherit; font-weight:600; cursor:pointer; transition:background-color .2s ease; }
+.botao-novidades:hover { background:#50303c; }
+.controle-preco { display:grid; gap:8px; padding:14px; border:1px solid #ddc9cd; border-radius:12px; background:#fffaf6; box-sizing:border-box; }
+.controle-preco label { margin:0; }
+.controle-preco label[for='ordenacao-preco'] { margin-top:6px; }
+#ordenacao-preco { width:100%; max-width:100%; min-height:46px; padding:13px 16px; border:1px solid #dcc8b6; border-radius:10px; background:#fff; color:#292525; font:inherit; box-sizing:border-box; }
+@media(max-width:1000px) { #categorias .categorias { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:480px) {
+ #categorias { padding:28px 18px; }
+ #categorias .categorias { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ #categorias .categoria { height:105px; }
+ #categorias .categoria:last-child:nth-child(odd) { grid-column:1 / -1; }
+ #categorias .categoria-titulo { font-size:17px; }
+ #categorias #ver-catalogo { width:100%; margin-top:20px; }
+ #novidades { padding-top:32px; }
+ .botao-novidades { width:100%; box-sizing:border-box; }
+}
 @media(max-width:480px) {
  #inicio .hero-midia { grid-row:1; height:320px; }
  #inicio .hero-conteudo { grid-row:2; padding:22px; }
