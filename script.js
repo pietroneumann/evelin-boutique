@@ -1632,7 +1632,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "imagem": "assets/imagens/produtos/vestido-simone.jpg",
         "blackFriday": false,
         "ordemCatalogo": 5,
@@ -4964,7 +4964,7 @@ let produtos = [
         "precoBlackFriday": null,
         "tamanhos": ["M","G","GG"],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "imagem": "assets/imagens/produtos/camisa-maisa.png",
         "blackFriday": false,
         "identityKey": "produto:[\"Camisas\",\"Camisa Maisa\",\"assets/imagens/produtos/camisa-maisa.png\"]",
@@ -5293,7 +5293,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 9,
         "imagem": "assets/imagens/produtos/blusa-betania.png",
@@ -6019,7 +6019,7 @@ let produtos = [
             "GG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "ordemCatalogo": 14,
         "imagem": "assets/imagens/produtos/saia-angela.png",
         "blackFriday": false,
@@ -6979,7 +6979,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "ordemCatalogo": 10,
         "imagem": "assets/imagens/produtos/saia-lucia.png",
         "blackFriday": false,
@@ -8425,7 +8425,7 @@ let produtos = [
         "precoBlackFriday": null,
         "tamanhos": ["P","M","GG"],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 0,
         "descricao": "Com zíper. Tecido alfaiataria marrant",
@@ -8451,7 +8451,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 1,
         "descricao": "Sem zíper. Com lastex na cintura atrás. Tecido chiffon estampado",
@@ -8475,7 +8475,7 @@ let produtos = [
             "GG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 2,
         "descricao": "Com zíper. Tecido crepe pele de pêssego",
@@ -8499,7 +8499,7 @@ let produtos = [
             "GG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 3,
         "descricao": "Com zíper. Tecido alfaiataria",
@@ -8525,7 +8525,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 4,
         "descricao": "Com zíper. Tecido chiffon estampado",
@@ -8544,7 +8544,7 @@ let produtos = [
         "precoBlackFriday": null,
         "tamanhos": ["PP","P","M","EXG"],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 6,
         "descricao": "Com zíper. Com detalhes em gripir. Tecido sedinha estampada",
@@ -8569,7 +8569,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 7,
         "descricao": "Sem zíper. Com faixa. Com gola laço. Tecido chiffon trabalhado",
@@ -8588,7 +8588,7 @@ let produtos = [
         "precoBlackFriday": null,
         "tamanhos": ["M","G","GG"],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 8,
         "descricao": "Com detalhes em gripir. Com zíper. Tecido lese de algodão",
@@ -8613,7 +8613,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 11,
         "descricao": "Com detalhes. Com botões funcionais. Tecido viscose maquinetada",
@@ -8638,7 +8638,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 12,
         "descricao": "Com lastex na cintura atrás. Sem zíper. Com detalhes em gripir. Tecido alfaiataria",
@@ -8663,7 +8663,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": 13,
         "descricao": "Com botões funcionais. Manga longa. Tecido renda",
@@ -8687,7 +8687,7 @@ let produtos = [
             "GG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -12,
         "descricao": "Sem zíper. Com lastex. Tecido chiffon trabalhado",
@@ -8712,7 +8712,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -11,
         "descricao": "Com zíper. Tecido tule de renda",
@@ -8737,7 +8737,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -10,
         "descricao": "Sem zíper. Tecido malha premium",
@@ -8756,7 +8756,7 @@ let produtos = [
         "precoBlackFriday": null,
         "tamanhos": ["P","M","G","GG"],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -9,
         "descricao": "Sem zíper. Com elástico na cintura. Com faixa. Tecido viscose com fios de lurex",
@@ -8781,7 +8781,7 @@ let produtos = [
             "GG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -8,
         "descricao": "Com zíper. Com lastex no ombro. Com botões não funcionais. Com bordado. Tecido crepe pele de pêssego",
@@ -8806,7 +8806,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -7,
         "descricao": "Sem zíper. Com detalhes em gripir. Tecido chiffon estampado",
@@ -8831,7 +8831,7 @@ let produtos = [
             "GG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -6,
         "descricao": "Sem zíper. Com lastex na cintura. Tecido jeans",
@@ -8856,7 +8856,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -5,
         "descricao": "Blusa. Com botões funcionais. Com elástico na cintura. Saia. Com zíper. Tecido alfaiataria marrant",
@@ -8883,7 +8883,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -4,
         "descricao": "Blusa. Manga curta. Saia. Sem zíper. Com elástico. Tecido viscolycra premium",
@@ -8904,7 +8904,7 @@ let produtos = [
         "precoBlackFriday": null,
         "tamanhos": ["M","GG","EXG"],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -3,
         "descricao": "Sem zíper. Com elástico na cintura. Tecido malha premium",
@@ -8929,7 +8929,7 @@ let produtos = [
             "EXG"
         ],
         "cores": null,
-        "novidade": true,
+        "novidade": false,
         "blackFriday": false,
         "ordemCatalogo": -1,
         "descricao": "Com zíper. Tecido renda chenille com elastano",
@@ -11676,3 +11676,97 @@ renderizarProdutos(document.querySelector('#produtos-entrega'),produtos.filter(p
 document.querySelector('.busca-header').addEventListener('submit',event=>{event.preventDefault();mostrarTodos();campoBusca.value=document.querySelector('#busca-header').value;campoBusca.dispatchEvent(new Event('input',{bubbles:true}));campoBusca.focus()})
 
 document.addEventListener('change',event=>{const card=event.target.closest('.produto');if(!card||!event.target.matches('.tamanho-sacola,.quantidade-produto input'))return;const product=produtoDaVariacao(produtosPorId.get(card.dataset.produto),card.dataset.variacao),quantity=Number(card.querySelector('.quantidade-produto input')?.value||1);card.querySelector('.botao-whatsapp').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(criarMensagem(product,card.querySelector('.tamanho-sacola').value||null,quantity));sincronizarChipsTamanho(card)})
+
+/* Hero: usa exatamente a mesma coleção que alimenta os cards Novo. */
+function selecionarDestaquesHero(lista) {
+    const recentes = lista.filter(p => p.novidade && p.imagem && !p.imagemCompartilhada)
+        .sort((a,b) => (a.ordemCatalogo ?? Infinity) - (b.ordemCatalogo ?? Infinity))
+    const fortes = recentes.filter(p => ['Vestidos','Conjuntos'].includes(p.categoria) && Number.isFinite(produtoDaVariacao(p).precoRegular))
+    return (fortes.length >= 3 ? fortes : recentes).slice(0,5)
+}
+
+function corSuaveHero(imagem) {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 32
+    const context = canvas.getContext('2d', {willReadFrequently:true})
+    if(!context) return 'rgb(241, 229, 223)'
+    try {
+        context.drawImage(imagem, imagem.naturalWidth*.3, imagem.naturalHeight*.28,
+            imagem.naturalWidth*.4, imagem.naturalHeight*.42, 0, 0, 32, 32)
+        const pixels = context.getImageData(0,0,32,32).data, buckets = new Map()
+        for(let i=0;i<pixels.length;i+=4){
+            const rgb = [...pixels.slice(i,i+3)], max=Math.max(...rgb), min=Math.min(...rgb)
+            if(max>235 || max<35 || max-min<25) continue
+            const key=rgb.map(c=>Math.round(c/48)).join(',')
+            const bucket=buckets.get(key)||{count:0,sum:[0,0,0]}
+            bucket.count++;rgb.forEach((c,j)=>bucket.sum[j]+=c);buckets.set(key,bucket)
+        }
+        const dominant=[...buckets.values()].sort((a,b)=>b.count-a.count)[0]
+        if(!dominant) return 'rgb(241, 229, 223)'
+        // Mistura com branco garante um fundo claro; não cria dados de cor do produto.
+        return 'rgb('+dominant.sum.map(c=>Math.round(255*.88+(c/dominant.count)*.12)).join(', ')+')'
+    } catch { return 'rgb(241, 229, 223)' }
+}
+
+function inicializarCarrosselHero() {
+    const area=document.querySelector('#inicio'), slides=selecionarDestaquesHero(produtos)
+    if(!slides.length){area.querySelector('.hero-midia').hidden=true;area.querySelector('#hero-produto').hidden=true;return}
+    const controles=area.querySelector('.hero-controles'), dots=area.querySelector('#hero-indicadores')
+    const pausa=area.querySelector('#hero-pausa'), texto=area.querySelector('#hero-produto')
+    const status=area.querySelector('#hero-status'), reduz=matchMedia('(prefers-reduced-motion: reduce)')
+    let atual=0, pedido=0, timer=null, tocando=!reduz.matches, visivel=true
+    const botoes=slides.map((p,i)=>{
+        const button=document.createElement('button')
+        button.type='button';button.setAttribute('aria-label','Mostrar '+p.nome+' — '+(i+1)+' de '+slides.length)
+        button.addEventListener('click',()=>{parar();mostrar(i,true)})
+        dots.appendChild(button);return button
+    })
+    function agendar(){
+        clearTimeout(timer)
+        if(tocando && visivel && !document.hidden && !reduz.matches && slides.length>1)
+            timer=setTimeout(()=>mostrar(atual+1),5000)
+    }
+    function estado(){
+        pausa.textContent=tocando?'Pausar':'Reproduzir'
+        pausa.setAttribute('aria-label',tocando?'Pausar rotação automática':'Iniciar rotação automática')
+        pausa.disabled=reduz.matches || slides.length<2
+        botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===atual)))
+    }
+    function parar(){tocando=false;clearTimeout(timer);estado()}
+    async function mostrar(index,manual=false){
+        const versao=++pedido, destino=(index+slides.length)%slides.length, p=slides[destino]
+        const imagem=new Image();imagem.fetchPriority=destino===0?'high':'auto';imagem.src=produtoDaVariacao(p).imagem
+        try{await imagem.decode()}catch{agendar();return}
+        if(versao!==pedido)return
+        const anterior=area.querySelector('.hero-ativa'), proxima=area.querySelector('.hero-reserva')
+        proxima.src=imagem.src;proxima.alt=p.nome;proxima.removeAttribute('aria-hidden')
+        anterior.setAttribute('aria-hidden','true');anterior.alt=''
+        anterior.classList.replace('hero-ativa','hero-reserva');proxima.classList.replace('hero-reserva','hero-ativa')
+        atual=destino;area.dataset.heroIndex=String(atual);area.dataset.heroProduto=p.identityKey
+        area.style.setProperty('--hero-fundo',corSuaveHero(imagem))
+        texto.textContent=p.nome+' · '+(atual+1)+' / '+slides.length
+        if(manual)status.textContent='Destaque '+(atual+1)+' de '+slides.length+': '+p.nome
+        estado();agendar()
+    }
+    area.querySelector('#hero-anterior').addEventListener('click',()=>{parar();mostrar(atual-1,true)})
+    area.querySelector('#hero-proximo').addEventListener('click',()=>{parar();mostrar(atual+1,true)})
+    pausa.addEventListener('click',()=>{tocando=!tocando;estado();agendar()})
+    area.addEventListener('focusin',event=>{if(event.target!==pausa)parar()})
+    area.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')parar()})
+    area.addEventListener('keydown',event=>{
+        if(!['ArrowLeft','ArrowRight'].includes(event.key))return
+        event.preventDefault();parar();mostrar(atual+(event.key==='ArrowRight'?1:-1),true)
+    })
+    let inicio=null
+    area.querySelector('.hero-midia').addEventListener('touchstart',event=>{const t=event.touches[0];inicio={x:t.clientX,y:t.clientY}},{passive:true})
+    area.querySelector('.hero-midia').addEventListener('touchend',event=>{
+        if(!inicio)return
+        const t=event.changedTouches[0],dx=t.clientX-inicio.x,dy=t.clientY-inicio.y;inicio=null
+        if(Math.abs(dx)>=50 && Math.abs(dx)>Math.abs(dy)*1.5){parar();mostrar(atual+(dx<0?1:-1),true)}
+    },{passive:true})
+    document.addEventListener('visibilitychange',agendar)
+    reduz.addEventListener('change',()=>{if(reduz.matches)parar();estado()})
+    if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{visivel=entries[0].isIntersecting;agendar()}).observe(area)
+    controles.hidden=false;estado();mostrar(0)
+}
+inicializarCarrosselHero()

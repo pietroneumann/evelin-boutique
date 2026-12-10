@@ -129,15 +129,8 @@ export function writeProducts(source, next, options = {}) {
 
 export function latestBatches(history) { return history.batches.filter(b => !b.legacy).slice(-2) }
 export function noveltyIds(history) {
-    const latest = latestBatches(history)
-    // Uma revisão pode preservar lotes explicitamente durante um lançamento.
-    // A exceção expira quando chegar outro lote; a regra padrão continua sendo dois.
-    const retention = history.noveltyRetention
-    const retained = retention && retention.throughBatchId === latest.at(-1)?.id ? retention.batchIds : []
-    assert.ok(Array.isArray(retained), 'Retenção de novidades inválida.')
-    const batches = retained.map(id => history.batches.find(batch => batch.id === id && !batch.legacy))
-    assert.ok(batches.every(Boolean), 'Lote preservado de novidades ausente.')
-    return new Set([...latest, ...batches].flatMap(b => b.productIds))
+    // O histórico conserva lotes anteriores; somente o último lançamento é Novo.
+    return new Set(latestBatches(history).at(-1)?.productIds || [])
 }
 export function isBlackFridayEnabled(history) {
     // Históricos antigos conservam sua política; o encerramento atual é explícito e persistente.

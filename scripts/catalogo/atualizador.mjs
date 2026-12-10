@@ -29,7 +29,7 @@ export function guardSource(parsed, history, quarantine) {
     const baseline = history.source.validation
     assert.ok(baseline?.recognizedProducts > 0, 'Falta estabelecer a linha de base da fonte na migração inicial.')
     if(baseline.structuralFormat) assert.equal(parsed.stats.structuralFormat, baseline.structuralFormat, 'Formato da fonte mudou.')
-    const loss = Math.max(...latestBatches(history).map(b => b.productIds.length))
+    const loss = Math.max(...latestBatches(history).slice(-1).map(b => b.productIds.length))
     assert.ok(parsed.items.length >= baseline.recognizedProducts - loss, 'Queda suspeita na quantidade reconhecida; revisão necessária.')
     const excludedMissing=parsed.items.filter(item=>!item.imageUrl&&quarantined(quarantine,item)).length
     assert.ok(parsed.stats.productsWithoutImages-excludedMissing <= baseline.productsWithoutImages, 'Imagens ausentes além da linha de base; revisão necessária.')
@@ -267,14 +267,14 @@ export async function executeUpdate({root, dryRun = false, validateOnly = false,
             assert.equal(metadata.sha256, addition.evidence.imageSha256, 'Fonte instável durante a execução: imagem de lançamento mudou.')
         }
     } catch(error){
-        error.report = {changed:false,dryRun,data:now.toISOString(),anterior:products.length,novos:0,lote:null,...initial,fronteiraIdentificada:false,candidatosAntesFronteira:null,candidatosNovosConfirmados:0,candidatosNovosAmbiguos:null,ocorrenciasFonte:parsed?.items.length ?? null,leiturasFonte:Number(Boolean(parsed))+Number(Boolean(second)),lotesNovidades:latestBatches(history).map(b=>({id:b.id,nome:b.label})),...error.details,mensagem:error.message}
+        error.report = {changed:false,dryRun,data:now.toISOString(),anterior:products.length,novos:0,lote:null,...initial,fronteiraIdentificada:false,candidatosAntesFronteira:null,candidatosNovosConfirmados:0,candidatosNovosAmbiguos:null,ocorrenciasFonte:parsed?.items.length ?? null,leiturasFonte:Number(Boolean(parsed))+Number(Boolean(second)),lotesNovidades:latestBatches(history).slice(-1).map(b=>({id:b.id,nome:b.label})),...error.details,mensagem:error.message}
         throw error
     }
     const counts = validateProducts(result.products, result.history, products)
     const updatedSource = writeProducts(source, result.products)
     assertRuntimeUnchanged(source, updatedSource)
     await validateImageFiles(root, result.products, result.history, result.pending)
-    const report = {changed: result.additions.length > 0, dryRun, data: now.toISOString(), anterior: products.length, novos: result.additions.length, ...counts, nomes: result.additions.map(a => a.product.nome), lote: result.batch?.id ?? null, lotesNovidades: latestBatches(result.history).map(b => ({id: b.id, nome: b.label})), imagens: [...result.pending.keys()], revisoes: result.reviews, ocorrenciasFonte: result.sourceCount, gruposJaConhecidos: result.knownCount, testes: ['Sintaxe JavaScript', 'Estrutura/IDs/códigos', 'Integridade de todas as imagens', 'Dois lotes/Black Friday', 'Entrega rápida e compra', 'Preservação de dados antigos, runtime e deep links'], mensagem: result.additions.length ? 'Atualização validada.' : 'Nenhum produto novo encontrado.'}
+    const report = {changed: result.additions.length > 0, dryRun, data: now.toISOString(), anterior: products.length, novos: result.additions.length, ...counts, nomes: result.additions.map(a => a.product.nome), lote: result.batch?.id ?? null, lotesNovidades: latestBatches(result.history).slice(-1).map(b => ({id: b.id, nome: b.label})), imagens: [...result.pending.keys()], revisoes: result.reviews, ocorrenciasFonte: result.sourceCount, gruposJaConhecidos: result.knownCount, testes: ['Sintaxe JavaScript', 'Estrutura/IDs/códigos', 'Integridade de todas as imagens', 'Último lançamento/Black Friday', 'Entrega rápida e compra', 'Preservação de dados antigos, runtime e deep links'], mensagem: result.additions.length ? 'Atualização validada.' : 'Nenhum produto novo encontrado.'}
     Object.assign(report,{fronteiraIdentificada:true,fronteira:result.frontier.startIndex,ancoraUtilizada:result.frontier.anchorUsed,fallbackUtilizado:result.frontier.fallbackUsed,scoreFronteira:result.frontier.score,confiancaFronteira:result.frontier.confidence,novosLotes:result.batch?1:0,commitNecessario:result.additions.length>0,ambiguidadesHistoricas:result.historicalAmbiguities,candidatosAntesFronteira:result.frontier.candidates.length,candidatosNovosConfirmados:result.additions.length,candidatosNovosAmbiguos:result.reviews.length,leiturasFonte:2})
     await onReport(report)
     if(dryRun || !result.additions.length) return report

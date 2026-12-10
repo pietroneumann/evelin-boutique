@@ -99,15 +99,12 @@ test('dois produtos podem reutilizar foto autorizada sem misturar identidade ou 
     assert.throws(()=>validateProducts(site.products,withoutEvidence),/sem vínculo próprio/)
 })
 
-test('preservação expressa de novidades expira no próximo lote sem alterar a regra padrão',()=>{
-    const current=noveltyIds(history),retention=history.noveltyRetention
-    if(history.batches.at(-1).id===retention.throughBatchId){
-        for(const id of retention.batchIds.flatMap(id=>history.batches.find(b=>b.id===id).productIds))assert.ok(current.has(id))
-    }
+test('somente último lançamento é Novo, sem retenção de lotes anteriores',()=>{
+    assert.deepEqual(noveltyIds(history),new Set(latestBatches(history).at(-1).productIds))
     const next=structuredClone(history)
     next.batches.push({id:'teste-proximo-lote',legacy:false,productIds:['teste:nova-identidade']})
-    assert.deepEqual(noveltyIds(next),new Set(latestBatches(next).flatMap(b=>b.productIds)))
-    assert.ok(!noveltyIds(next).has('identidade-inventada'))
+    assert.deepEqual(noveltyIds(next),new Set(['teste:nova-identidade']))
+    assert.ok(![...noveltyIds(history)].some(id=>noveltyIds(next).has(id)))
 })
 
 test('dados públicos não contêm custo e opções não herdam entrega por inferência',()=>{

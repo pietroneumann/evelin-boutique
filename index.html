@@ -62,17 +62,19 @@
         </header>
         <!-- Conteúdo principal -->
         <main>
-            <section id="inicio">
+            <section id="inicio" role="region" aria-roledescription="carrossel" aria-label="Destaques da coleção mais recente">
                 <div class="hero-conteudo">
                     <p class="hero-destaque">Evelin Boutique Delivery</p>
                     <h2>Encontre sua próxima peça favorita</h2>
                     <p class="hero-texto">Novidades, tamanhos e escolhas para o seu estilo. Monte sua sacola e converse com a boutique.</p>
+                    <p id="hero-produto" aria-live="off">Conheça o lançamento mais recente</p>
                     <div class="hero-botoes">
                         <a href="#novidades" class="botao-principal">Ver novidades</a>
                         <button type="button" class="botao-secundario" data-loja="catalogo">Ver catálogo</button>
                     </div>
+                    <div class="hero-controles" hidden><button type="button" id="hero-anterior" aria-label="Slide anterior">←</button><div id="hero-indicadores" role="group" aria-label="Escolher destaque"></div><button type="button" id="hero-proximo" aria-label="Próximo slide">→</button><button type="button" id="hero-pausa" aria-label="Pausar rotação automática">Pausar</button></div><p id="hero-status" class="somente-leitor" aria-live="polite"></p>
                 </div>
-                <img class="hero-foto-real" src="assets/imagens/produtos/vestido-carmita-81477ad2e932.jpg" alt="Vestido Carmita do catálogo Evelin" width="900" height="1570" fetchpriority="high">
+                <div class="hero-midia"><img class="hero-foto-real hero-ativa" alt="" aria-hidden="true"><img class="hero-foto-real hero-reserva" alt="" aria-hidden="true"></div>
             </section>
             <div class="beneficios-loja" aria-label="Benefícios da boutique"><span>Atendimento pelo WhatsApp</span><span>Delivery em Guarulhos</span><span>Entrega rápida em peças selecionadas</span></div>
             <section id="novidades" aria-labelledby="titulo-novidades">

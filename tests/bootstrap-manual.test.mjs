@@ -111,15 +111,15 @@ test('imagem compartilhada de Maisa e Rafaela não mistura categorias nem identi
     assert.notEqual(camisa.imagem,saia.imagem)
 })
 
-test('rotação mantém apenas Magnific e lote manual como novidades e devolve Lumina à elegibilidade normal',()=>{
+test('rotação marca apenas o lote manual e preserva Magnific como histórico',()=>{
     const input=fixture(),result=plan(input)
     assert.deepEqual(latestBatches(result.history).map(b=>b.id),['magnific','lote-2026-11-28'])
     assert.equal(result.products[2].novidade,false)
     assert.equal(result.products[2].blackFriday,true)
     assert.equal(promotionalCents(result.products[2]),16150)
-    assert.equal(result.products[3].novidade,true)
-    assert.equal(result.products[3].blackFriday,false)
-    assert.equal(result.products.filter(p=>p.novidade).length,13)
+    assert.equal(result.products[3].novidade,false)
+    assert.equal(result.products[3].blackFriday,true)
+    assert.equal(result.products.filter(p=>p.novidade).length,12)
     assert.ok(result.products.filter(p=>p.novidade).every(p=>p.blackFriday===false))
     assert.ok(result.products.every(p=>p.disponivel===true))
     assert.equal(result.products.filter(p=>p.entregaRapida).length,1)

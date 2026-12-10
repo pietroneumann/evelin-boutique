@@ -10,7 +10,7 @@ import {createAnchor} from '../scripts/catalogo/fronteira.mjs'
 
 const product = (name, code = null) => ({nome:name, categoria:'Vestidos', codigoFornecedor:code, preco:null, precoRegular:190, precoBlackFriday:null, tamanhos:['P'], cores:null, novidade:true, blackFriday:false, disponivel:true, entregaRapida:false, imagem:'assets/imagens/produtos/' + name.toLowerCase().replace(/ /g,'-') + '.png'})
 function state() {
-    const products = [product('Vestido A', '001'), product('Vestido B', '002')]
+    const products = [{...product('Vestido A', '001'),novidade:false}, product('Vestido B', '002')]
     const ids = products.map(p => productId(p, products))
     return {products, history:{schemaVersion:1, source:{url:SOURCE_URL, validation:{recognizedProducts:2, productsWithoutImages:0},frontier:createAnchor([{...products[1],productId:ids[1]}],{batchId:'B'})}, baseline:{productCount:2, fastDeliveryIds:[], maxObservedImportSize:2}, batches:ids.map((id,i)=>({id:String.fromCharCode(65+i),label:String.fromCharCode(65+i),legacy:false,productIds:[id]})), products:ids.map((id,i)=>({id,nome:products[i].nome,batchIds:[String.fromCharCode(65+i)],evidence:{imageUrls:[],sourceKeys:[],imageSha256:'hash-'+i},blackFridayEligible:true}))}}
 }
@@ -18,14 +18,14 @@ const sourceItem = (overrides={}) => ({nome:'Vestido Inédito', codigoFornecedor
 const parsed = (candidates,historical=[]) => {const items=[...candidates,sourceItem({nome:'Vestido B',codigoFornecedor:'002'}),...historical].map((item,sourceOrder)=>({...item,sourceOrder}));return {items, errors:[], stats:{productsWithoutImages:0,orphanPriceLines:0,candidateCount:items.length,productTextBlocks:items.length,imageCount:items.length,sectionCount:1}}}
 const addition = name => ({product:product('Vestido '+name,'00'+name), evidence:{imageUrls:[],sourceKeys:[],imageSha256:name}})
 
-test('A/B -> B/C -> C/D e sexta sem mudanças não cria lote ou altera objetos', () => {
+test('B -> C -> D e sexta sem mudanças não cria lote ou altera objetos', () => {
     let {products,history}=state()
-    assert.equal(noveltyIds(history).size,2)
+    assert.equal(noveltyIds(history).size,1)
     let result=addBatch(products,history,[addition('C')],new Date('2026-11-27T12:00:00Z'))
-    assert.deepEqual(result.products.map(p=>p.novidade),[false,true,true])
+    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,true])
     assert.equal(promotionalCents(result.products[0]),16150)
     result=addBatch(result.products,result.history,[addition('D')],new Date('2026-12-04T12:00:00Z'))
-    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,true,true])
+    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,false,true])
     const noChange=addBatch(result.products,result.history,[],new Date())
     assert.equal(noChange.batch,null);assert.equal(noChange.products,result.products);assert.equal(noChange.history,result.history)
 })
@@ -40,10 +40,10 @@ test('campanha encerrada não é reativada por A/B -> B/C -> C/D nem por elegibi
     history.campaigns={blackFriday:{active:false}}
     const regulars=new Map(products.map(p=>[productId(p,products),p.precoRegular]))
     let result=addBatch(products,history,[addition('C')],new Date('2026-12-04T12:00:00Z'))
-    assert.deepEqual(result.products.map(p=>p.novidade),[false,true,true])
+    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,true])
     assert.ok(result.products.every(p=>p.blackFriday===false&&p.precoBlackFriday===null&&promotionalCents(p)===null))
     result=addBatch(result.products,result.history,[addition('D')],new Date('2026-12-11T12:00:00Z'))
-    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,true,true])
+    assert.deepEqual(result.products.map(p=>p.novidade),[false,false,false,true])
     assert.ok(result.products.every(p=>p.blackFriday===false&&p.precoBlackFriday===null))
     for(const [id,price] of regulars)assert.equal(result.products.find(p=>productId(p,result.products)===id).precoRegular,price)
     assert.equal(result.history.campaigns.blackFriday.active,false)
@@ -198,7 +198,7 @@ test('duas novidades antes da âncora criam um lote e substituem a assinatura pa
     assert.equal(result.additions.length,2);assert.equal(result.history.batches.length,3)
     assert.equal(result.history.source.frontier.batchId,result.batch.id)
     assert.equal(result.history.source.frontier.entries.length,2)
-    assert.equal(result.products.filter(p=>p.novidade).length,3)
+    assert.equal(result.products.filter(p=>p.novidade).length,2)
     validateProducts(result.products,result.history,products)
 })
 test('um item ambíguo bloqueia também os itens seguros do mesmo prefixo',async()=>{

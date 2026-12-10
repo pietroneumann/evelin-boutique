@@ -65039,14 +65039,6 @@
       "reviewedAt": "2026-12-07T17:21:15.431Z"
     }
   ],
-  "noveltyRetention": {
-    "batchIds": [
-      "magnific",
-      "lote-2026-11-28"
-    ],
-    "throughBatchId": "colecao-fim-de-ano-2026-12-07",
-    "reason": "Preservação expressa dos dois lotes anteriores nesta rodada controlada."
-  },
   "controlledImplementations": [
     {
       "id": "implementacao-controlada-2026-12-07",
@@ -65268,5 +65260,16 @@
       ],
       "automaticArchive": false
     }
-  ]
+  ],
+  "retiredNoveltyRetention": {
+    "batchIds": [
+      "magnific",
+      "lote-2026-11-28"
+    ],
+    "throughBatchId": "colecao-fim-de-ano-2026-12-07",
+    "reason": "Preservação expressa dos dois lotes anteriores nesta rodada controlada."
+  },
+  "noveltyPolicy": {
+    "mode": "latest-batch-only"
+  }
 }

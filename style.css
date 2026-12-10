@@ -2354,3 +2354,33 @@ section h2 { font-family:Georgia,serif; font-size:clamp(28px,3vw,40px); font-wei
 @media(max-width:768px) { header nav a:not([href='#novidades']):not([href*='instagram.com']) { display:none; } #inicio .hero-botoes > * { max-width:100%; } }
 
 @media(min-width:769px) { #conteudo-detalhe .produto > .abrir-detalhe { grid-column:1; grid-row:1 / span 12; margin:0; padding:0; align-self:start; position:sticky; top:0; } #conteudo-detalhe .area-imagem-produto { position:static; width:100%; } }
+/* Carrossel leve: dois planos para evitar troca abrupta da fotografia. */
+#inicio { background:var(--hero-fundo,#f1e5df) !important; transition:background-color .6s ease; }
+.hero-midia { position:relative; height:610px; min-width:0; overflow:hidden; }
+.hero-midia .hero-foto-real { position:absolute; inset:0; width:100%; height:100%; background:transparent; transition:opacity .6s ease; object-fit:contain; }
+.hero-reserva { opacity:0; pointer-events:none; }
+.hero-ativa { opacity:1; }
+#hero-produto { font-size:15px; color:#503a40; min-height:1.5em; }
+.hero-controles { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:25px; }
+.hero-controles button { min-width:44px; min-height:44px; padding:8px 12px; background:#fffaf6; color:#503a40; }
+#hero-indicadores { display:flex; gap:2px; }
+#hero-indicadores button { border:0; background:transparent; padding:12px; }
+#hero-indicadores button::after { content:''; display:block; width:9px; height:9px; border-radius:50%; background:#bca6ae; }
+#hero-indicadores button[aria-pressed=true]::after { background:#503a40; outline:2px solid #503a40; outline-offset:3px; }
+@media(max-width:1000px) { .hero-midia { height:530px; } }
+@media(max-width:768px) { .hero-midia { height:490px; } }
+@media(max-width:480px) { .hero-midia { height:360px; } .hero-controles { gap:0; margin-top:18px; } #hero-indicadores button { min-width:34px; padding:10px; } }
+#hero-indicadores button::after { background:#967580; }
+@media(max-width:480px) {
+ #inicio .hero-midia { grid-row:1; height:320px; }
+ #inicio .hero-conteudo { grid-row:2; padding:22px; }
+ #inicio h2 { font-size:32px; line-height:1.12; margin:12px 0; }
+ #inicio .hero-destaque { font-size:12px; margin:0 0 12px; }
+ #inicio .hero-texto { font-size:15px; line-height:1.5; margin:12px 0; }
+ #inicio .hero-botoes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+ #inicio .hero-botoes > * { padding:12px 8px; font-size:12px; }
+ .hero-controles { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:4px; margin-top:14px; }
+ #hero-indicadores { justify-content:space-around; }
+ #hero-indicadores button { min-width:40px; min-height:44px; padding:10px; }
+ #hero-pausa { grid-column:1 / -1; justify-self:center; }
+}

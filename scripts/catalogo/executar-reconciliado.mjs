@@ -27,7 +27,7 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
     const baseReport=()=>({changed:false,dryRun,data:now.toISOString(),anterior:products.length,novos:0,novosLotes:0,
         variantesNovas:0,reutilizados:0,restaurados:0,arquivados:0,nomes:[],nomesRestaurados:[],nomesArquivados:[],lote:null,...initial,
         ocorrenciasFonte:readings?.first.items.length??null,leiturasFonte:readings?.cycles.length??0,
-        lotesNovidades:latestBatches(history).map(batch=>({id:batch.id,nome:batch.label})),
+        lotesNovidades:latestBatches(history).slice(-1).map(batch=>({id:batch.id,nome:batch.label})),
         fonteProblemas:(readings?.first.errors||[]).map(error=>({code:error.code,blockId:error.blockId??error.sourceKey??null})),
         reconciliacao:reconciliation,commitNecessario:false})
     try {
@@ -83,12 +83,12 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
             variantesNovas:result.additions.filter(addition=>addition.product.variantGroup).length,reutilizados:result.knownCount,
             restaurados:transition.restored.length,arquivados:transition.archived.length,
             nomes:result.additions.map(addition=>addition.product.nome),nomesRestaurados:transition.restored.map(row=>row.nome),nomesArquivados:transition.archived.map(row=>row.nome),
-            lote:result.batch?.id??null,lotesNovidades:latestBatches(transition.history).map(batch=>({id:batch.id,nome:batch.label})),imagens:[...result.pending.keys()],
+            lote:result.batch?.id??null,lotesNovidades:latestBatches(transition.history).slice(-1).map(batch=>({id:batch.id,nome:batch.label})),imagens:[...result.pending.keys()],
             revisoes:result.reviews,gruposJaConhecidos:result.knownCount,fronteiraIdentificada:true,fronteira:result.frontier.startIndex,
             ancoraUtilizada:result.frontier.anchorUsed,fallbackUtilizado:result.frontier.fallbackUsed,scoreFronteira:result.frontier.score,confiancaFronteira:result.frontier.confidence,
             candidatosAntesFronteira:result.frontier.candidates.length,candidatosNovosConfirmados:result.additions.length,candidatosNovosAmbiguos:result.reviews.length,
             ambiguidadesHistoricas:result.historicalAmbiguities,commitNecessario:changed,observacaoRegistrada:Boolean(observationChanged),
-            testes:['Sintaxe JavaScript','Estrutura/IDs/códigos e snapshots','Integridade de imagens públicas e preservadas','Dois lotes/Black Friday','Entrega rápida e compra','Duas leituras HTTP/Chrome e SHA-256','Âncoras, completude e orçamento de arquivamento','Runtime e deep links preservados'],
+            testes:['Sintaxe JavaScript','Estrutura/IDs/códigos e snapshots','Integridade de imagens públicas e preservadas','Último lançamento/Black Friday','Entrega rápida e compra','Duas leituras HTTP/Chrome e SHA-256','Âncoras, completude e orçamento de arquivamento','Runtime e deep links preservados'],
             mensagem:changed?'Transação completa validada'+(dryRun?' somente em memória.':'.'):'Nenhuma mudança material; histórico e lotes preservados.'}
         await onReport(report)
         if(dryRun||!changed)return report
