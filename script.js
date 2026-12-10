@@ -11695,13 +11695,24 @@ function selecionarDestaquesHero(lista) {
 
 // Mapeamento visual revisado. O SHA-256 se refere aos bytes da foto exibida.
 const paletasHero = {
-    'modelo:eea5c86b9b9da8f85c34172a': {foto:'vestido-carmita-81477ad2e932.jpg', sha256:'81477ad2e9324adf50141f786a2742d6e18257d6cf1e3c1611e79ab0d7a25cdd', tecido:'#791F2C', fundo:'#E5BFC0', acento:'#682733'},
-    'modelo:cbab30bc0b6866572d85a5f3': {foto:'vestido-daniele-00fe1cab112e.jpg', sha256:'00fe1cab112e74fbb7bcb4cf61a90612c8487da2d1472901ae89496f917f130f', tecido:'#B99365', fundo:'#EDDCBC', acento:'#69492E'},
-    'modelo:9cf246eceacbde52834076f1': {foto:'vestido-olivia-a05506a24c87.jpg', sha256:'a05506a24c876afa5aa71a87d87e6357a32fd483aa805086bcdbfabe14254879', tecido:'#8C1851', fundo:'#E3B9D5', acento:'#66224E'},
-    'modelo:5a80c5e5eebd3ad8f2b78098': {foto:'vestido-leticia-141ce808012a.jpg', sha256:'141ce808012ae36647818e2bf1311cc2a3efaa1ef32aa499937b22662a412951', tecido:'#CBAD8F', fundo:'#F2DFD6', acento:'#68483F'},
-    'modelo:fa1e4c759e4cb786adecdaec': {foto:'vestido-melania-73be67480894.jpg', sha256:'73be67480894b0f28c10f15c7651e6217f20c9ee03dd0369d5407a39a3123bf3', tecido:'#18362E', fundo:'#C5DCD1', acento:'#284D40'}
+    'modelo:eea5c86b9b9da8f85c34172a': {foto:'vestido-carmita-81477ad2e932.jpg', sha256:'81477ad2e9324adf50141f786a2742d6e18257d6cf1e3c1611e79ab0d7a25cdd', tecido:'#791F2C'},
+    'modelo:cbab30bc0b6866572d85a5f3': {foto:'vestido-daniele-00fe1cab112e.jpg', sha256:'00fe1cab112e74fbb7bcb4cf61a90612c8487da2d1472901ae89496f917f130f', tecido:'#B99365'},
+    'modelo:9cf246eceacbde52834076f1': {foto:'vestido-olivia-a05506a24c87.jpg', sha256:'a05506a24c876afa5aa71a87d87e6357a32fd483aa805086bcdbfabe14254879', tecido:'#8C1851'},
+    'modelo:5a80c5e5eebd3ad8f2b78098': {foto:'vestido-leticia-141ce808012a.jpg', sha256:'141ce808012ae36647818e2bf1311cc2a3efaa1ef32aa499937b22662a412951', tecido:'#CBAD8F'},
+    'modelo:fa1e4c759e4cb786adecdaec': {foto:'vestido-melania-73be67480894.jpg', sha256:'73be67480894b0f28c10f15c7651e6217f20c9ee03dd0369d5407a39a3123bf3', tecido:'#18362E'}
 }
-const paletaNeutraHero = {fundo:'#F1E5DF', acento:'#503A40'}
+const paletaNeutraHero = {fundo:'#F1E5DF'}
+
+function canaisHero(cor) {
+    return [1,3,5].map(i=>parseInt(cor.slice(i,i+2),16))
+}
+
+function textoSobreFundoHero(canais) {
+    const linear=canais.map(c=>c/255).map(c=>c<=.04045 ? c/12.92 : ((c+.055)/1.055)**2.4)
+    const luminancia=.2126*linear[0]+.7152*linear[1]+.0722*linear[2]
+    // Escolher a maior razão garante pelo menos 4,5:1 para qualquer fundo opaco.
+    return (luminancia+.05)/.05 >= 1.05/(luminancia+.05) ? '#000000' : '#FFFFFF'
+}
 
 function corSuaveHero(imagem, categoria) {
     // Fotografias verticais com a peça centrada. Em outros enquadramentos, usar o neutro.
@@ -11749,7 +11760,7 @@ function corSuaveHero(imagem, categoria) {
         const tecido=melhor.grupos.flat()
         const media=[0,1,2].map(i=>tecido.reduce((soma,cor)=>soma+cor[i],0)/tecido.length)
         const hexadecimal=canais=>'#'+canais.map(c=>Math.round(c).toString(16).padStart(2,'0')).join('')
-        return {fundo:hexadecimal(media.map(c=>255*.70+c*.30)),acento:hexadecimal(media.map(c=>18+c*.27))}
+        return {fundo:hexadecimal(media)}
     } catch {return paletaNeutraHero}
 }
 
@@ -11763,7 +11774,7 @@ async function paletaDaFotoHero(produto, imagem) {
                 const bytes=await resposta.arrayBuffer()
                 const hash=await crypto.subtle.digest('SHA-256',bytes)
                 const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
-                if(hex===revisada.sha256)return revisada
+                if(hex===revisada.sha256)return {fundo:revisada.tecido}
             }
         } catch { /* Uma foto sem verificação usa o mesmo caminho das futuras coleções. */ }
     }
@@ -11778,6 +11789,22 @@ function inicializarCarrosselHero() {
     const status=area.querySelector('#hero-status'), reduz=matchMedia('(prefers-reduced-motion: reduce)')
     let atual=0, pedido=0, visivel=true, progresso=null, mouseNaFoto=false, usandoTeclado=false
     const paletasPorFoto=new Map()
+    let corAtual=canaisHero(paletaNeutraHero.fundo), quadroFundo
+    function mudarFundo(fundo){
+        cancelAnimationFrame(quadroFundo)
+        const origem=corAtual, destino=canaisHero(fundo)
+        const inicio=performance.now()
+        const renderizar=(agora)=>{
+            const tempo=reduz.matches ? 1 : Math.min(1,Math.max(0,(agora-inicio)/600))
+            const peso=tempo*tempo*(3-2*tempo)
+            corAtual=origem.map((canal,i)=>Math.round(canal+(destino[i]-canal)*peso))
+            // Trocar o texto no mesmo quadro evita perda de contraste durante a transição.
+            area.style.setProperty('--hero-fundo',tempo===1 ? fundo : 'rgb('+corAtual.join(',')+')')
+            area.style.setProperty('--hero-texto-cor',textoSobreFundoHero(corAtual))
+            if(tempo<1)quadroFundo=requestAnimationFrame(renderizar)
+        }
+        renderizar(inicio)
+    }
     const botoes=slides.map((p,i)=>{
         const button=document.createElement('button')
         button.type='button';button.setAttribute('aria-label','Mostrar '+p.nome+' — '+(i+1)+' de '+slides.length)
@@ -11826,8 +11853,7 @@ function inicializarCarrosselHero() {
         anterior.setAttribute('aria-hidden','true');anterior.alt=''
         anterior.classList.replace('hero-ativa','hero-reserva');proxima.classList.replace('hero-reserva','hero-ativa')
         atual=destino;area.dataset.heroIndex=String(atual);area.dataset.heroProduto=p.identityKey
-        area.style.setProperty('--hero-fundo',paleta.fundo)
-        area.style.setProperty('--hero-acento',paleta.acento)
+        mudarFundo(paleta.fundo)
         texto.textContent=p.nome+' · '+(atual+1)+' / '+slides.length
         if(manual)status.textContent='Destaque '+(atual+1)+' de '+slides.length+': '+p.nome
         botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===atual)))

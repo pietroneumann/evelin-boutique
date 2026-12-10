@@ -6,7 +6,7 @@ import {webcrypto} from 'node:crypto'
 import {parse} from 'acorn'
 import {readSite,noveltyIds,digest} from '../scripts/catalogo/model.mjs'
 const source=await fs.readFile('script.js','utf8'),site=readSite(source),history=JSON.parse(await fs.readFile('data/catalog-history.json','utf8'))
-const functions=parse(source,{ecmaVersion:'latest'}).body.filter(n=>['selecionarDestaquesHero','corSuaveHero','paletaDaFotoHero'].includes(n.id?.name)||['paletasHero','paletaNeutraHero'].includes(n.declarations?.[0].id.name)).map(n=>source.slice(n.start,n.end)).join('\n')
+const functions=parse(source,{ecmaVersion:'latest'}).body.filter(n=>['selecionarDestaquesHero','corSuaveHero','paletaDaFotoHero','canaisHero','textoSobreFundoHero'].includes(n.id?.name)||['paletasHero','paletaNeutraHero'].includes(n.declarations?.[0].id.name)).map(n=>source.slice(n.start,n.end)).join('\n')
 test('hero, badges e seção de novidades usam somente o lançamento confirmado mais recente',()=>{
  const ids=noveltyIds(history),context=vm.createContext({produtoDaVariacao:p=>p.variacoes?.[0]||p});vm.runInContext(functions,context)
  const slides=context.selecionarDestaquesHero(site.products)
@@ -25,7 +25,10 @@ function contextoDaPaleta(render){
 const foto={naturalWidth:600,naturalHeight:1000,src:'https://example.test/assets/imagens/produtos/exemplo.jpg'}
 const luminancia=cor=>cor.match(/[a-f0-9]{2}/gi).map(c=>parseInt(c,16)/255)
  .map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((v,c,i)=>v+c*[.2126,.7152,.0722][i],0)
-const contraste=(fundo,texto)=>(luminancia(fundo)+.05)/(luminancia(texto)+.05)
+const contraste=(fundo,texto)=>{
+ const cores=[luminancia(fundo),luminancia(texto)].sort((a,b)=>b-a)
+ return (cores[0]+.05)/(cores[1]+.05)
+}
 
 test('paletas revisadas usam identidade e conteúdo da foto com contraste suficiente',async()=>{
  const contexto=contextoDaPaleta(()=>[222,201,164])
@@ -36,13 +39,12 @@ test('paletas revisadas usam identidade e conteúdo da foto com contraste sufici
    assert.equal(digest(bytes),paleta.sha256)
    const imagem={...foto,src:foto.src.replace('exemplo.jpg',paleta.foto)}
    contexto.fetch=async()=>({ok:true,arrayBuffer:async()=>bytes})
-   assert.equal((await contexto.paletaDaFotoHero({identityKey:id},imagem)).fundo,paleta.fundo)
+   assert.equal((await contexto.paletaDaFotoHero({identityKey:id},imagem)).fundo,paleta.tecido)
    assert.equal((await contexto.paletaDaFotoHero({identityKey:'outra-peca'},imagem)).fundo,'#F1E5DF')
    contexto.fetch=async()=>({ok:true,arrayBuffer:async()=>new Uint8Array([0])})
    assert.equal((await contexto.paletaDaFotoHero({identityKey:id},imagem)).fundo,'#F1E5DF')
-   assert(contraste(paleta.fundo,'#503A40')>=4.5)
-   assert(contraste(paleta.fundo,paleta.acento)>=4.5)
-   fundos.add(paleta.fundo)
+   assert(contraste(paleta.tecido,contexto.textoSobreFundoHero(contexto.canaisHero(paleta.tecido)))>=4.5)
+   fundos.add(paleta.tecido)
  }
  assert.equal(fundos.size,5)
 })
@@ -56,15 +58,28 @@ test('fotos futuras distinguem a roupa central do cenário e usam neutro quando 
  })
  const futuro={identityKey:'novo-lote',categoria:'Vestidos'}
  const verde=await contexto.paletaDaFotoHero(futuro,foto)
- assert.notEqual(verde.fundo,'#F1E5DF')
- assert(luminancia(verde.fundo)>.5)
+ assert.equal(verde.fundo,'#18362a')
  tecido=[35,66,140]
  const azul=await contexto.paletaDaFotoHero(futuro,foto)
- assert.notEqual(azul.fundo,verde.fundo)
- assert.notEqual(azul.fundo,'#F1E5DF')
+ assert.equal(azul.fundo,'#23428c')
+ tecido=[168,190,136]
+ assert.equal((await contexto.paletaDaFotoHero(futuro,foto)).fundo,'#a8be88')
  for(const tipo of ['cenário','uma faixa']){
    modo=tipo
    assert.equal((await contexto.paletaDaFotoHero(futuro,foto)).fundo,'#F1E5DF')
  }
  assert.equal(contexto.corSuaveHero({...foto,naturalHeight:300},'Vestidos').fundo,'#F1E5DF')
+})
+
+test('texto e controles mantêm contraste AA em tons escuros, claros, neutros e intermediários',()=>{
+ const contexto=contextoDaPaleta(()=>[0,0,0])
+ const texto=cor=>contexto.textoSobreFundoHero(contexto.canaisHero(cor))
+ assert.equal(texto('#18362E'),'#FFFFFF')
+ assert.equal(texto('#B99365'),'#000000')
+ assert.equal(texto('#F1E5DF'),'#000000')
+ for(let i=0;i<256;i++){
+   const rgb=i.toString(16).padStart(2,'0')
+   const cor='#'+rgb.repeat(3)
+   assert(contraste(cor,texto(cor))>=4.5)
+ }
 })

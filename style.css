@@ -2042,11 +2042,6 @@ header nav a,
 header nav { align-items: center; }
 
 /* O banner mantém o vestido inteiro: foto lateral em telas maiores e abaixo do texto no celular. */
-#inicio .hero-destaque { color: #6F5147; }
-#inicio .botao-principal { background-color: #6F5147; border-color: #6F5147; }
-#inicio .botao-principal:hover { background-color: #513A32; border-color: #513A32; }
-#inicio .botao-secundario { color: #6F5147; border-color: #8D6B5B; background-color: rgba(250, 247, 242, .94); }
-#inicio .botao-secundario:hover { color: #513A32; background-color: #EEDFD3; }
 @media (min-width: 601px) and (max-width: 1000px) {
     #inicio { min-height: 620px; padding: 48px 5%; background-position: center, right center; }
     #inicio .hero-conteudo { width: 46%; }
@@ -2355,20 +2350,38 @@ section h2 { font-family:Georgia,serif; font-size:clamp(28px,3vw,40px); font-wei
 
 @media(min-width:769px) { #conteudo-detalhe .produto > .abrir-detalhe { grid-column:1; grid-row:1 / span 12; margin:0; padding:0; align-self:start; position:sticky; top:0; } #conteudo-detalhe .area-imagem-produto { position:static; width:100%; } }
 /* Carrossel leve: dois planos para evitar troca abrupta da fotografia. */
-#inicio { background:var(--hero-fundo,#f1e5df) !important; transition:background-color .6s ease; }
+#inicio {
+    --hero-fundo:#f1e5df;
+    --hero-texto-cor:#000;
+    background:var(--hero-fundo) !important;
+    color:var(--hero-texto-cor);
+}
+#inicio :is(h2,.hero-destaque,.hero-texto,#hero-produto) { color:inherit; }
+#inicio :is(.botao-principal,.botao-secundario,.hero-controles > button) {
+    color:var(--hero-texto-cor);
+    background-color:var(--hero-fundo);
+    border:1px solid var(--hero-texto-cor);
+    transition:transform .2s ease;
+}
+#inicio .botao-principal,
+#inicio :is(.botao-secundario,.hero-controles > button):hover {
+    background-color:var(--hero-texto-cor);
+    color:var(--hero-fundo);
+}
+#inicio :is(.botao-principal,.botao-secundario,.hero-controles > button):hover { text-decoration:underline; }
+#inicio :is(a,button):focus-visible { outline:2px solid var(--hero-texto-cor); outline-offset:3px; }
 .hero-midia { position:relative; height:610px; min-width:0; overflow:hidden; }
 .hero-midia .hero-foto-real { position:absolute; inset:0; width:100%; height:100%; background:transparent; transition:opacity .6s ease; object-fit:contain; }
 .hero-reserva { opacity:0; pointer-events:none; }
 .hero-ativa { opacity:1; }
-#hero-produto { font-size:15px; color:#503a40; min-height:1.5em; }
+#hero-produto { font-size:15px; min-height:1.5em; }
 .hero-controles { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; width:min(100%,340px); gap:8px; margin-top:25px; }
-.hero-controles button { min-width:44px; min-height:44px; padding:8px 12px; background:#fffaf6; color:#503a40; }
+.hero-controles button { min-width:44px; min-height:44px; padding:8px 12px; }
 #hero-indicadores { display:flex; gap:4px; min-width:0; }
-#hero-indicadores button { flex:1; display:grid; align-items:center; min-width:0; padding:8px 2px; border:0; background:transparent; }
-.hero-barra { position:relative; display:block; height:5px; border-radius:8px; background:#92727d; }
-.hero-progresso { position:absolute; inset:0; border-radius:inherit; background:var(--hero-acento,#503a40); transform:scaleX(0); transform-origin:left; transition:background-color .6s ease; }
-#hero-indicadores button[aria-pressed=true] .hero-barra { background:#fff6; outline:1px solid var(--hero-acento,#503a40); outline-offset:2px; }
-#hero-anterior, #hero-proximo { color:var(--hero-acento,#503a40); transition:color .6s ease; }
+#hero-indicadores button { flex:1; display:grid; align-items:center; min-width:0; padding:8px 2px; border:0; background:transparent; transition:none; }
+.hero-barra { position:relative; display:block; height:3px; border-radius:8px; background:var(--hero-texto-cor); }
+.hero-progresso { position:absolute; inset:0; border-radius:inherit; background:var(--hero-texto-cor); transform:scaleX(0); transform-origin:left; }
+#hero-indicadores button[aria-pressed=true] .hero-barra { height:5px; background:transparent; outline:1px solid var(--hero-texto-cor); outline-offset:2px; }
 @media(prefers-reduced-motion:reduce) {
     #hero-indicadores button[aria-pressed=true] .hero-progresso { transform:scaleX(1); }
 }
