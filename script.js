@@ -11693,27 +11693,81 @@ function selecionarDestaquesHero(lista) {
     return (fortes.length >= 3 ? fortes : recentes).slice(0,5)
 }
 
-function corSuaveHero(imagem) {
-    const canvas = document.createElement('canvas')
-    canvas.width = canvas.height = 32
-    const context = canvas.getContext('2d', {willReadFrequently:true})
-    if(!context) return 'rgb(241, 229, 223)'
+// Mapeamento visual revisado. O SHA-256 se refere aos bytes da foto exibida.
+const paletasHero = {
+    'modelo:eea5c86b9b9da8f85c34172a': {foto:'vestido-carmita-81477ad2e932.jpg', sha256:'81477ad2e9324adf50141f786a2742d6e18257d6cf1e3c1611e79ab0d7a25cdd', tecido:'#791F2C', fundo:'#E5BFC0', acento:'#682733'},
+    'modelo:cbab30bc0b6866572d85a5f3': {foto:'vestido-daniele-00fe1cab112e.jpg', sha256:'00fe1cab112e74fbb7bcb4cf61a90612c8487da2d1472901ae89496f917f130f', tecido:'#B99365', fundo:'#EDDCBC', acento:'#69492E'},
+    'modelo:9cf246eceacbde52834076f1': {foto:'vestido-olivia-a05506a24c87.jpg', sha256:'a05506a24c876afa5aa71a87d87e6357a32fd483aa805086bcdbfabe14254879', tecido:'#8C1851', fundo:'#E3B9D5', acento:'#66224E'},
+    'modelo:5a80c5e5eebd3ad8f2b78098': {foto:'vestido-leticia-141ce808012a.jpg', sha256:'141ce808012ae36647818e2bf1311cc2a3efaa1ef32aa499937b22662a412951', tecido:'#CBAD8F', fundo:'#F2DFD6', acento:'#68483F'},
+    'modelo:fa1e4c759e4cb786adecdaec': {foto:'vestido-melania-73be67480894.jpg', sha256:'73be67480894b0f28c10f15c7651e6217f20c9ee03dd0369d5407a39a3123bf3', tecido:'#18362E', fundo:'#C5DCD1', acento:'#284D40'}
+}
+const paletaNeutraHero = {fundo:'#F1E5DF', acento:'#503A40'}
+
+function corSuaveHero(imagem, categoria) {
+    // Fotografias verticais com a peça centrada. Em outros enquadramentos, usar o neutro.
+    if(!imagem.naturalWidth || imagem.naturalHeight / imagem.naturalWidth < 1.25) return paletaNeutraHero
+    const largura=40, altura=48
+    const canvas=document.createElement('canvas')
+    canvas.width=largura; canvas.height=altura
+    const contexto=canvas.getContext('2d',{willReadFrequently:true})
+    if(!contexto) return paletaNeutraHero
     try {
-        context.drawImage(imagem, imagem.naturalWidth*.3, imagem.naturalHeight*.28,
-            imagem.naturalWidth*.4, imagem.naturalHeight*.42, 0, 0, 32, 32)
-        const pixels = context.getImageData(0,0,32,32).data, buckets = new Map()
-        for(let i=0;i<pixels.length;i+=4){
-            const rgb = [...pixels.slice(i,i+3)], max=Math.max(...rgb), min=Math.min(...rgb)
-            if(max>235 || max<35 || max-min<25) continue
-            const key=rgb.map(c=>Math.round(c/48)).join(',')
-            const bucket=buckets.get(key)||{count:0,sum:[0,0,0]}
-            bucket.count++;rgb.forEach((c,j)=>bucket.sum[j]+=c);buckets.set(key,bucket)
+        contexto.drawImage(imagem,0,0,largura,altura)
+        const pixels=contexto.getImageData(0,0,largura,altura).data
+        const faixas=categoria==='Saias' ? [[.45,.56],[.57,.68]]
+            : ['Vestidos','Conjuntos','Outros'].includes(categoria) ? [[.34,.44],[.46,.56]]
+            : [[.30,.38],[.39,.47]]
+        const amostrar=(inicio,fim,cima,baixo)=>{
+            const cores=[]
+            for(let y=Math.ceil(cima*altura);y<baixo*altura;y++){
+                for(let x=Math.ceil(inicio*largura);x<fim*largura;x++){
+                    const i=(y*largura+x)*4
+                    if(pixels[i+3]>240)cores.push([pixels[i],pixels[i+1],pixels[i+2]])
+                }
+            }
+            return cores
         }
-        const dominant=[...buckets.values()].sort((a,b)=>b.count-a.count)[0]
-        if(!dominant) return 'rgb(241, 229, 223)'
-        // Mistura com branco garante um fundo claro; não cria dados de cor do produto.
-        return 'rgb('+dominant.sum.map(c=>Math.round(255*.70+(c/dominant.count)*.30)).join(', ')+')'
-    } catch { return 'rgb(241, 229, 223)' }
+        const centro=faixas.map(([a,b])=>amostrar(.40,.60,a,b))
+        const laterais=faixas.flatMap(([a,b])=>[...amostrar(.06,.22,a,b),...amostrar(.78,.94,a,b)])
+        if(centro.some(faixa=>faixa.length<20) || laterais.length<20)return paletaNeutraHero
+        const distancia=(a,b)=>Math.hypot(...a.map((canal,i)=>canal-b[i]))
+        const vizinhas=(lista,cor)=>lista.filter(pixel=>distancia(pixel,cor)<=34)
+        const candidatas=centro[0].filter(([r,g,b])=>{
+            const max=Math.max(r,g,b), min=Math.min(r,g,b)
+            // Tons quentes próximos de pele ou iluminação são ambíguos sem segmentação.
+            return max>=26 && max<236 && max-min>=15 && !(r>=g && g>b && r-g<55)
+        })
+        let melhor=null
+        for(const cor of candidatas){
+            const grupos=centro.map(faixa=>vizinhas(faixa,cor))
+            const proporcao=Math.min(...grupos.map((grupo,i)=>grupo.length/centro[i].length))
+            const cenario=vizinhas(laterais,cor).length/laterais.length
+            const score=proporcao-cenario
+            if(proporcao>=.46 && cenario<=.20 && (!melhor || score>melhor.score))melhor={grupos,score}
+        }
+        if(!melhor)return paletaNeutraHero
+        const tecido=melhor.grupos.flat()
+        const media=[0,1,2].map(i=>tecido.reduce((soma,cor)=>soma+cor[i],0)/tecido.length)
+        const hexadecimal=canais=>'#'+canais.map(c=>Math.round(c).toString(16).padStart(2,'0')).join('')
+        return {fundo:hexadecimal(media.map(c=>255*.70+c*.30)),acento:hexadecimal(media.map(c=>18+c*.27))}
+    } catch {return paletaNeutraHero}
+}
+
+async function paletaDaFotoHero(produto, imagem) {
+    const revisada=paletasHero[produto.identityKey]
+    const caminho=new URL(imagem.src).pathname
+    if(revisada && caminho.endsWith('/assets/imagens/produtos/'+revisada.foto)){
+        try {
+            const resposta=await fetch(imagem.src,{cache:'force-cache'})
+            if(resposta.ok){
+                const bytes=await resposta.arrayBuffer()
+                const hash=await crypto.subtle.digest('SHA-256',bytes)
+                const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+                if(hex===revisada.sha256)return revisada
+            }
+        } catch { /* Uma foto sem verificação usa o mesmo caminho das futuras coleções. */ }
+    }
+    return corSuaveHero(imagem,produto.categoria)
 }
 
 function inicializarCarrosselHero() {
@@ -11722,7 +11776,8 @@ function inicializarCarrosselHero() {
     const controles=area.querySelector('.hero-controles'), indicadores=area.querySelector('#hero-indicadores')
     const texto=area.querySelector('#hero-produto')
     const status=area.querySelector('#hero-status'), reduz=matchMedia('(prefers-reduced-motion: reduce)')
-    let atual=0, pedido=0, visivel=true, progresso=null, mouseNaFoto=false
+    let atual=0, pedido=0, visivel=true, progresso=null, mouseNaFoto=false, usandoTeclado=false
+    const paletasPorFoto=new Map()
     const botoes=slides.map((p,i)=>{
         const button=document.createElement('button')
         button.type='button';button.setAttribute('aria-label','Mostrar '+p.nome+' — '+(i+1)+' de '+slides.length)
@@ -11733,10 +11788,13 @@ function inicializarCarrosselHero() {
         button.addEventListener('click',()=>mostrar(i,true))
         indicadores.appendChild(button);return button
     })
+    function suspenderRotacao(){
+        const foco=area.contains(document.activeElement) && (usandoTeclado || document.activeElement.matches(':focus-visible'))
+        return !visivel || document.hidden || reduz.matches || foco || mouseNaFoto
+    }
     function sincronizarProgresso(){
         if(!progresso || progresso.playState==='finished')return
-        const foco=area.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
-        if(!visivel || document.hidden || reduz.matches || foco || mouseNaFoto)progresso.pause()
+        if(suspenderRotacao())progresso.pause()
         else progresso.play()
     }
     function iniciarProgresso(){
@@ -11756,9 +11814,11 @@ function inicializarCarrosselHero() {
         const versao=++pedido, destino=(index+slides.length)%slides.length, p=slides[destino]
         const imagem=new Image();imagem.fetchPriority=destino===0?'high':'auto';imagem.src=produtoDaVariacao(p).imagem
         try{await imagem.decode()}catch{if(versao===pedido && area.dataset.heroIndex!==undefined)iniciarProgresso();return}
+        const chave=p.identityKey+'|'+imagem.src
+        if(!paletasPorFoto.has(chave))paletasPorFoto.set(chave,paletaDaFotoHero(p,imagem))
+        const paleta=await paletasPorFoto.get(chave)
         if(versao!==pedido)return
-        const foco=area.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
-        if(automatica && (!visivel || document.hidden || reduz.matches || foco || mouseNaFoto)){
+        if(automatica && suspenderRotacao()){
             iniciarProgresso();return
         }
         const anterior=area.querySelector('.hero-ativa'), proxima=area.querySelector('.hero-reserva')
@@ -11766,7 +11826,8 @@ function inicializarCarrosselHero() {
         anterior.setAttribute('aria-hidden','true');anterior.alt=''
         anterior.classList.replace('hero-ativa','hero-reserva');proxima.classList.replace('hero-reserva','hero-ativa')
         atual=destino;area.dataset.heroIndex=String(atual);area.dataset.heroProduto=p.identityKey
-        area.style.setProperty('--hero-fundo',corSuaveHero(imagem))
+        area.style.setProperty('--hero-fundo',paleta.fundo)
+        area.style.setProperty('--hero-acento',paleta.acento)
         texto.textContent=p.nome+' · '+(atual+1)+' / '+slides.length
         if(manual)status.textContent='Destaque '+(atual+1)+' de '+slides.length+': '+p.nome
         botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===atual)))
@@ -11775,12 +11836,17 @@ function inicializarCarrosselHero() {
     area.querySelector('#hero-anterior').addEventListener('click',()=>mostrar(atual-1,true))
     area.querySelector('#hero-proximo').addEventListener('click',()=>mostrar(atual+1,true))
     area.addEventListener('focusin',sincronizarProgresso)
-    area.addEventListener('focusout',()=>queueMicrotask(sincronizarProgresso))
+    area.addEventListener('focusout',()=>queueMicrotask(()=>{
+        if(!area.contains(document.activeElement))usandoTeclado=false
+        sincronizarProgresso()
+    }))
+    area.addEventListener('pointerdown',()=>{usandoTeclado=false})
     const midia=area.querySelector('.hero-midia')
     midia.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){mouseNaFoto=true;sincronizarProgresso()}})
     midia.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse'){mouseNaFoto=false;sincronizarProgresso()}})
     area.addEventListener('keydown',event=>{
         if(!['ArrowLeft','ArrowRight'].includes(event.key))return
+        usandoTeclado=true
         event.preventDefault();mostrar(atual+(event.key==='ArrowRight'?1:-1),true)
     })
     let inicio=null

@@ -2366,8 +2366,9 @@ section h2 { font-family:Georgia,serif; font-size:clamp(28px,3vw,40px); font-wei
 #hero-indicadores { display:flex; gap:4px; min-width:0; }
 #hero-indicadores button { flex:1; display:grid; align-items:center; min-width:0; padding:8px 2px; border:0; background:transparent; }
 .hero-barra { position:relative; display:block; height:5px; border-radius:8px; background:#92727d; }
-.hero-progresso { position:absolute; inset:0; border-radius:inherit; background:#4a2434; transform:scaleX(0); transform-origin:left; }
-#hero-indicadores button[aria-pressed=true] .hero-barra { background:#b99ca6; outline:1px solid #674854; outline-offset:2px; }
+.hero-progresso { position:absolute; inset:0; border-radius:inherit; background:var(--hero-acento,#503a40); transform:scaleX(0); transform-origin:left; transition:background-color .6s ease; }
+#hero-indicadores button[aria-pressed=true] .hero-barra { background:#fff6; outline:1px solid var(--hero-acento,#503a40); outline-offset:2px; }
+#hero-anterior, #hero-proximo { color:var(--hero-acento,#503a40); transition:color .6s ease; }
 @media(prefers-reduced-motion:reduce) {
     #hero-indicadores button[aria-pressed=true] .hero-progresso { transform:scaleX(1); }
 }
