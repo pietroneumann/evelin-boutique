@@ -9,7 +9,7 @@ export default defineConfig({
     trailingSlash: 'always',
     publicDir: './verificacao/v3-publico-vazio',
     outDir: process.env.EVELIN_V3_OUT ?? './verificacao/v3-rascunho',
-    build: {format: 'directory', inlineStylesheets: 'always'},
+    build: {format: 'directory', inlineStylesheets: 'auto'},
     vite: {
         build: {assetsInlineLimit: 0},
         cacheDir: verification+'cache-v3-dev',

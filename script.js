@@ -102,6 +102,49 @@ function atribuirFoto(imagem, arquivo, sizes, imediato = false) {
 const larguraFotoCard = '(max-width: 480px) 90vw, (max-width: 1000px) 44vw, 300px'
 const larguraFotoDetalhe = '(max-width: 600px) 89vw, 470px'
 
+const amostrasVisiveis = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for(const entry of entries){
+        if(!entry.isIntersecting) continue
+        const img = entry.target
+        atribuirFoto(img, img.dataset.amostra, '28px')
+        amostrasVisiveis.unobserve(img)
+    }
+}) : null
+
+function criarAmostras(produto, variacoes){
+    const faixa = document.createElement('div')
+    faixa.className = 'amostras-variacoes'
+    if(!variacoes.length) return faixa
+    faixa.setAttribute('role', 'group')
+    faixa.setAttribute('aria-label', 'Variações de ' + produto.nome)
+    for(const opcao of variacoes){
+        const botao = document.createElement('button')
+        botao.type = 'button'
+        botao.dataset.acao = 'variacao'
+        botao.dataset.variacao = opcao.id
+        botao.setAttribute('aria-pressed', String(opcao.id === produto.variacaoId))
+        botao.setAttribute('aria-label', opcao.nome)
+        botao.title = opcao.nome
+        const img = document.createElement('img')
+        img.alt = ''
+        img.dataset.amostra = opcao.imagem || produto.imagem
+        if(amostrasVisiveis) amostrasVisiveis.observe(img)
+        else atribuirFoto(img, img.dataset.amostra, '28px')
+        botao.append(img)
+        faixa.append(botao)
+    }
+    return faixa
+}
+
+function sincronizarLinkDaPeca(card, produto){
+    const link = card.querySelector('.link-peca-v3')
+    if(!link) return
+    const url = new URL(linkProduto(produto))
+    const tamanho = card.querySelector('.tamanho-sacola')?.value
+    if(tamanho) url.searchParams.set('tamanho', tamanho)
+    link.href = url.href
+}
+
 function atualizarVariacaoDoCard(card, variacaoId) {
     const base = produtosPorId.get(card.dataset.produto)
     if(!variacoesDoProduto(base).some(opcao => opcao.id === variacaoId)) return
@@ -110,8 +153,10 @@ function atualizarVariacaoDoCard(card, variacaoId) {
     const tamanhoAnterior = seletor.value
     card.dataset.variacao = variacaoId
     const imagem = card.querySelector('.area-imagem-produto img')
-    atribuirFoto(imagem, produto.imagem, larguraFotoDetalhe)
+    atribuirFoto(imagem, produto.imagem, card.classList.contains('produto--vitrine') ? larguraFotoCard : larguraFotoDetalhe)
     imagem.alt = produto.nome + ' — ' + produto.corSelecionada
+    const fotoPagina = card.closest('.v3-detail')?.querySelector('[data-v3-foto]')
+    if(fotoPagina)mostrarFotoProdutoV3(fotoPagina,produto)
     card.querySelector('.tamanhos-produto').textContent = produto.tamanhos === null ? 'Tamanhos: consultar' : 'Tamanhos: ' + produto.tamanhos.join(', ')
     seletor.replaceChildren(new Option(produto.tamanhos === null ? 'Consultar tamanho' : 'Escolha o tamanho', ''))
     seletor.disabled = produto.tamanhos === null || !estaDisponivel(produto)
@@ -132,7 +177,17 @@ function atualizarVariacaoDoCard(card, variacaoId) {
         etiquetas.prepend(selo)
     }
     card.querySelectorAll('[data-acao="variacao"]').forEach(botao => botao.setAttribute('aria-pressed', String(botao.dataset.variacao === variacaoId)))
-    card.querySelector('.botao-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(criarMensagem(produto, seletor.value || null))
+    const quantidade = Number(card.querySelector('.quantidade-produto input')?.value || 1)
+    card.querySelector('.botao-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(criarMensagem(produto, seletor.value || null, quantidade))
+    sincronizarLinkDaPeca(card, produto)
+    const faixa = card.querySelector('.amostras-variacoes')
+    const atual = faixa?.querySelector('[aria-pressed="true"]')
+    if(atual){
+        const area = faixa.getBoundingClientRect()
+        const botao = atual.getBoundingClientRect()
+        if(botao.left < area.left) faixa.scrollLeft += botao.left - area.left
+        else if(botao.right > area.right) faixa.scrollLeft += botao.right - area.right
+    }
     sincronizarChipsTamanho(card)
     avisarPreferencia(produto.corSelecionada + ' selecionada. ' + (produto.tamanhos === null ? 'Consulte os tamanhos.' : 'Tamanhos: ' + produto.tamanhos.join(', ') + '.'))
 }
@@ -274,7 +329,8 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
     produto = produtoDaVariacao(produto, variacaoId)
 
     let card = document.createElement('article')
-    card.className = 'produto'
+    const vitrineV3 = !emDetalhe && document.documentElement.hasAttribute('data-evelin-v3')
+    card.className = vitrineV3 ? 'produto produto--vitrine' : 'produto'
     card.dataset.produto = identificarProduto(produto)
     if(produto.variacaoId) card.dataset.variacao = produto.variacaoId
 
@@ -305,7 +361,12 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
     areaImagem.appendChild(imagem)
 
     let nome = document.createElement('h3')
-    nome.textContent = produto.nome
+    if(vitrineV3){
+        const link = document.createElement('a')
+        link.className = 'link-peca-v3'
+        link.textContent = produto.nome
+        nome.append(link)
+    } else nome.textContent = produto.nome
 
     let categoriaP = document.createElement('p')
     categoriaP.className = 'categoria-produto'
@@ -399,6 +460,8 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
             cores.appendChild(botao)
         })
         card.appendChild(cores)
+    } else if(vitrineV3){
+        card.appendChild(criarAmostras(produto, variacoes.length > 1 ? variacoes : []))
     } else if(!emDetalhe && variacoes.length > 1){
         const verCores = document.createElement('button')
         verCores.type = 'button'
@@ -467,10 +530,12 @@ function criarCard(produto, emDetalhe = false, variacaoId = null) {
     card.appendChild(acoes)
 
     if(emDetalhe) sincronizarChipsTamanho(card)
+    sincronizarLinkDaPeca(card, produto)
     return card
 }
 
 function renderizarProdutos(area, lista) {
+    area.querySelectorAll('[data-amostra]').forEach(img => amostrasVisiveis?.unobserve(img))
     area.replaceChildren()
     if(lista.length === 0){
         const mensagem = document.createElement('p')
@@ -532,9 +597,11 @@ function atualizarFiltrosCatalogo() {
     campoEntrega.options[1].textContent = `Entrega rápida (${entregaRapida})`
     campoEntrega.options[2].textContent = `Outros produtos (${produtos.length - entregaRapida})`
     const semCategoria = selecionarProdutos(undefined, textoBuscaAtual, somenteNovidadesAtual, tamanhoAtual, somenteBlackFridayAtual, entregaAtual, faixaPrecoAtual)
+    const contagem = new Map()
+    for(const p of semCategoria) contagem.set(p.categoria, (contagem.get(p.categoria) ?? 0) + 1)
     document.querySelectorAll('#filtros-categorias button').forEach(botao => {
         const categoria = botao.dataset.categoria
-        const total = semCategoria.filter(p => !categoria || p.categoria === categoria).length
+        const total = categoria ? contagem.get(categoria) ?? 0 : semCategoria.length
         botao.textContent = `${categoria || 'Todas'} (${total})`
     })
     const area = document.querySelector('#filtros-ativos')
@@ -648,9 +715,19 @@ function criarCategorias() {
         Blusas: 'assets/imagens/produtos/blusa-jessica.png',
         Saias: 'assets/imagens/produtos/saia-andreia.png'
     }
+    const colecoes = new Map()
+    const vitrine = Boolean(document.querySelector('#inicio'))
+    if(vitrine){
+        for(const produto of produtos){
+            const colecao = colecoes.get(produto.categoria)
+            if(colecao) colecao.push(produto)
+            else colecoes.set(produto.categoria, [produto])
+        }
+    }
     categoriasDisponiveis.forEach(categoria => {
-        const colecao = selecionarProdutos(categoria)
         filtros.appendChild(criarBotaoFiltro(categoria, categoria))
+        if(!vitrine) return
+        const colecao = colecoes.get(categoria)
         const botao = criarBotaoFiltro(categoria, '')
         botao.className = 'categoria'
         const foto = document.createElement('img')
@@ -749,6 +826,7 @@ function renderizarEscolhas() {
     const indiceAnterior = ativo?.dataset.item
     const produtoAnterior = ativo?.dataset.produto
     const estavaNoConteudo = area.contains(ativo)
+    area.querySelectorAll('[data-amostra]').forEach(img => amostrasVisiveis?.unobserve(img))
     area.replaceChildren()
     const orcamento = document.querySelector('#whatsapp-sacola')
     orcamento.hidden = painelEscolhas !== 'sacola' || sacola.length === 0
@@ -797,9 +875,17 @@ function renderizarEscolhas() {
             const resumo = resumirSacola()
             const total = document.createElement('p')
             total.className = 'total-sacola'
-            total.textContent = (resumo.consultar || resumo.indisponiveis ? 'Subtotal das peças com preço confirmado: ' : 'Total das peças: ') + moeda(resumo.total)
-            if(resumo.consultar) total.textContent += ' · ' + resumo.consultar + ' peça(s) com preço a consultar, não incluídas no subtotal.'
-            if(resumo.indisponiveis) total.textContent += ' · Remova as peças fora de venda para solicitar o orçamento.'
+            const titulo = document.createElement('span')
+            titulo.textContent = resumo.consultar || resumo.indisponiveis ? 'Subtotal das peças com preço confirmado:' : 'Total das peças:'
+            const valor = document.createElement('strong')
+            valor.textContent = moeda(resumo.total)
+            total.append(titulo, ' ', valor)
+            if(resumo.consultar || resumo.indisponiveis){
+                const observacao = document.createElement('small')
+                if(resumo.consultar) observacao.textContent = resumo.consultar + ' peça(s) com preço a consultar, não incluídas no subtotal.'
+                if(resumo.indisponiveis) observacao.textContent += ' Remova as peças fora de venda para solicitar o orçamento.'
+                total.append(' ', observacao)
+            }
             area.appendChild(total)
             // Não permite enviar uma sacola com peças explicitamente indisponíveis.
             if(resumo.indisponiveis === 0) orcamento.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(criarMensagemSacola())
@@ -1156,7 +1242,7 @@ document.addEventListener('click', evento => {
     if(acao === 'detalhe'){
         const produto=produtosPorId.get(botao.dataset.produto)
         if(produto)globalThis.evelinEvento?.('select_item',{item_id:produto.slug})
-        abrirDetalheProduto(botao.dataset.produto)
+        abrirDetalheProduto(botao.dataset.produto, botao.closest('.produto--vitrine')?.dataset.variacao)
         return
     } else if(acao === 'variacao'){
         atualizarVariacaoDoCard(botao.closest('.produto'), botao.dataset.variacao)
@@ -1260,9 +1346,10 @@ campoTamanho.add(new Option('Todos os tamanhos', ''))
 tamanhosDisponiveis.forEach(tamanho => campoTamanho.add(new Option(tamanho, tamanho)))
 campoTamanho.add(new Option('Consultar tamanho', 'consultar'))
 
-renderizarProdutos(document.querySelector('#produtos-novidades'), selecionarProdutos(undefined, '', true).sort((a, b) => a.ordemCatalogo - b.ordemCatalogo).slice(0, 6))
+if(document.querySelector('#inicio')){
+    renderizarProdutos(document.querySelector('#produtos-novidades'), selecionarProdutos(undefined, '', true).sort((a, b) => a.ordemCatalogo - b.ordemCatalogo).slice(0, 6))
+}
 criarCategorias()
-atualizarFiltrosCatalogo()
 if(location.hash === '#catalogo') abrirCatalogo(false)
 
 const colecaoV3 = document.querySelector('[data-v3-colecao]')
@@ -1277,6 +1364,44 @@ if(colecaoV3){
 const parametrosProduto = new URLSearchParams(location.search)
 const variacaoSolicitada = parametrosProduto.get('variacao')
 const campoVariacaoLink = /^[A-Za-z0-9_-]{1,120}$/u.test(variacaoSolicitada ?? '') ? variacaoSolicitada : null
+function mostrarFotoProdutoV3(imagem,produto){
+    atribuirFoto(imagem,produto.imagem,larguraFotoDetalhe,true)
+    imagem.alt=produto.nome+(produto.corSelecionada?' — '+produto.corSelecionada:'')
+}
+const painelCompraV3 = document.querySelector('[data-v3-compra]')
+if(painelCompraV3){
+    const produto=produtosPorId.get(painelCompraV3.dataset.v3Compra)
+    if(produto){
+        const opcao=variacoesDoProduto(produto).find(v=>v.id===campoVariacaoLink)?.id
+        const artigo=painelCompraV3.closest('.v3-detail')
+        const foto=artigo.querySelector('[data-v3-foto]')
+        const card=criarCard(produto,true,opcao)
+        const tamanho = parametrosProduto.get('tamanho')
+        const seletor = card.querySelector('.tamanho-sacola')
+        if(tamanho && [...seletor.options].some(opcao=>opcao.value===tamanho)){
+            seletor.value=tamanho
+            sincronizarChipsTamanho(card)
+            const link = card.querySelector('.botao-whatsapp')
+            link.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(criarMensagem(produtoDaVariacao(produto, opcao), tamanho))
+        }
+        painelCompraV3.replaceChildren(card)
+        artigo.querySelector('[data-v3-resumo]').hidden=true
+        if(opcao)mostrarFotoProdutoV3(foto,produtoDaVariacao(produto,opcao))
+        const galeria=artigo.querySelector('[data-v3-zoom]')
+        const ampliar=artigo.querySelector('[data-v3-ampliar]')
+        ampliar.hidden=false
+        ampliar.addEventListener('click',()=>{
+            const atual=produtoDaVariacao(produto,card.dataset.variacao)
+            const imagem=galeria.querySelector('img')
+            imagem.src='/'+atual.imagem
+            imagem.alt=foto.alt
+            galeria.showModal()
+        })
+        galeria.addEventListener('close',()=>ampliar.focus({preventScroll:true}))
+        registrarRecente(identificarProduto(produto))
+        globalThis.evelinEvento?.('view_item',{item_id:produto.slug})
+    }
+}
 document.querySelectorAll('[data-v3-detalhe]').forEach(botao=>{
     const id=botao.dataset.v3Detalhe
     const produto=produtosPorId.get(id)
@@ -1456,7 +1581,7 @@ const sincronizarControlesLoja=()=>{for(const type of ['favoritos','sacola'])doc
 new MutationObserver(sincronizarControlesLoja).observe(document.querySelector('#filtros-ativos'),{childList:true})
 for(const type of ['favoritos','sacola'])new MutationObserver(sincronizarControlesLoja).observe(document.querySelector('#contador-'+type),{childList:true,subtree:true})
 sincronizarControlesLoja()
-renderizarProdutos(document.querySelector('#produtos-entrega'),produtos.filter(p=>p.entregaRapida).slice(0,3))
+if(document.querySelector('#inicio')) renderizarProdutos(document.querySelector('#produtos-entrega'),produtos.filter(p=>p.entregaRapida).slice(0,3))
 
 document.querySelector('.busca-header').addEventListener('submit',event=>{event.preventDefault();mostrarTodos();campoBusca.value=document.querySelector('#busca-header').value;campoBusca.dispatchEvent(new Event('input',{bubbles:true}));campoBusca.focus()})
 
@@ -1464,6 +1589,7 @@ document.addEventListener('change',event=>{
     const card=event.target.closest('.produto')
     if(!card || !event.target.matches('.tamanho-sacola,.quantidade-produto input'))return
     const produto=produtoDaVariacao(produtosPorId.get(card.dataset.produto),card.dataset.variacao)
+    sincronizarLinkDaPeca(card, produto)
     const link=card.querySelector('.botao-whatsapp')
     if(estaDisponivel(produto)){
         const quantidade=Number(card.querySelector('.quantidade-produto input')?.value||1)
@@ -1628,6 +1754,8 @@ function inicializarCarrosselHero() {
         atual=destino;area.dataset.heroIndex=String(atual);area.dataset.heroProduto=p.identityKey
         mudarFundo(paleta.fundo)
         texto.textContent=p.nome+' · '+(atual+1)+' / '+slides.length
+        const link=area.querySelector('#hero-link')
+        if(link)link.href='/produto/'+slugProduto(p)+'/'
         if(manual)status.textContent='Destaque '+(atual+1)+' de '+slides.length+': '+p.nome
         botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===atual)))
         iniciarProgresso()

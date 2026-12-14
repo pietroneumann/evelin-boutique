@@ -41,24 +41,31 @@ if(page.kind==='product'){
         }})
     }
 }
+const related=page.kind==='product'
+    ? catalog.products.filter(item=>item.categoria===page.product.categoria&&item.identityKey!==page.product.identityKey).slice(0,4)
+    : []
 const canonicalPath=page.kind==='alias' ? productPath(page.product.slug) : Astro.url.pathname
 ---
-<Store title={(product ? productSearchTitle(product) : name)+' | '+shopName} description={description} canonicalPath={canonicalPath} image={product&&primary(product).imagem} imageAlt={product?.nome} indexable={page.kind==='collection'||page.kind==='product'} catalogPage={page.kind==='collection'} structured={structured}>
+<Store title={(product ? productSearchTitle(product) : name)+' | '+shopName} description={description} canonicalPath={canonicalPath} image={product&&primary(product).imagem} priorityPhoto={page.kind==='product'?primary(page.product).imagem:undefined} imageAlt={product?.nome} indexable={page.kind==='collection'||page.kind==='product'} catalogPage={page.kind==='collection'} structured={structured}>
     <section class="v3-page" data-v3-categoria={page.kind==='collection'?page.categoria:undefined} data-v3-colecao={page.kind==='collection'?Astro.url.pathname:undefined} data-v3-novidades={page.kind==='collection'&&page.novidades?'sim':undefined} data-v3-entrega={page.kind==='collection'?page.entrega:undefined}>
         <Breadcrumbs items={crumbs}/>
         {page.kind==='collection' && <>
-            <h1>{page.title}</h1>
+            <h1 class="premium-collection-title">{page.title}</h1>
             <p>{page.products.length} peças no catálogo.</p>
             {guide && <p>{guide}</p>}
             {plusSize.length>0 && <p>Peças identificadas como plus size no catálogo: {plusSize.map((p,i)=><>{i>0&&' · '}<a href={productPath(p.slug)}>{p.nome}</a></>)}.</p>}
             <ProductGallery products={page.products.slice(0,24)}/>
-            {page.products.length>24 && <details><summary>Links para todas as peças desta seleção</summary>
+            {page.products.length>24 && <details class="v3-listagem-links"><summary>Links para todas as peças desta seleção</summary>
                 <ul>{page.products.slice(24).map(item=><li><a href={productPath(item.slug)}>{item.nome}</a></li>)}</ul>
             </details>}
         </>}
         {page.kind==='product' && <>
             <ProductDetails product={page.product}/>
-            <a href={categoryPath(page.product.categoria)}>Ver mais em {page.product.categoria}</a>
+            {related.length>0 && <section class="v3-product-related" aria-labelledby="relacionados-v3-titulo">
+                <div><h2 id="relacionados-v3-titulo">Da mesma categoria</h2>
+                    <a href={categoryPath(page.product.categoria)}>Ver mais em {page.product.categoria} <span aria-hidden="true">→</span></a></div>
+                <ProductGallery products={related}/>
+            </section>}
         </>}
         {page.kind==='alias' && <><h1>{page.product.nome}</h1><p>Esta apresentação está em uma página atualizada.</p><a href={productPath(page.product.slug)+'?variacao='+encodeURIComponent(page.alias.variacaoId)}>Abrir apresentação da peça</a></>}
         {page.kind==='archived' && <><h1>Produto fora do catálogo</h1><p>Esta peça não faz parte da seleção atual.</p><a href="/catalogo/">Ver catálogo</a></>}

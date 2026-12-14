@@ -1,23 +1,34 @@
----
+﻿---
 import {priceLabel,primary,productDescription} from '../services/catalog'
 import type {Product} from '../types/catalog'
 import {photoAttributes} from '../services/photos'
+import {productSizes} from '../shared/photos'
 interface Props {product:Product}
 const {product}=Astro.props
 const option=primary(product)
+const image=photoAttributes(option.imagem,productSizes)
 ---
-<article class="v3-detail">
-    <img {...photoAttributes(option.imagem,'(max-width: 600px) calc(100vw - 36px), (max-width: 900px) 46vw, 455px')} alt={product.nome} fetchpriority="high" />
-    <div>
-        <p>{product.categoria}</p>
-        <h1>{product.nome}</h1>
-        {product.novidade && <strong>Novidade</strong>}
-        {option.entregaRapida && <p>Entrega rápida</p>}
-        <p class="v3-price">{priceLabel(option.precoRegular)}</p>
-        <p>{productDescription(product)}</p>
-        <p>{option.tamanhos?.length ? 'Tamanhos: '+option.tamanhos.join(', ') : 'Consulte os tamanhos pelo WhatsApp.'}</p>
-        {product.variacoes && <ul>{product.variacoes.map(v=><li>{v.nome} · {priceLabel(v.precoRegular)}{v.tamanhos?.length ? ' · '+v.tamanhos.join(', ') : ''}</li>)}</ul>}
-        <button type="button" class="botao-principal" data-v3-detalhe={product.identityKey} disabled>Escolher tamanho e pedir</button>
-        <a href="https://wa.me/5511927322981" rel="noopener noreferrer">Falar com a loja pelo WhatsApp</a>
+<article class="v3-detail" aria-labelledby="produto-titulo">
+    <figure class="v3-product-media">
+        <img {...image} alt={product.nome} fetchpriority="high" data-v3-foto />
+        <button type="button" data-v3-ampliar hidden>Ampliar foto <span aria-hidden="true">↗</span></button>
+    </figure>
+    <div class="v3-product-info">
+        <p class="premium-kicker">{product.categoria}</p>
+        <h1 id="produto-titulo">{product.nome}</h1>
+        <div data-v3-resumo>
+            {product.novidade && <strong>Novidade</strong>}
+            {option.entregaRapida && <p>Entrega rápida</p>}
+            <p class="v3-price">{priceLabel(option.precoRegular)}</p>
+            <p>{productDescription(product)}</p>
+            <p>{option.tamanhos?.length ? 'Tamanhos: '+option.tamanhos.join(', ') : 'Consulte os tamanhos pelo WhatsApp.'}</p>
+            {product.variacoes && <ul>{product.variacoes.map(v=><li>{v.nome} · {priceLabel(v.precoRegular)}{v.tamanhos?.length ? ' · '+v.tamanhos.join(', ') : ''}</li>)}</ul>}
+            <a href="https://wa.me/5511927322981" rel="noopener noreferrer">Falar com a loja pelo WhatsApp</a>
+        </div>
+        <div data-v3-compra={product.identityKey}></div>
     </div>
+    <dialog data-v3-zoom aria-label={'Foto ampliada de '+product.nome}>
+        <form method="dialog"><button type="submit" autofocus>Fechar foto <span aria-hidden="true">×</span></button></form>
+        <img alt="" />
+    </dialog>
 </article>

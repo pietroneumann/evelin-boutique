@@ -1,7 +1,10 @@
 ---
 import {header,footer,mainMarkup,overlays} from '../services/shell'
 import {absolute,categories,categoryPath,shopName} from '../services/catalog'
+import {photoAttributes} from '../services/photos'
+import {productSizes} from '../shared/photos'
 import HeroCarousel from '../components/HeroCarousel.astro'
+import '../styles/premium.css'
 interface Props {
     title:string
     description:string
@@ -12,8 +15,10 @@ interface Props {
     home?:boolean
     catalogPage?:boolean
     structured?:unknown[]
+    priorityPhoto?:string
 }
 const {title,description,canonicalPath=Astro.url.pathname,image='/assets/imagens/identidade/logo-evelin.png',imageAlt=shopName,indexable=true,home=false,catalogPage=false,structured=[]}=Astro.props
+const priority = Astro.props.priorityPhoto && photoAttributes(Astro.props.priorityPhoto,productSizes)
 const canonical=canonicalPath===null ? undefined : absolute(canonicalPath)
 const schema=structured.length ? JSON.stringify(structured).replace(/</g,'\\u003c') : null
 ---
@@ -22,7 +27,7 @@ const schema=structured.length ? JSON.stringify(structured).replace(/</g,'\\u003
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#d1a5a4" />
+    <meta name="theme-color" content="#f8f4ed" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex,follow" />}
@@ -36,14 +41,15 @@ const schema=structured.length ? JSON.stringify(structured).replace(/</g,'\\u003
     <meta property="og:image" content={absolute(image)} />
     <meta property="og:image:alt" content={imageAlt} />
     <base href="/" />
+    {priority && <link rel="preload" as="image" href={priority.src} imagesrcset={priority.srcset} imagesizes={priority.sizes} fetchpriority="high" />}
     <link rel="preload" href="/catalogo-publico.json" as="fetch" crossorigin="anonymous" fetchpriority="low" />
     <link rel="preload" href="/script.js" as="script" fetchpriority="low" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="icon" type="image/png" href="/assets/imagens/identidade/favicon-evelin.png" />
     {schema && <script is:inline type="application/ld+json" set:html={schema}></script>}
 </head>
-<body class:list={[home?'v3-home':'v3-inner',catalogPage&&'v3-listing']}>
-    <Fragment set:html={home?header:header.replace('<h1>','<strong>').replace('</h1>','</strong>')} />
+<body class:list={['premium-store',home?'v3-home':'v3-inner',catalogPage&&'v3-listing']}>
+    <Fragment set:html={header} />
     <main>
         <slot />
         <p id="aviso-v3" class="v3-page" role="status" hidden>As ferramentas de compra estão temporariamente indisponíveis. Você pode navegar pelas páginas do catálogo e falar com a loja.</p>

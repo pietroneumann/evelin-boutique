@@ -67,6 +67,10 @@ for(const url of listed){
     assert.equal(attr(page.all.find(n=>attr(n,'property')==='og:url'),'content'),url)
     assert(page.all.some(n=>attr(n,'property')==='og:image:alt'&&attr(n,'content')),url)
     if(url===host+'/'){
+        const sections=page.all.map(n=>attr(n,'id'))
+        assert(sections.indexOf('novidades')<sections.indexOf('entrega-selecao'))
+        assert(sections.indexOf('entrega-selecao')<sections.indexOf('catalogo'))
+        assert.match(attr(page.all.find(n=>attr(n,'id')==='hero-link'),'href'),/^\/produto\//u)
         const hero=page.all.find(n=>n.tagName==='img'&&attr(n,'class')?.split(/\s+/u).includes('hero-ativa'))
         assert.match(attr(hero,'src'),/^\/assets\/imagens\/produtos\//u)
         assert.match(attr(hero,'srcset'),/^\/fotos-v3\//u)
@@ -86,6 +90,8 @@ for(const product of original.products){
     const page=await readPage(host+'/produto/'+product.slug+'/')
     const presentation=product.variacoes?.[0]??product
     assert.equal(text(page.h1[0]),product.nome)
+    assert(page.all.some(n=>attr(n,'data-v3-compra')===product.identityKey))
+    assert(page.all.some(n=>n.tagName==='dialog'&&attr(n,'data-v3-zoom')!==undefined))
     assert(page.all.some(n=>attr(n,'src')==='/'+presentation.imagem))
     const schema=page.schemas.find(s=>s['@type']==='Product')
     assert.equal(schema?.offers.price,presentation.precoRegular?.toFixed(2),product.slug)
