@@ -2049,28 +2049,28 @@
           ]
         },
         {
-          "productId": "modelo:9cf246eceacbde52834076f1",
+          "productId": "modelo:d590aa66d2b2a18d9dd33cf3",
           "ordinal": 2,
           "normalizedNames": [
-            "vestidoolivia"
+            "vestidobianca"
           ],
           "tipo": "vestido",
           "categoria": "Vestidos",
-          "precoRegular": 455.81,
+          "precoRegular": 379.81,
           "tamanhos": [
-            "exg",
             "g",
             "gg",
             "m",
-            "p"
+            "p",
+            "pp"
           ],
-          "descriptionDigest": "b61ff84b5e322f163f7d624f40417b242e8fde7ac0085c65cf8461a11ab400ab",
+          "descriptionDigest": "02f4cc04a9cb81e3a2d3999df4aaf343558fbdb985d1b3d5ddbbb6b08d03af27",
           "codigoFornecedor": null,
-          "imageSha256": "a05506a24c876afa5aa71a87d87e6357a32fd483aa805086bcdbfabe14254879",
+          "imageSha256": "ca8019383e4128b14bd77fe755a48e8a23e6a468a8c0a0e18f5d14481e9d445c",
           "variantIdentity": true,
           "imageUrls": [],
           "sourceKeys": [
-            "h.649b991ff105533a_24:produto:1"
+            "h.649b991ff105533a_30:produto:1"
           ]
         },
         {
@@ -2253,34 +2253,34 @@
           ]
         },
         {
-          "productId": "modelo:d590aa66d2b2a18d9dd33cf3",
+          "productId": "modelo:9cf246eceacbde52834076f1",
           "ordinal": 10,
           "normalizedNames": [
-            "vestidobianca"
+            "vestidoolivia"
           ],
           "tipo": "vestido",
           "categoria": "Vestidos",
-          "precoRegular": 379.81,
+          "precoRegular": 455.81,
           "tamanhos": [
+            "exg",
             "g",
             "gg",
             "m",
-            "p",
-            "pp"
+            "p"
           ],
-          "descriptionDigest": "02f4cc04a9cb81e3a2d3999df4aaf343558fbdb985d1b3d5ddbbb6b08d03af27",
+          "descriptionDigest": "b61ff84b5e322f163f7d624f40417b242e8fde7ac0085c65cf8461a11ab400ab",
           "codigoFornecedor": null,
-          "imageSha256": "ca8019383e4128b14bd77fe755a48e8a23e6a468a8c0a0e18f5d14481e9d445c",
+          "imageSha256": "a05506a24c876afa5aa71a87d87e6357a32fd483aa805086bcdbfabe14254879",
           "variantIdentity": true,
           "imageUrls": [],
           "sourceKeys": [
-            "h.649b991ff105533a_30:produto:1"
+            "h.649b991ff105533a_24:produto:1"
           ]
         }
       ],
-      "sequenceHash": "fa85f5c72e4e41a8acc8ca2f9dfcfaf2a36807e2933fff9722c713af614aaff7",
+      "sequenceHash": "94a42f4e627dce0732da463ef59bd08feb3a9ed2a9c48468454f0179a3fbde3b",
       "first": "modelo:eea5c86b9b9da8f85c34172a",
-      "last": "modelo:d590aa66d2b2a18d9dd33cf3"
+      "last": "modelo:9cf246eceacbde52834076f1"
     },
     "fallbackFrontiers": [
       {
