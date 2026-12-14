@@ -1,3 +1,4 @@
+import {readBrowserSource} from '../scripts/site-publico.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -6,7 +7,7 @@ import {parse} from 'acorn'
 import {readSite,productId,validateProducts} from '../scripts/catalogo/model.mjs'
 import {validateProductVariations} from '../scripts/catalogo/variacoes.mjs'
 
-const source=await fs.readFile(new URL('../script.js',import.meta.url),'utf8'),site=readSite(source)
+const source=await readBrowserSource(process.cwd()),site=readSite(source)
 const history=JSON.parse(await fs.readFile(new URL('../data/catalog-history.json',import.meta.url),'utf8'))
 const ast=parse(source,{ecmaVersion:'latest'})
 const definitions=ast.body.filter(n=>n.type==='FunctionDeclaration').map(n=>source.slice(n.start,n.end)).join('\n')

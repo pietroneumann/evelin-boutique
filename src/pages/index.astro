@@ -1,0 +1,5 @@
+---
+import Store from '../layouts/Store.astro'
+import {absolute,shopName} from '../services/catalog'
+---
+<Store home title={shopName} description="Moda feminina, novidades e atendimento pelo WhatsApp. Consulte preços e tamanhos no catálogo da Evelin Boutique Delivery." structured={[{'@context':'https://schema.org','@type':'WebSite',name:shopName,url:absolute('/')}]} />

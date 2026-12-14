@@ -1,3 +1,4 @@
+import {readBrowserSource} from '../scripts/site-publico.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -5,21 +6,25 @@ import vm from 'node:vm'
 import {webcrypto} from 'node:crypto'
 import {parse} from 'acorn'
 import {readSite,noveltyIds,digest} from '../scripts/catalogo/model.mjs'
-const source=await fs.readFile('script.js','utf8'),site=readSite(source),history=JSON.parse(await fs.readFile('data/catalog-history.json','utf8'))
-const functions=parse(source,{ecmaVersion:'latest'}).body.filter(n=>['selecionarDestaquesHero','corSuaveHero','paletaDaFotoHero','canaisHero','textoSobreFundoHero'].includes(n.id?.name)||['paletasHero','paletaNeutraHero'].includes(n.declarations?.[0].id.name)).map(n=>source.slice(n.start,n.end)).join('\n')
+import {canaisHero,selecionarDestaquesHero,paletasHero,textoSobreFundoHero} from '../src/shared/hero.ts'
+const source=await readBrowserSource(process.cwd()),site=readSite(source),history=JSON.parse(await fs.readFile('data/catalog-history.json','utf8'))
+const functions=parse(source,{ecmaVersion:'latest'}).body.filter(n=>['corSuaveHero','paletaDaFotoHero','canaisHero','textoSobreFundoHero'].includes(n.id?.name)||n.declarations?.[0].id.name==='paletaNeutraHero').map(n=>source.slice(n.start,n.end)).join('\n')
 test('hero, badges e seção de novidades usam somente o lançamento confirmado mais recente',()=>{
- const ids=noveltyIds(history),context=vm.createContext({produtoDaVariacao:p=>p.variacoes?.[0]||p});vm.runInContext(functions,context)
- const slides=context.selecionarDestaquesHero(site.products)
+ const ids=noveltyIds(history)
+ const slides=selecionarDestaquesHero(site.products)
  assert.deepEqual(ids,new Set(history.batches.filter(b=>!b.legacy).at(-1).productIds));assert.deepEqual(new Set(site.products.filter(p=>p.novidade).map(p=>p.identityKey)),ids)
  assert(slides.length<=5);if(site.products.filter(p=>p.novidade&&p.imagem&&!p.imagemCompartilhada).length>=3)assert(slides.length>=3);assert(slides.every(p=>ids.has(p.identityKey)&&!p.imagemCompartilhada))
  assert.equal(new Set(slides.map(p=>p.identityKey)).size,slides.length)
- assert.equal(context.selecionarDestaquesHero(site.products.map(p=>({...p,novidade:false}))).length,0)
+ assert.equal(selecionarDestaquesHero(site.products.map(p=>({...p,novidade:false}))).length,0)
  const next={...history,batches:[...history.batches,{id:'proxima',legacy:false,productIds:['somente-a-proxima']}]}
  assert.deepEqual(noveltyIds(next),new Set(['somente-a-proxima']))
 })
 function contextoDaPaleta(render){
  const contexto=vm.createContext({URL,crypto:webcrypto,document:{createElement:()=>({getContext:()=>({drawImage(){},getImageData(){return {data:new Uint8ClampedArray(Array.from({length:1920},(_,i)=>[...render(i%40,Math.floor(i/40)),255]).flat())}}})})}})
  vm.runInContext(functions,contexto)
+ contexto.paletasHero=paletasHero
+ contexto.canaisHero=canaisHero
+ contexto.textoSobreFundoHero=textoSobreFundoHero
  return contexto
 }
 const foto={naturalWidth:600,naturalHeight:1000,src:'https://example.test/assets/imagens/produtos/exemplo.jpg'}
@@ -40,6 +45,10 @@ test('paletas revisadas usam identidade e conteúdo da foto com contraste sufici
    const imagem={...foto,src:foto.src.replace('exemplo.jpg',paleta.foto)}
    contexto.fetch=async()=>({ok:true,arrayBuffer:async()=>bytes})
    assert.equal((await contexto.paletaDaFotoHero({identityKey:id},imagem)).fundo,paleta.tecido)
+   contexto.fotosV3={index:{['assets/imagens/produtos/'+paleta.foto]:{hash:paleta.sha256}}}
+   contexto.fetch=()=>assert.fail('O hash original foi verificado no build.')
+   assert.equal((await contexto.paletaDaFotoHero({identityKey:id},imagem)).fundo,paleta.tecido)
+   delete contexto.fotosV3
    assert.equal((await contexto.paletaDaFotoHero({identityKey:'outra-peca'},imagem)).fundo,'#F1E5DF')
    contexto.fetch=async()=>({ok:true,arrayBuffer:async()=>new Uint8Array([0])})
    assert.equal((await contexto.paletaDaFotoHero({identityKey:id},imagem)).fundo,'#F1E5DF')

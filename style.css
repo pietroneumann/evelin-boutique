@@ -1204,6 +1204,16 @@ nav a:hover {
     text-align: left;
 }
 
+.categoria > .foto-categoria {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.categoria > .categoria-overlay { position: relative; }
+
 .categoria.ativa {
     outline: 3px solid #A67C68;
     outline-offset: 3px;

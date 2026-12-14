@@ -1,12 +1,25 @@
 import {parse} from 'acorn'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+import {existsSync} from 'node:fs'
+import path from 'node:path'
 import {validateProductVariations} from './variacoes.mjs'
 
 export const SOURCE_URL = 'https://sites.google.com/view/mariaamorecatalogo/cat%C3%A1logo'
 export const CATEGORIES = ['Vestidos', 'Blusas', 'Saias', 'Conjuntos', 'Camisas', 'Blazers', 'Outros']
 export const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
 export const digest = text => createHash('sha256').update(text).digest('hex')
+
+export const storefrontPath = 'data/storefront.json'
+export const catalogFile = root => existsSync(path.join(root,storefrontPath)) ? storefrontPath : 'script.js'
+export const isStructuredCatalog = source => source.trimStart().startsWith('{')
+export const writeStorefront = ({products,archivedProducts,consolidatedProducts}) =>
+    JSON.stringify({products,archivedProducts,consolidatedProducts},null,2)+'\n'
+
+export function catalogDeclarations({products,archivedProducts,consolidatedProducts}) {
+    return 'let produtos = '+JSON.stringify(products)+'\nconst produtosArquivados = '+JSON.stringify(archivedProducts)
+        +'\nconst produtosConsolidados = '+JSON.stringify(consolidatedProducts)+'\n'
+}
 
 function literal(node) {
     if(node.type === 'Literal') return node.value
@@ -20,6 +33,12 @@ function literal(node) {
 }
 
 export function readSite(source) {
+    if(isStructuredCatalog(source)){
+        const data=JSON.parse(source)
+        assert.deepEqual(Object.keys(data).sort(),['archivedProducts','consolidatedProducts','products'])
+        assert(Object.values(data).every(Array.isArray),'Os três índices do catálogo devem ser arrays.')
+        return {...readSite(catalogDeclarations(data)),structured:true}
+    }
     const ast = parse(source, {ecmaVersion: 'latest', sourceType: 'script'})
     const declarations = ast.body.flatMap(n => n.type === 'VariableDeclaration' ? n.declarations : [])
     const declaration = declarations.find(d => d.id.name === 'produtos')
@@ -64,6 +83,10 @@ export function allocateProductSlug(product, products, history) {
 // Preserva todo o JavaScript e a formatação dos objetos antigos. Somente valores alterados são substituídos.
 export function writeProducts(source, next, options = {}) {
     const site = readSite(source), edits = []
+    if(site.structured){
+        const virtual=writeProducts(site.source,next,options)
+        return virtual===site.source ? source : writeStorefront(readSite(virtual))
+    }
     const manageArchives = Object.hasOwn(options, 'archivedProducts')
     assert.ok(next.length >= site.products.length || manageArchives, 'Remoção exige índice explícito de arquivados.')
     if(manageArchives){
@@ -288,6 +311,7 @@ export function validateProducts(products, history, before = products) {
 
 export function assertRuntimeUnchanged(before, after) {
     const old = readSite(before), next = readSite(after)
+    assert.equal(old.structured,next.structured,'Formato do catálogo foi alterado durante a transação.')
     const withoutData = site => {
         let source=site.source
         const ranges=[{node:site.array,text:'__PRODUTOS__'},...(site.archiveArray?[{node:site.archiveArray,text:'__ARQUIVADOS__'}]:[])]

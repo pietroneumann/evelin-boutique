@@ -1,3 +1,4 @@
+import {readBrowserSource} from '../scripts/site-publico.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -6,7 +7,7 @@ import {parse} from 'acorn'
 import {parse as parseHTML} from 'parse5'
 import {readProducts,readSite,productId,promotionalCents,validateProducts,isBlackFridayEnabled} from '../scripts/catalogo/model.mjs'
 
-const source=await fs.readFile(new URL('../script.js',import.meta.url),'utf8')
+const source=await readBrowserSource(process.cwd())
 const history=JSON.parse(await fs.readFile(new URL('../data/catalog-history.json',import.meta.url),'utf8'))
 const products=readProducts(source),ast=parse(source,{ecmaVersion:'latest'})
 const campaignNode=ast.body.flatMap(n=>n.type==='VariableDeclaration'?n.declarations:[]).find(n=>n.id.name==='campanhaBlackFriday').init

@@ -1,0 +1,55 @@
+name: Candidata local — homologação Evelin V3
+
+on:
+  workflow_dispatch:
+    inputs:
+      approve:
+        description: Autorizar envio ao ambiente protegido de homologação
+        type: boolean
+        required: true
+        default: false
+      commit:
+        description: SHA completo previamente auditado
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evelin-v3-homologacao
+  cancel-in-progress: false
+
+jobs:
+  homologar:
+    if: github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/evelin-v3' && inputs.approve && github.sha == inputs.commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: cloudflare-v3-homologacao
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Instalar e auditar
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=moderate
+          npm run v3:check
+          npm test
+          git diff --check
+      - name: Gerar e verificar o artefato
+        run: |
+          npm run v3:build -- verificacao/v3-release-visual
+          node tests/v3-build.integration.mjs verificacao/v3-release-visual
+      - name: Enviar somente para o Worker de homologação
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.173.1 deploy --config wrangler.jsonc --name evelin-boutique-v3-homologacao

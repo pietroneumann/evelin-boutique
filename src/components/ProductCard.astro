@@ -1,0 +1,15 @@
+---
+import {priceLabel,primary,productPath} from '../services/catalog'
+import type {Product} from '../types/catalog'
+import {photoAttributes} from '../services/photos'
+interface Props {product:Product}
+const {product}=Astro.props
+const presentation=primary(product)
+---
+<li class="v3-card">
+    <a href={productPath(product.slug)}>
+        <img {...photoAttributes(presentation.imagem,'(max-width: 600px) 90vw, (max-width: 900px) 45vw, 260px')} alt={product.nome} loading="lazy" decoding="async" />
+        <strong>{product.nome}</strong>
+    </a>
+    <span>{priceLabel(presentation.precoRegular)}</span>
+</li>

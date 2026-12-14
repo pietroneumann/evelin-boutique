@@ -1,0 +1,7 @@
+---
+import ProductCard from './ProductCard.astro'
+import type {Product} from '../types/catalog'
+interface Props {products:Product[]}
+const {products}=Astro.props
+---
+<ul class="v3-gallery">{products.map(product=><ProductCard product={product}/>)}</ul>

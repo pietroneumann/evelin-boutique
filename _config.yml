@@ -1,6 +1,12 @@
 # GitHub Pages continua na branch main, raiz. Não desativar Jekyll.
 # A validação scripts/site-publico.mjs exige equivalência com a allowlist.
 exclude:
+  - "Abrir-Evelin-V3.cmd"
+  - "src"
+  - "docs"
+  - "astro.config.mjs"
+  - "tsconfig.json"
+  - "wrangler.jsonc"
   - "tests"
   - "scripts"
   - "data"

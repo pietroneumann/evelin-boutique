@@ -4,7 +4,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
-import {writeProducts, readProducts, readSite, productId, productSlug, validateProducts, assertRuntimeUnchanged} from './model.mjs'
+import {catalogFile, isStructuredCatalog, storefrontPath, writeProducts, readProducts, readSite, productId, productSlug, validateProducts, assertRuntimeUnchanged} from './model.mjs'
 import {archivePolicy} from './reconciliacao.mjs'
 import {projectIdentityMemory,reconciliationPeriod} from './correspondencia-global.mjs'
 import {validateSourceIdentities} from './identidades.mjs'
@@ -176,6 +176,7 @@ function observationPublicationPlan({beforeSource,afterSource,history,beforeHist
 }
 
 export function publicationPlan({beforeSource, afterSource, history, beforeHistory, changedPaths, trackedPaths}) {
+    const dataFile=isStructuredCatalog(beforeSource)?storefrontPath:'script.js'
     requireCondition(JSON.stringify(beforeHistory?.campaigns ?? null) === JSON.stringify(history.campaigns ?? null), 'A atualização automática não pode alterar o estado das campanhas.')
     const sizeProof=history.lastSizeUpdate
     if(sizeProof && JSON.stringify(sizeProof)!==JSON.stringify(beforeHistory?.lastSizeUpdate)){
@@ -185,8 +186,8 @@ export function publicationPlan({beforeSource, afterSource, history, beforeHisto
             const expected={...beforeHistory,lastSizeUpdate:sizeProof}
             requireCondition(JSON.stringify(history)===JSON.stringify(expected),'Grade isolada alterou outro histórico.')
             assertRuntimeUnchanged(beforeSource,afterSource)
-            requireCondition(JSON.stringify([...changedPaths].sort())===JSON.stringify(['data/catalog-history.json','script.js']),'Grade alterou arquivos indevidos.')
-            return {files:['script.js',historyPath],newProducts:[],restoredProducts:[],archivedProducts:[],imageRecords:[]}
+            requireCondition(JSON.stringify([...changedPaths].sort())===JSON.stringify([historyPath,dataFile].sort()),'Grade alterou arquivos indevidos.')
+            return {files:[dataFile,historyPath],newProducts:[],restoredProducts:[],archivedProducts:[],imageRecords:[]}
         }
         // Revalida o restante com a grade comprovada como base, sem liberar outros campos.
         return publicationPlan({beforeSource:gradedSource,afterSource,history,beforeHistory:{...beforeHistory,lastSizeUpdate:sizeProof},changedPaths,trackedPaths})
@@ -261,7 +262,7 @@ export function publicationPlan({beforeSource, afterSource, history, beforeHisto
         requireCondition(product.disponivel === true && product.entregaRapida === false && product.novidade === true && product.blackFriday === false, 'Estado inválido em produto novo.')
         requireCondition(imagePattern.test(product.imagem) && !product.imagem.includes('-original.') && !existingImages.has(product.imagem) && !trackedPaths.includes(product.imagem), 'Imagem nova possui caminho inseguro ou sobrescreve arquivo existente.')
     }
-    const allowed = ['script.js', historyPath, ...newImages].sort()
+    const allowed = [dataFile, historyPath, ...newImages].sort()
     const changed = [...new Set(changedPaths)].sort()
     requireCondition(JSON.stringify(changed) === JSON.stringify(allowed), 'A atualização contém arquivos fora da lista autorizada ou está incompleta.')
     return {files: allowed, newProducts, restoredProducts, archivedProducts, imageRecords: newProducts.map(p => ({path: p.imagem, sha256: records.get(productId(p, after))?.evidence?.imageSha256}))}
@@ -284,8 +285,9 @@ async function publish() {
     requireCondition(/^[0-9a-f]{40}$/.test(base || '') && git(['rev-parse', 'HEAD']).text.trim() === base && remoteHead() === base, 'O estado de main mudou durante a atualização; nada será enviado.')
     requireCondition(git(['diff', '--cached', '--name-only']).text.trim() === '', 'Stage inesperado antes da publicação.')
     await checkPages()
-    const beforeSource = git(['show', 'HEAD:script.js']).text
-    const afterSource = await fs.readFile(path.join(root, 'script.js'), 'utf8')
+    const dataFile=catalogFile(root)
+    const beforeSource = git(['show', 'HEAD:'+dataFile]).text
+    const afterSource = await fs.readFile(path.join(root, dataFile), 'utf8')
     const history = JSON.parse(await fs.readFile(path.join(root, historyPath), 'utf8'))
     const beforeHistory = JSON.parse(git(['show','HEAD:'+historyPath]).text)
     const changedPaths = [...list(git(['diff', '--name-only', '--no-renames', '-z']).text), ...list(git(['ls-files', '--others', '--exclude-standard', '-z']).text)]

@@ -5,7 +5,19 @@ import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {parse as parseJS} from 'acorn'
 import {parse as parseHTML} from 'parse5'
-import {digest,readSite} from './catalogo/model.mjs'
+import {catalogFile,catalogDeclarations,digest,readSite} from './catalogo/model.mjs'
+import {canaisHero,paletasHero,selecionarDestaquesHero,textoSobreFundoHero} from '../src/shared/hero.ts'
+
+// Compatibilidade de auditoria com a V2. O navegador da V3 carrega JSON separado.
+export async function readBrowserSource(root) {
+ const runtime=await fs.readFile(path.join(root,'script.js'),'utf8')
+ const file=catalogFile(root)
+ if(file==='script.js')return runtime
+ const declarations=catalogDeclarations(readSite(await fs.readFile(path.join(root,file),'utf8')))
+ const hero=[canaisHero,selecionarDestaquesHero,textoSobreFundoHero].map(fn=>fn.toString()).join('\n')
+ return declarations+'const paletasHero = '+JSON.stringify(paletasHero)+'\n'+hero+'\n'+runtime
+}
+const sourceBytes=async(root,file)=>file==='script.js'?Buffer.from(await readBrowserSource(root)):fs.readFile(path.join(root,file))
 
 const entrypoints=['CNAME','index.html','script.js','style.css']
 const forbiddenPath=/(?:^|\/)(?:tests?|verificacao|fixtures?|scripts|data|node_modules|vendor|snapshots?|logs?)(?:\/|$)|(?:-original\.|\.(?:log|csv|json|mjs|map|tmp|part|zip|md)$)/iu
@@ -31,7 +43,7 @@ function asset(reference){
 /** The browser entrypoints and their actual asset references form the allowlist. */
 export async function publicFiles(root){
  const files=new Set(entrypoints),add=value=>{const file=asset(value);if(file){assert(safe(file)&&!forbiddenPath.test(file),'Asset público inválido: '+file);files.add(file)}}
- const [js,html,css]=await Promise.all(['script.js','index.html','style.css'].map(file=>fs.readFile(path.join(root,file),'utf8')))
+ const [js,html,css]=await Promise.all([readBrowserSource(root),...['index.html','style.css'].map(file=>fs.readFile(path.join(root,file),'utf8'))])
  walkJS(parseJS(js,{ecmaVersion:'latest'}),node=>{if(node.type==='Literal'&&typeof node.value==='string')add(node.value)})
  walkHTML(parseHTML(html),node=>{for(const attr of node.attrs||[])if(['src','href','content','poster'].includes(attr.name))add(attr.value)})
  for(const match of css.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gu))add(match[1])
@@ -88,7 +100,7 @@ export async function validateArtifact(root,directory){
  const manifest=[]
  for(const file of actual){
   assert(!forbiddenPath.test(file),'Arquivo interno no artefato: '+file)
-  const bytes=await fs.readFile(path.join(directory,file)),source=await fs.readFile(path.join(root,file))
+  const bytes=await fs.readFile(path.join(directory,file)),source=await sourceBytes(root,file)
   auditPublicBytes(file,bytes)
   assert.equal(digest(bytes),digest(source),'Arquivo de publicação difere da fonte aprovada: '+file)
   if(/\.(?:html|css|js|svg|txt|xml|webmanifest)$/iu.test(file)||file==='CNAME')auditPublicText(file,bytes.toString('utf8'))
@@ -104,9 +116,9 @@ export async function buildPublicSite(root,directory){
  const {allowed}=await validatePagesSource(root)
  await assert.rejects(fs.access(directory),{code:'ENOENT'},'Não sobrescrever um artefato existente.')
  // Validate all text before writing any output.
- for(const file of allowed){const bytes=await fs.readFile(path.join(root,file));auditPublicBytes(file,bytes);if(/\.(?:html|css|js|svg|txt|xml|webmanifest)$/iu.test(file)||file==='CNAME')auditPublicText(file,bytes.toString('utf8'))}
+ for(const file of allowed){const bytes=await sourceBytes(root,file);auditPublicBytes(file,bytes);if(/\.(?:html|css|js|svg|txt|xml|webmanifest)$/iu.test(file)||file==='CNAME')auditPublicText(file,bytes.toString('utf8'))}
  await fs.mkdir(directory,{recursive:true})
- for(const file of allowed){const target=path.join(directory,file);await fs.mkdir(path.dirname(target),{recursive:true});await fs.copyFile(path.join(root,file),target,fs.constants.COPYFILE_EXCL)}
+ for(const file of allowed){const target=path.join(directory,file);await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,await sourceBytes(root,file),{flag:'wx'})}
  return validateArtifact(root,directory)
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

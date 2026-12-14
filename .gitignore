@@ -1,6 +1,8 @@
 # Ferramentas, relatórios, auditorias e capturas mantidos somente no computador.
 /verificacao/
 /node_modules/
+/.astro/
+/.wrangler/
 
 # Originais de processamento: os cards usam exclusivamente as imagens finais.
 /assets/imagens/produtos/*-original.*

@@ -3,7 +3,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {parseCatalogo} from './fonte.mjs'
-import {SOURCE_URL, normalize, digest, readProducts, productId, allocateProductSlug, regularPrice, latestBatches, applyBatches, validateProducts, writeProducts, assertRuntimeUnchanged} from './model.mjs'
+import {catalogFile, SOURCE_URL, normalize, digest, readProducts, productId, allocateProductSlug, regularPrice, latestBatches, applyBatches, validateProducts, writeProducts, assertRuntimeUnchanged} from './model.mjs'
 import {imageURL, persistentImageURL, requestBytes, inspectImage, newImagePath, validateImageFiles} from './imagens.mjs'
 import {createAnchor, locateFrontier, locateKnownFrontier, materialSignature, explicitType} from './fronteira.mjs'
 import {readVerifiedCatalog} from './diagnostico.mjs'
@@ -233,13 +233,13 @@ export function assertStableReadings(first, second) {
 
 export async function executeUpdate({root, dryRun = false, validateOnly = false, html, secondHtml, fetchImpl = fetch, renderSource, now = new Date(), onReport = () => {},automaticArchive=false,recordObservations=false}) {
     if(html === undefined && renderSource !== false && !validateOnly) return executeReconciledUpdate({root,dryRun,fetchImpl,renderSource,now,onReport,automaticArchive,recordObservations})
-    const sourcePath = path.join(root, 'script.js'), historyPath = path.join(root, 'data/catalog-history.json')
+    const sourcePath = path.join(root, catalogFile(root)), historyPath = path.join(root, 'data/catalog-history.json')
     const source = await fs.readFile(sourcePath, 'utf8'), historyText = await fs.readFile(historyPath, 'utf8')
     const products = readProducts(source), history = JSON.parse(historyText)
     const initial = validateProducts(products, history)
     if(history.sourceIdentities)validateSourceIdentities(history.sourceIdentities,products)
     assertRuntimeUnchanged(source, source)
-    execFileSync(process.execPath, ['--check', sourcePath], {cwd: root})
+    execFileSync(process.execPath,['--check',path.join(root,'script.js')],{cwd:root})
     await validateImageFiles(root, products, history)
     if(validateOnly) return {changed: false, validacao: true, anterior: products.length, ...initial}
     let parsed, second, result
@@ -294,7 +294,7 @@ export async function executeUpdate({root, dryRun = false, validateOnly = false,
         dataTouched = true
         await fs.writeFile(sourcePath, updatedSource)
         await fs.writeFile(historyPath, JSON.stringify(result.history, null, 2) + '\n')
-        execFileSync(process.execPath, ['--check', sourcePath], {cwd: root})
+        execFileSync(process.execPath,['--check',path.join(root,'script.js')],{cwd:root})
         execFileSync('git', ['diff', '--check'], {cwd: root})
     } catch(error){
         if(dataTouched){

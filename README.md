@@ -1,4 +1,24 @@
-# Evelin Boutique Delivery — V2
+# Evelin Boutique Delivery
+
+## V3 local
+
+A branch `evelin-v3` prepara rotas estáticas com Astro e TypeScript. O catálogo comercial fica em `data/storefront.json`. O importador continua separado. O snapshot inicial é o commit `f208f94d51961c257244d7a958154218fac92071`.
+
+No Windows, abra `Abrir-Evelin-V3.cmd` nesta pasta para visualizar o build. Para editar com recarga automática, execute `Abrir-Evelin-V3.cmd dev`. Use o endereço **Local** exibido pelo Astro. O `index.html` da raiz é o molde da loja. No Live Server ele não executa o bootstrap que entrega os dados.
+
+```sh
+npm ci
+npm run v3:check
+npm test
+npm run v3:build -- verificacao/v3-release-visual
+node tests/v3-build.integration.mjs verificacao/v3-release-visual
+```
+
+Em um terminal na raiz da V3, com Node 24, use `npm run v3:dev` para trabalhar nos arquivos ou `npm run v3:preview` para servir o build auditado. Ambos ficam em `127.0.0.1` e iniciam na porta 4321 ou na próxima livre. Para abrir o navegador junto, acrescente `-- --open`. Para interromper, use Ctrl+C.
+
+O desenvolvimento usa as fotos originais. O artefato auditado em `verificacao/v3-release-visual/` inclui versões responsivas WebP sem alterar os originais nem os hashes do importador. Para reconstruir, escolha outro destino ignorado e selecione-o no preview com `--outDir`. O comando legado `site:build` permanece separado do build da V3. Consulte o [plano técnico](docs/v3-plano.md), o [plano de hospedagem e rollback](docs/v3-hospedagem.md) e os [contratos de automação e métricas](docs/v3-operacao.md).
+
+## Operação atual da V2
 
 Catálogo de moda feminina para descobrir peças, guardar escolhas e solicitar um orçamento pelo WhatsApp. O projeto usa **HTML, CSS e JavaScript puro**, sem framework, backend ou pagamento online.
 

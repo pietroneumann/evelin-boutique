@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
-import {SOURCE_URL, digest, normalize, readProducts, validateProducts} from './model.mjs'
+import {catalogFile, SOURCE_URL, digest, normalize, readProducts, validateProducts} from './model.mjs'
 import {parseCatalogo} from './fonte.mjs'
 import {imageURL, requestBytes, inspectImage} from './imagens.mjs'
 import {locateFrontier, materialSignature, explicitType} from './fronteira.mjs'
@@ -106,14 +106,14 @@ function frontierDiagnosis(parsed,anchor) {
 }
 
 function scopeSnapshot(root,products) {
-    const files=['script.js','data/catalog-history.json',...products.map(p=>p.imagem)]
+    const files=[...new Set(['script.js',catalogFile(root)]),'data/catalog-history.json',...products.map(p=>p.imagem)]
     return Promise.all(files.map(async file=>[file,digest(await fs.readFile(path.join(root,file)))])).then(Object.fromEntries)
 }
 
 /** Diagnóstico não importa o atualizador, não cria lotes e não escreve em assets/dados. */
 export async function diagnoseCatalog({root,fetchImpl=fetch,renderSource=renderCatalogo,artifactDir,verifyMobile=true}) {
     const history=JSON.parse(await fs.readFile(path.join(root,'data/catalog-history.json'),'utf8'))
-    const products=readProducts(await fs.readFile(path.join(root,'script.js'),'utf8'))
+    const products=readProducts(await fs.readFile(path.join(root,catalogFile(root)),'utf8'))
     const counts=validateProducts(products,history)
     const before=await scopeSnapshot(root,products)
     const target=path.resolve(artifactDir||path.join(root,'verificacao/diagnostico-tolerante-2026-11-27/resultado'))

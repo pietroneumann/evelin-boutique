@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {readSite, digest, productId, validateProducts, latestBatches, writeProducts, assertRuntimeUnchanged} from './model.mjs'
+import {catalogFile, readSite, digest, productId, validateProducts, latestBatches, writeProducts, assertRuntimeUnchanged} from './model.mjs'
 import {readVerifiedCatalog} from './diagnostico.mjs'
 import {requestBytes, inspectImage, validateImageFiles} from './imagens.mjs'
 import {planUpdate, assertStableReadings} from './atualizador.mjs'
@@ -13,12 +13,12 @@ import {assertQuarantinePreserved} from './quarentena.mjs'
 
 /** Lançamentos e reconciliação formam uma única transação, validada antes da escrita. */
 export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch,renderSource,now=new Date(),onReport=()=>{},automaticArchive=false,recordObservations=false}) {
-    const sourcePath=path.join(root,'script.js'),historyPath=path.join(root,'data/catalog-history.json')
+    const sourcePath=path.join(root,catalogFile(root)),historyPath=path.join(root,'data/catalog-history.json')
     const source=await fs.readFile(sourcePath,'utf8'),historyText=await fs.readFile(historyPath,'utf8')
     const site=readSite(source),products=site.products,history=JSON.parse(historyText)
     const initial=validateProducts(products,history)
     if(history.sourceIdentities)validateSourceIdentities(history.sourceIdentities,products)
-    execFileSync(process.execPath,['--check',sourcePath],{cwd:root})
+    execFileSync(process.execPath,['--check',path.join(root,'script.js')],{cwd:root})
     await validateImageFiles(root,products,history)
     let readings,reconciliation,result
     const reconcile=(nextProducts,nextHistory)=>reconcileCatalog({products:nextProducts,history:nextHistory,
@@ -108,7 +108,7 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
             dataTouched=true
             if(updatedSource!==source)await fs.writeFile(sourcePath,updatedSource)
             await fs.writeFile(historyPath,JSON.stringify(transition.history,null,2)+'\n')
-            execFileSync(process.execPath,['--check',sourcePath],{cwd:root})
+            execFileSync(process.execPath,['--check',path.join(root,'script.js')],{cwd:root})
             execFileSync('git',['diff','--check'],{cwd:root})
         } catch(error){
             if(dataTouched){if(updatedSource!==source)await fs.writeFile(sourcePath,source);await fs.writeFile(historyPath,historyText)}

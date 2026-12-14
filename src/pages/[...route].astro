@@ -1,0 +1,66 @@
+---
+import type {GetStaticPaths} from 'astro'
+import Store from '../layouts/Store.astro'
+import ProductDetails from '../components/ProductDetails.astro'
+import ProductGallery from '../components/ProductGallery.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import {absolute,catalog,categoryGuide,categoryPath,collectionRoutes,primary,productDescription,productMetaDescription,productPath,productSearchTitle,shopName} from '../services/catalog'
+import type {Alias,ArchivedProduct,Product} from '../types/catalog'
+type Route =
+    | {kind:'collection';title:string;products:Product[];categoria?:string;novidades?:boolean;entrega?:string}
+    | {kind:'product';product:Product}
+    | {kind:'alias';alias:Alias;product:Product}
+    | {kind:'archived';archived:ArchivedProduct}
+export const getStaticPaths = (()=>[
+    ...collectionRoutes.map(({route,...props})=>({params:{route},props:{kind:'collection' as const,...props}})),
+    ...catalog.products.map(product=>({params:{route:'produto/'+product.slug},props:{kind:'product' as const,product}})),
+    ...catalog.consolidatedProducts.map(alias=>{
+        const product=catalog.products.find(p=>p.identityKey===alias.produtoId)
+        if(!product)throw new Error('Alias com destino ausente: '+alias.slug)
+        return {params:{route:'produto/'+alias.slug},props:{kind:'alias' as const,alias,product}}
+    }),
+    ...catalog.archivedProducts.map(archived=>({params:{route:'produto/'+archived.slug},props:{kind:'archived' as const,archived}}))
+]) satisfies GetStaticPaths
+const page=Astro.props as Route
+const product=page.kind==='product'||page.kind==='alias' ? page.product : undefined
+const name=product?.nome ?? (page.kind==='collection'?page.title:'Produto fora do catálogo')
+const guide=page.kind==='collection'&&page.categoria ? categoryGuide(page.categoria) : undefined
+const plusSize=page.kind==='collection'&&page.categoria ? page.products.filter(p=>/\bplus size\b/iu.test(p.nome)) : []
+const description=product ? productMetaDescription(product) : guide ? (guide.match(/^[^.]+/u)?.[0] ?? guide)+'.' : page.kind==='collection'
+    ? `Explore ${page.title.toLowerCase()} na ${shopName}. Confira fotos, preços e tamanhos das peças cadastradas.`
+    : 'Esta peça foi retirada do catálogo. Veja as peças atuais da Evelin Boutique Delivery.'
+const crumbs=[{name:'Início',href:'/'}]
+if(product)crumbs.push({name:'Catálogo',href:'/catalogo/'},{name:product.categoria,href:categoryPath(product.categoria)})
+crumbs.push({name,href:Astro.url.pathname})
+const structured:unknown[]=[{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:absolute(item.href)}))}]
+if(page.kind==='product'){
+    const presentation=primary(page.product)
+    if(presentation.precoRegular!==null){
+        structured.push({'@context':'https://schema.org','@type':'Product',name,description:productDescription(page.product),image:[absolute(presentation.imagem)],offers:{
+            '@type':'Offer',url:absolute(productPath(page.product.slug)),priceCurrency:'BRL',price:presentation.precoRegular.toFixed(2)
+        }})
+    }
+}
+const canonicalPath=page.kind==='alias' ? productPath(page.product.slug) : Astro.url.pathname
+---
+<Store title={(product ? productSearchTitle(product) : name)+' | '+shopName} description={description} canonicalPath={canonicalPath} image={product&&primary(product).imagem} imageAlt={product?.nome} indexable={page.kind==='collection'||page.kind==='product'} catalogPage={page.kind==='collection'} structured={structured}>
+    <section class="v3-page" data-v3-categoria={page.kind==='collection'?page.categoria:undefined} data-v3-colecao={page.kind==='collection'?Astro.url.pathname:undefined} data-v3-novidades={page.kind==='collection'&&page.novidades?'sim':undefined} data-v3-entrega={page.kind==='collection'?page.entrega:undefined}>
+        <Breadcrumbs items={crumbs}/>
+        {page.kind==='collection' && <>
+            <h1>{page.title}</h1>
+            <p>{page.products.length} peças no catálogo.</p>
+            {guide && <p>{guide}</p>}
+            {plusSize.length>0 && <p>Peças identificadas como plus size no catálogo: {plusSize.map((p,i)=><>{i>0&&' · '}<a href={productPath(p.slug)}>{p.nome}</a></>)}.</p>}
+            <ProductGallery products={page.products.slice(0,24)}/>
+            {page.products.length>24 && <details><summary>Links para todas as peças desta seleção</summary>
+                <ul>{page.products.slice(24).map(item=><li><a href={productPath(item.slug)}>{item.nome}</a></li>)}</ul>
+            </details>}
+        </>}
+        {page.kind==='product' && <>
+            <ProductDetails product={page.product}/>
+            <a href={categoryPath(page.product.categoria)}>Ver mais em {page.product.categoria}</a>
+        </>}
+        {page.kind==='alias' && <><h1>{page.product.nome}</h1><p>Esta apresentação está em uma página atualizada.</p><a href={productPath(page.product.slug)+'?variacao='+encodeURIComponent(page.alias.variacaoId)}>Abrir apresentação da peça</a></>}
+        {page.kind==='archived' && <><h1>Produto fora do catálogo</h1><p>Esta peça não faz parte da seleção atual.</p><a href="/catalogo/">Ver catálogo</a></>}
+    </section>
+</Store>

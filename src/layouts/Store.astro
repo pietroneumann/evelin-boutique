@@ -1,0 +1,92 @@
+---
+import {header,footer,mainMarkup,overlays} from '../services/shell'
+import {absolute,categories,categoryPath,shopName} from '../services/catalog'
+import HeroCarousel from '../components/HeroCarousel.astro'
+interface Props {
+    title:string
+    description:string
+    canonicalPath?:string|null
+    image?:string
+    imageAlt?:string
+    indexable?:boolean
+    home?:boolean
+    catalogPage?:boolean
+    structured?:unknown[]
+}
+const {title,description,canonicalPath=Astro.url.pathname,image='/assets/imagens/identidade/logo-evelin.png',imageAlt=shopName,indexable=true,home=false,catalogPage=false,structured=[]}=Astro.props
+const canonical=canonicalPath===null ? undefined : absolute(canonicalPath)
+const schema=structured.length ? JSON.stringify(structured).replace(/</g,'\\u003c') : null
+---
+<!doctype html>
+<html lang="pt-BR" data-evelin-v3>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d1a5a4" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex,follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={shopName} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <base href="/" />
+    <link rel="preload" href="/catalogo-publico.json" as="fetch" crossorigin="anonymous" fetchpriority="low" />
+    <link rel="preload" href="/script.js" as="script" fetchpriority="low" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" type="image/png" href="/assets/imagens/identidade/favicon-evelin.png" />
+    {schema && <script is:inline type="application/ld+json" set:html={schema}></script>}
+</head>
+<body class:list={[home?'v3-home':'v3-inner',catalogPage&&'v3-listing']}>
+    <Fragment set:html={home?header:header.replace('<h1>','<strong>').replace('</h1>','</strong>')} />
+    <main>
+        <slot />
+        <p id="aviso-v3" class="v3-page" role="status" hidden>As ferramentas de compra estão temporariamente indisponíveis. Você pode navegar pelas páginas do catálogo e falar com a loja.</p>
+        <div class="v3-store-shell">
+            {home && <HeroCarousel />}
+            <Fragment set:html={mainMarkup} />
+        </div>
+        <nav aria-label="Páginas do catálogo" class="v3-page v3-links">
+            <a href="/catalogo/">Catálogo completo</a>
+            <a href="/novidades/">Novidades</a>
+            <a href="/entrega-rapida/">Entrega rápida</a>
+            {categories.map(name=><a href={categoryPath(name)}>{name}</a>)}
+        </nav>
+    </main>
+    <Fragment set:html={footer} />
+    <Fragment set:html={overlays} />
+    <script>
+        import {startStore} from '../state/start-store'
+        void startStore()
+    </script>
+</body>
+</html>
+<style is:global>
+    .v3-inner .v3-store-shell > :not(#catalogo) {display:none}
+    .v3-inner .marca h1 {font-size:inherit}
+    .v3-page {width:min(1100px,calc(100% - 36px));margin:2rem auto}
+    .v3-breadcrumbs ol,.v3-links {display:flex;flex-wrap:wrap;gap:.65rem;padding:0}
+    .v3-breadcrumbs li {list-style:none}
+    .v3-breadcrumbs li + li::before {content:'›';margin-right:.65rem}
+    .v3-gallery {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1rem}
+    .v3-card {padding:1rem;border:1px solid #dcc8b6;border-radius:12px;background:#fff}
+    .v3-card a {display:grid;gap:.5rem}
+    .v3-card img {width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+    .v3-detail {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+    .v3-detail img {width:100%;height:auto;max-height:620px;object-fit:contain}
+    .v3-detail button {margin:0 .75rem .75rem 0}
+    .v3-detail .botao-principal,#contato .contato-card span {background:#6f5147;color:#fff}
+    #instagram .botao-secundario,.sobre-destaque,.contato-destaque {color:#6f5147}
+    #instagram .botao-secundario:hover,.v3-detail .botao-principal:hover {background:#6f5147;color:#fff}
+    .footer-marca p,.footer-atendimento p {color:#392d31}
+    .v3-detail a,.v3-page > a {display:inline-flex;align-items:center;min-height:44px}
+    .v3-home #inicio .hero-controles[hidden] {display:grid!important;visibility:hidden}
+    .v3-price {font-size:1.5rem;font-weight:700}
+    .v3-listing:has(#painel-catalogo:not([hidden])) .v3-page > .v3-gallery {display:none}
+    @media(max-width:600px){.v3-detail{grid-template-columns:minmax(0,1fr);gap:1rem}}
+</style>

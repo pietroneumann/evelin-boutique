@@ -1,3 +1,4 @@
+import {readBrowserSource} from '../scripts/site-publico.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -29,7 +30,7 @@ test('grade secundária nunca contamina a primeira apresentação',()=>{
  assert.deepEqual(r.products[0].tamanhos,['P']);assert.deepEqual(r.products[0].variacoes[0].tamanhos,['M']);assert.deepEqual(r.products[0].variacoes[1].tamanhos,['G'])
 })
 test('catálogo final sem candidato Malu, históricos e Entrega rápida preservados',async()=>{
- const products=readProducts(await fs.readFile('script.js','utf8')),history=JSON.parse(await fs.readFile('data/catalog-history.json','utf8'))
+ const products=readProducts(await readBrowserSource(process.cwd())),history=JSON.parse(await fs.readFile('data/catalog-history.json','utf8'))
  assert.equal(products.some(p=>p.slug==='conjunto-malu'),false)
  assert.equal(history.products.some(p=>p.id==='modelo:852a0c9200bff02dba282b15'),false)
  assert.equal(products.filter(p=>p.nome==='Body Tamires').length,1)

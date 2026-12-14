@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 import {executeUpdate} from '../scripts/catalogo/atualizador.mjs'
-import {SOURCE_URL,digest,productId,productSlug,readSite,validateProducts,stabilizeProductIdentities} from '../scripts/catalogo/model.mjs'
+import {SOURCE_URL,digest,productId,productSlug,readSite,validateProducts,stabilizeProductIdentities,writeStorefront,storefrontPath} from '../scripts/catalogo/model.mjs'
 import {createAnchor} from '../scripts/catalogo/fronteira.mjs'
 import {parseCatalogo} from '../scripts/catalogo/fonte.mjs'
 import {inspectImage,newImagePath} from '../scripts/catalogo/imagens.mjs'
@@ -99,6 +99,27 @@ test('orquestração real usa duas leituras HTTP/Chrome e dry-run projeta lança
     assert.equal(report.arquivados,0);assert.equal(report.reconciliacao.present.length,5)
     assert.equal(report.reconciliacao.safety.safeToArchive,true)
     assert.deepEqual(await filesSnapshot(f.root),before)
+})
+
+test('V3 incorpora lançamento no JSON isolado e a repetição não duplica o produto',async()=>{
+    const f=await fixture(), newProduct=product('Vestido Teste V3',9)
+    const runtime=path.join(f.root,'script.js'), json=path.join(f.root,storefrontPath)
+    const original=await fs.readFile(runtime,'utf8')
+    await fs.writeFile(json,writeStorefront(readSite(original)))
+    f.bytesByCode.set(newProduct.codigoFornecedor,await sharp({create:{width:300,height:500,channels:3,background:'green'}}).png().toBuffer())
+    const source=[newProduct,...f.all], snapshot=await filesSnapshot(f.root)
+    const dry=await executeUpdate({root:f.root,...sourceTransport(f,source),dryRun:true,now})
+    assert.equal(dry.novos,1)
+    assert.deepEqual(await filesSnapshot(f.root),snapshot)
+    const result=await executeUpdate({root:f.root,...sourceTransport(f,source),now})
+    assert.equal(result.novos,1)
+    assert.equal(await fs.readFile(runtime,'utf8'),original)
+    const updated=readSite(await fs.readFile(json,'utf8'))
+    assert.equal(updated.products.filter(p=>p.nome===newProduct.nome).length,1)
+    const after=await filesSnapshot(f.root)
+    const repeat=await executeUpdate({root:f.root,...sourceTransport(f,source),dryRun:true,now})
+    assert.equal(repeat.novos,0)
+    assert.deepEqual(await filesSnapshot(f.root),after)
 })
 
 test('fonte parcial retorna diagnóstico completo e bloqueia escrita inclusive em modo normal',async()=>{
