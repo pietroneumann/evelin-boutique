@@ -1,0 +1,86 @@
+name: Publicar Evelin V3 na Cloudflare
+
+on:
+  workflow_call:
+    inputs:
+      commit:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: SHA completo atualmente em origin/main
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: cloudflare-evelin-producao
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: >-
+      github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main' &&
+      vars.EVELIN_PUBLICADOR == 'cloudflare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    environment: cloudflare-evelin-producao
+    env:
+      PUBLIC_COMMIT: ${{ inputs.commit }}
+      EVELIN_V3_BUILD: verificacao/publicacao/v3
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Validar a referência solicitada
+        run: |
+          [[ "$PUBLIC_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+
+      - name: Validar código, catálogo e artefato
+        run: |
+          test "$(git rev-parse HEAD)" = "$PUBLIC_COMMIT"
+          npm ci --ignore-scripts
+          npm test
+          npm run v3:check
+          npm run v3:build -- "$EVELIN_V3_BUILD"
+          node tests/v3-build.integration.mjs "$EVELIN_V3_BUILD" --catalogo-atual
+
+      - name: Carregar e ativar somente a versão auditada
+        shell: bash
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_LOG_SANITIZE: 'true'
+          WRANGLER_SEND_METRICS: 'false'
+          WRANGLER_HIDE_BANNER: 'true'
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          conferir_main() {
+            local remote
+            remote="$(git ls-remote --exit-code origin refs/heads/main)"
+            test "${remote%%$'\t'*}" = "$PUBLIC_COMMIT"
+          }
+          conferir_main
+          npx --yes wrangler@4.173.1 deployments status --config wrangler.jsonc
+          npx --yes wrangler@4.173.1 versions upload --config wrangler.jsonc \
+            --assets "$EVELIN_V3_BUILD" --message "Evelin V3: $PUBLIC_COMMIT" | tee "$RUNNER_TEMP/evelin-worker-upload.txt"
+          version="$(sed -nE 's/^.*Worker Version ID: ([0-9a-f-]{36}).*$/\1/p' "$RUNNER_TEMP/evelin-worker-upload.txt" | tail -n 1)"
+          [[ "$version" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]]
+          conferir_main
+          npx --yes wrangler@4.173.1 versions deploy "$version@100%" \
+            --config wrangler.jsonc --yes --message "Evelin V3: $PUBLIC_COMMIT"
+
+      - name: Confirmar o conteúdo servido no domínio oficial
+        run: node scripts/verificar-v3-online.mjs "$EVELIN_V3_BUILD"

@@ -318,7 +318,8 @@ async function publish() {
     const push = git(['push', 'origin', 'HEAD:refs/heads/main'], {authenticated: true, optional: true})
     requireCondition(push.ok || remoteHead() === commit, 'Push não confirmado; confira origin/main. Não houve force nem reescrita do histórico.')
     await summary(`### Commit enviado\nCommit: \`${commit}\` em origin/main. Arquivos: ${plan.files.length}. Produtos novos: ${plan.newProducts.length}; restaurados: ${plan.restoredProducts.length}; arquivados: ${plan.archivedProducts.length}.\nRestaurados: ${plan.restoredProducts.map(product=>product.nome).join('; ') || 'Nenhum'}.\nArquivados: ${plan.archivedProducts.map(product=>product.nome).join('; ') || 'Nenhum'}.`)
-    await summary('O job seguinte chama Publicar site restrito com este commit. Somente o artefato validado será enviado ao Pages; não é solicitado build da raiz.')
+    const destination = process.env.EVELIN_PUBLICADOR === 'cloudflare' ? 'Cloudflare Workers' : 'GitHub Pages'
+    await summary(`O job seguinte confere este commit e publica somente o artefato validado em ${destination}.`)
     if(process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `commit=${commit}\n`, 'utf8')
 }
 

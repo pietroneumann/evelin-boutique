@@ -18,7 +18,9 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main' &&
+      (vars.EVELIN_PUBLICADOR == '' || vars.EVELIN_PUBLICADOR == 'pages')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:

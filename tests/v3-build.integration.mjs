@@ -4,13 +4,17 @@ import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {parse} from 'parse5'
 import {auditV3} from '../scripts/build-v3.mjs'
-import {digest,readSite} from '../scripts/catalogo/model.mjs'
+import {digest,readSite,storefrontPath} from '../scripts/catalogo/model.mjs'
 import {photosFor,preparePhotos,photoFiles} from '../scripts/imagens-v3.mjs'
 
 const output=path.resolve(process.argv[2]??'verificacao/v3-release')
 const host='https://evelinboutiquedelivery.com.br'
-const baseline='f208f94d51961c257244d7a958154218fac92071'
-const original=readSite(execFileSync('git',['show',baseline+':script.js'],{encoding:'utf8'}))
+const reference=process.argv[3]
+assert(reference===undefined||reference==='--catalogo-atual','Referência de catálogo inválida.')
+const baseline=reference==='--catalogo-atual' ? 'catalogo-atual' : 'f208f94d51961c257244d7a958154218fac92071'
+const original=readSite(reference==='--catalogo-atual'
+    ? await fs.readFile(storefrontPath,'utf8')
+    : execFileSync('git',['show',baseline+':script.js'],{encoding:'utf8'}))
 const snapshot=JSON.parse(await fs.readFile(path.join(output,'catalogo-publico.json'),'utf8'))
 for(const key of ['products','archivedProducts','consolidatedProducts'])assert.deepEqual(snapshot[key],original[key])
 const expected=new Set(original.products.map(p=>host+'/produto/'+p.slug+'/'))

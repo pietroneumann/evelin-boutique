@@ -14,7 +14,9 @@ concurrency:
 
 jobs:
   atualizar:
-    if: github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main' &&
+      (vars.EVELIN_PUBLICADOR == '' || vars.EVELIN_PUBLICADOR == 'pages' || vars.EVELIN_PUBLICADOR == 'cloudflare')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -63,7 +65,19 @@ jobs:
           node scripts/atualizar-catalogo.mjs --validate-only
           node --check script.js
           git diff --check
-          node scripts/site-publico.mjs verificacao/pre-publicacao/site
+
+      - name: Auditar o artefato para GitHub Pages
+        if: vars.EVELIN_PUBLICADOR != 'cloudflare'
+        run: node scripts/site-publico.mjs verificacao/pre-publicacao/site
+
+      - name: Auditar a V3 antes de enviar o catálogo
+        if: vars.EVELIN_PUBLICADOR == 'cloudflare'
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          npm run v3:check
+          npm run v3:build -- verificacao/pre-publicacao/v3
+          node tests/v3-build.integration.mjs verificacao/pre-publicacao/v3 --catalogo-atual
 
       - name: Criar commit validado e enviar para o job de publicação restrita
         id: publicar
@@ -72,6 +86,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           CATALOG_BASE_SHA: ${{ steps.preflight.outputs.base_sha }}
           CATALOG_PUBLISH_ALLOWED: 'true'
+          EVELIN_PUBLICADOR: ${{ vars.EVELIN_PUBLICADOR }}
         run: node scripts/catalogo/publicar.mjs --publish
 
       - name: Registrar falha sem publicar dados parciais
@@ -90,11 +105,20 @@ jobs:
 
   publicar-site:
     needs: atualizar
-    if: needs.atualizar.outputs.commit != ''
+    if: needs.atualizar.outputs.commit != '' && vars.EVELIN_PUBLICADOR != 'cloudflare'
     permissions:
       contents: read
       pages: write
       id-token: write
     uses: ./.github/workflows/publicar-site.yml
+    with:
+      commit: ${{ needs.atualizar.outputs.commit }}
+
+  publicar-v3:
+    needs: atualizar
+    if: needs.atualizar.outputs.commit != '' && vars.EVELIN_PUBLICADOR == 'cloudflare'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publicar-v3.yml
     with:
       commit: ${{ needs.atualizar.outputs.commit }}
