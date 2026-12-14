@@ -12,6 +12,10 @@ on:
         description: SHA completo atualmente em origin/main
         type: string
         required: true
+      somente_enviar:
+        description: Validar a credencial e o envio sem ativar a versão
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -23,7 +27,8 @@ jobs:
   publicar:
     if: >-
       github.repository == 'pietroneumann/evelin-boutique' && github.ref == 'refs/heads/main' &&
-      vars.EVELIN_PUBLICADOR == 'cloudflare'
+      (vars.EVELIN_PUBLICADOR == 'cloudflare' ||
+      (vars.EVELIN_PUBLICADOR == 'preparar-cloudflare' && github.event_name == 'workflow_dispatch' && inputs.somente_enviar))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
@@ -32,6 +37,7 @@ jobs:
     env:
       PUBLIC_COMMIT: ${{ inputs.commit }}
       EVELIN_V3_BUILD: verificacao/publicacao/v3
+      EVELIN_SOMENTE_ENVIAR: ${{ inputs.somente_enviar }}
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - name: Validar a referência solicitada
@@ -78,9 +84,14 @@ jobs:
             --assets "$EVELIN_V3_BUILD" --message "Evelin V3: $PUBLIC_COMMIT" | tee "$RUNNER_TEMP/evelin-worker-upload.txt"
           version="$(sed -nE 's/^.*Worker Version ID: ([0-9a-f-]{36}).*$/\1/p' "$RUNNER_TEMP/evelin-worker-upload.txt" | tail -n 1)"
           [[ "$version" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]]
+          if [[ "$EVELIN_SOMENTE_ENVIAR" == 'true' ]]; then
+            printf 'Versão conferida sem ativação: %s\n' "$version"
+            exit 0
+          fi
           conferir_main
           npx --yes wrangler@4.173.1 versions deploy "$version@100%" \
             --config wrangler.jsonc --yes --message "Evelin V3: $PUBLIC_COMMIT"
 
       - name: Confirmar o conteúdo servido no domínio oficial
+        if: '!inputs.somente_enviar'
         run: node scripts/verificar-v3-online.mjs "$EVELIN_V3_BUILD"
