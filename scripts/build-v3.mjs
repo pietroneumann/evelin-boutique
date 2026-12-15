@@ -106,6 +106,7 @@ async function build(destination){
     await preparePhotos(root,staging,photos)
     await fs.writeFile(path.join(staging,'_headers'),securityHeaders,{flag:'wx'})
     const manifest=await auditV3(staging,photos)
+    await fs.mkdir(path.dirname(out),{recursive:true})
     await fs.rename(staging,out)
     await fs.writeFile(path.join(workspace,'manifesto.json'),JSON.stringify(manifest,null,2)+'\n')
     console.log(JSON.stringify({out,manifest:path.join(workspace,'manifesto.json'),files:manifest.length,bytes:manifest.reduce((n,p)=>n+p.bytes,0)}))
