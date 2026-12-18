@@ -100,5 +100,6 @@ test('hero premium aplica a paleta dinâmica ao painel inteiro e respeita reduç
  assert.match(css,/\.premium-store #inicio \.hero-texto\s*\{[\s\S]*color:var\(--hero-texto-cor,var\(--muted\)\)/)
  assert.match(css,/\.premium-store #inicio \.hero-botoes \.botao-principal\s*\{[\s\S]*background:var\(--hero-texto-cor,var\(--accent\)\)/)
  assert.doesNotMatch(css,/\.premium-store #inicio \.hero-controles\s*\{[^}]*--hero-fundo/)
- assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.premium-store #inicio\s*\{\s*transition:none/)
+ assert.match(css,/\.premium-store #inicio \.hero-midia\s*\{[^}]*background:var\(--hero-fundo\);transition:background-color \.6s ease/)
+ assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.premium-store #inicio,.premium-store #inicio \.hero-midia\s*\{\s*transition:none/)
 })

@@ -71,13 +71,13 @@
 .premium-store #inicio .hero-botoes .botao-principal { color:var(--hero-fundo,var(--panel));background:var(--hero-texto-cor,var(--accent));border-color:var(--hero-texto-cor,var(--accent)) }
 .premium-store #inicio .hero-botoes > :hover { text-decoration:underline;text-underline-offset:.2em }
 .premium-store #inicio :focus-visible { outline-color:var(--hero-texto-cor,var(--accent)) }
-.premium-store #inicio .hero-midia { background:var(--hero-fundo);height:auto;min-height:clamp(420px,47vw,650px) }
+.premium-store #inicio .hero-midia { background:var(--hero-fundo);transition:background-color .6s ease;height:auto;min-height:clamp(420px,47vw,650px) }
 .premium-store .hero-midia .hero-foto-real { object-fit:contain }
 .premium-store #inicio .hero-controles { margin-top:16px;width:min(100%,270px) }
 .premium-store #inicio .hero-controles > button { border:0;font-size:1.1rem;padding:0 }
 .premium-store #inicio #hero-indicadores button { min-width:0 }
 @media (prefers-reduced-motion: reduce) {
-    .premium-store #inicio { transition:none }
+    .premium-store #inicio,.premium-store #inicio .hero-midia { transition:none }
 }
 .premium-store .beneficios-loja {
     width:min(var(--editorial-width),calc(100% - 2 * var(--gutter)));margin:auto;
