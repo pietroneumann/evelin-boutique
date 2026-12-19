@@ -27,7 +27,7 @@ test('prova reproduz grade sem liberar preço ou outros arquivos no publicador',
  assert.deepEqual(assertSizeEvidence({proof,products:[p],history}),r.products)
  const source=ps=>'let produtos = '+JSON.stringify(ps)+';'
  const args={beforeSource:source([p]),afterSource:source(r.products),beforeHistory:history,history:{...history,lastSizeUpdate:proof},changedPaths:['script.js','data/catalog-history.json'],trackedPaths:[]}
- assert.equal(publicationPlan(args).files.length,2)
+ assert.deepEqual(publicationPlan(args).files,['data/catalog-history.json','script.js'])
  assert.throws(()=>publicationPlan({...args,changedPaths:[...args.changedPaths,'index.html']}))
  assert.throws(()=>publicationPlan({...args,afterSource:source([{...r.products[0],preco:10}])}))
 })

@@ -187,7 +187,7 @@ export function publicationPlan({beforeSource, afterSource, history, beforeHisto
             requireCondition(JSON.stringify(history)===JSON.stringify(expected),'Grade isolada alterou outro histórico.')
             assertRuntimeUnchanged(beforeSource,afterSource)
             requireCondition(JSON.stringify([...changedPaths].sort())===JSON.stringify([historyPath,dataFile].sort()),'Grade alterou arquivos indevidos.')
-            return {files:[dataFile,historyPath],newProducts:[],restoredProducts:[],archivedProducts:[],imageRecords:[]}
+            return {files:[dataFile,historyPath].sort(),newProducts:[],restoredProducts:[],archivedProducts:[],imageRecords:[]}
         }
         // Revalida o restante com a grade comprovada como base, sem liberar outros campos.
         return publicationPlan({beforeSource:gradedSource,afterSource,history,beforeHistory:{...beforeHistory,lastSizeUpdate:sizeProof},changedPaths,trackedPaths})
