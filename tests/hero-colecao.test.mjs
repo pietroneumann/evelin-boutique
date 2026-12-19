@@ -92,3 +92,14 @@ test('texto e controles mantêm contraste AA em tons escuros, claros, neutros e 
    assert(contraste(cor,texto(cor))>=4.5)
  }
 })
+
+test('hero premium aplica a paleta dinâmica ao painel inteiro e respeita redução de movimento',async()=>{
+ const css=await fs.readFile('src/styles/premium.css','utf8')
+ assert.match(css,/\.premium-store #inicio\s*\{[\s\S]*background:var\(--hero-fundo,var\(--panel\)\)!important/)
+ assert.match(css,/\.premium-store #inicio \.hero-conteudo h1\s*\{[\s\S]*color:var\(--hero-texto-cor,var\(--ink\)\)/)
+ assert.match(css,/\.premium-store #inicio \.hero-texto\s*\{[\s\S]*color:var\(--hero-texto-cor,var\(--muted\)\)/)
+ assert.match(css,/\.premium-store #inicio \.hero-botoes \.botao-principal\s*\{[\s\S]*background:var\(--hero-texto-cor,var\(--accent\)\)/)
+ assert.doesNotMatch(css,/\.premium-store #inicio \.hero-controles\s*\{[^}]*--hero-fundo/)
+ assert.match(css,/\.premium-store #inicio \.hero-midia\s*\{[^}]*background:var\(--hero-fundo\);transition:background-color \.6s ease/)
+ assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.premium-store #inicio,.premium-store #inicio \.hero-midia\s*\{\s*transition:none/)
+})
