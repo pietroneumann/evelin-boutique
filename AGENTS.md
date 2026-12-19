@@ -49,3 +49,7 @@ Exemplo:
 - Não alterar preços encontrados no catálogo.
 - Separar corretamente os produtos entre Vestidos, Blusas e Saias.
 - Antes de cadastrar muitos produtos, testar o processo com 1 produto.
+
+## Continuidade entre agentes
+- Ao iniciar, leia `docs/agentes/CONTINUIDADE.md` e `docs/agentes/TRANSFERENCIA.md` e consulte o registro local `C:\Users\pietr\Documents\Pietro_OS\continuidade` (`node continuidade.mjs listar`).
+- Um agente por branch/worktree por vez. Ao encerrar ou transferir, registre o estado conforme `docs/agentes/TRANSFERENCIA.md`.
