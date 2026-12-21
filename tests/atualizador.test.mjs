@@ -65,6 +65,16 @@ test('guarda da fonte rejeita login, parsing parcial, ausência em massa e queda
     assert.throws(()=>guardSource({...parsed([sourceItem()]),stats:{...parsed([sourceItem()]).stats,productsWithoutImages:1}},history))
     assert.throws(()=>guardSource({...parsed([sourceItem()]),stats:{...parsed([sourceItem()]).stats,orphanPriceLines:1}},history))
 })
+
+test('guarda de quantidade registra acima, no mínimo e abaixo sem alterar o limite',()=>{
+    const {history}=state(), make=count=>({items:Array.from({length:count},(_,index)=>sourceItem({nome:'Vestido '+index,codigoFornecedor:String(index),sourceKey:'fonte-'+index})),errors:[],stats:{productsWithoutImages:0,orphanPriceLines:0,candidateCount:count,productTextBlocks:count,imageCount:count,sectionCount:1}})
+    assert.equal(guardSource(make(2),history)?.quantityGuard,undefined)
+    assert.equal(guardSource(make(1),history)?.quantityGuard,undefined)
+    assert.throws(()=>guardSource(make(0),history),error=>{
+        assert.deepEqual(error.details.quantityGuard,{baselineExpected:2,authorizedLoss:1,minimumSafe:1,recognized:0,difference:-1,decision:'block',reason:'Queda suspeita na quantidade reconhecida; revisão necessária.'})
+        return true
+    })
+})
 test('nome sozinho não vincula e diferença de acento/pequena grafia bloqueia possível duplicata',()=>{
     const {products,history}=state()
     assert.equal(knownProduct([sourceItem({nome:products[0].nome,codigoFornecedor:null})],products,history),null)

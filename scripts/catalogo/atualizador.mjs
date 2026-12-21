@@ -30,7 +30,14 @@ export function guardSource(parsed, history, quarantine) {
     assert.ok(baseline?.recognizedProducts > 0, 'Falta estabelecer a linha de base da fonte na migração inicial.')
     if(baseline.structuralFormat) assert.equal(parsed.stats.structuralFormat, baseline.structuralFormat, 'Formato da fonte mudou.')
     const loss = Math.max(...latestBatches(history).slice(-1).map(b => b.productIds.length))
-    assert.ok(parsed.items.length >= baseline.recognizedProducts - loss, 'Queda suspeita na quantidade reconhecida; revisão necessária.')
+    const minimumSafe = baseline.recognizedProducts - loss
+    const quantityGuard = {baselineExpected:baseline.recognizedProducts, authorizedLoss:loss, minimumSafe, recognized:parsed.items.length, difference:parsed.items.length - minimumSafe, decision:'allow'}
+    try {
+        assert.ok(parsed.items.length >= minimumSafe, 'Queda suspeita na quantidade reconhecida; revisão necessária.')
+    } catch(error) {
+        error.details={...(error.details || {}), quantityGuard:{...quantityGuard, decision:'block', reason:error.message}}
+        throw error
+    }
     const excludedMissing=parsed.items.filter(item=>!item.imageUrl&&quarantined(quarantine,item)).length
     assert.ok(parsed.stats.productsWithoutImages-excludedMissing <= baseline.productsWithoutImages, 'Imagens ausentes além da linha de base; revisão necessária.')
     assert.equal(parsed.stats.orphanPriceLines, 0, 'Parsing parcial de preços.')
