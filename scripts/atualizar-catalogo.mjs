@@ -65,7 +65,7 @@ async function summary(report,env) {
     if(env.GITHUB_STEP_SUMMARY) await fs.appendFile(env.GITHUB_STEP_SUMMARY,formatSummary(report))
 }
 
-const publicFields=new Set(['changed','dryRun','data','anterior','antes','novos','total','novidades','blackFriday','entregaRapida','precosConfirmados','consultarPreco','nomes','lote','lotesNovidades','imagens','revisoes','ocorrenciasFonte','gruposJaConhecidos','testes','mensagem','fronteiraIdentificada','fronteira','ancoraUtilizada','fallbackUtilizado','scoreFronteira','confiancaFronteira','novosLotes','commitNecessario','ambiguidadesHistoricas','candidatosAntesFronteira','candidatosNovosConfirmados','candidatosNovosAmbiguos','leiturasFonte','variantesNovas','reutilizados','restaurados','arquivados','nomesRestaurados','nomesArquivados','validacao'])
+const publicFields=new Set(['changed','dryRun','data','anterior','antes','novos','total','novidades','blackFriday','entregaRapida','precosConfirmados','consultarPreco','nomes','lote','lotesNovidades','imagens','revisoes','ocorrenciasFonte','gruposJaConhecidos','testes','mensagem','fronteiraIdentificada','fronteira','ancoraUtilizada','fallbackUtilizado','scoreFronteira','confiancaFronteira','novosLotes','commitNecessario','ambiguidadesHistoricas','candidatosAntesFronteira','candidatosNovosConfirmados','candidatosNovosAmbiguos','leiturasFonte','variantesNovas','reutilizados','restaurados','arquivados','nomesRestaurados','nomesArquivados','validacao','quantityGuard'])
 const pick=(value,keys)=>Object.fromEntries(keys.filter(key=>value?.[key]!==undefined).map(key=>[key,value[key]]))
 
 /** Somente contagens e segurança vão ao stdout/Actions; listas completas ficam locais. */
@@ -88,6 +88,18 @@ export function compactReport(report,artifacts=null) {
     }
     if(artifacts){output.relatorioReconciliacaoPath=artifacts.markdown;output.relatorioReconciliacaoJSON=artifacts.json}
     return sanitizePublic(output)
+}
+
+async function writeFailureReport(report,{projectRoot=root,env=process.env}={}) {
+    if(!env.CATALOG_REPORT_DIR)return null
+    const verificationRoot=path.resolve(projectRoot,'verificacao')
+    const requested=path.resolve(projectRoot,env.CATALOG_REPORT_DIR)
+    const relative=path.relative(verificationRoot,requested)
+    assert.ok(!path.isAbsolute(relative)&&relative!== '..'&&!relative.startsWith('..'+path.sep),'CATALOG_REPORT_DIR deve ficar dentro de verificacao/.')
+    await fs.mkdir(requested,{recursive:true})
+    const target=path.join(requested,'relatorio-falha.json')
+    await fs.writeFile(target,JSON.stringify(compactReport(report),null,2)+'\n')
+    return path.relative(projectRoot,target).split(path.sep).join('/')
 }
 
 function csvCell(value) {
@@ -161,11 +173,20 @@ export async function runCLI({args=process.argv.slice(2),projectRoot=root,env=pr
     return 0
     } catch(error) {
     if(error.report){
+        const failureReport=await writeFailureReport(error.report,{projectRoot,env})
         const artifacts=await writeReconciliationArtifacts(error.report,{projectRoot,env})
         await summary(error.report,env)
-        stdout(JSON.stringify(compactReport(error.report,artifacts),null,2))
+        const output=compactReport(error.report,artifacts)
+        if(failureReport)output.relatorioFalhaPath=failureReport
+        stdout(JSON.stringify(output,null,2))
     }
     if(env.GITHUB_OUTPUT) await fs.appendFile(env.GITHUB_OUTPUT, 'changed=false\n')
+    if(error.report?.quantityGuard){
+        const guard=error.report.quantityGuard
+        const line=`Guarda de quantidade: baseline=${guard.baselineExpected}; perda autorizada=${guard.authorizedLoss}; mínimo seguro=${guard.minimumSafe}; reconhecidos=${guard.recognized}; diferença=${guard.difference}; decisão=${guard.decision}; motivo=${guard.reason}`
+        stderr(line)
+        if(env.GITHUB_STEP_SUMMARY) await fs.appendFile(env.GITHUB_STEP_SUMMARY,'\n## Guarda de quantidade\n\n'+escape(line)+'\n')
+    }
     if(env.GITHUB_STEP_SUMMARY) await fs.appendFile(env.GITHUB_STEP_SUMMARY, '\n## Atualização interrompida\n\nRevisão necessária: ' + escape(error.message) + '\nNenhum commit/push foi autorizado pelo atualizador.\n')
     stderr('Atualização interrompida: ' + publicText(error.message))
     return 1

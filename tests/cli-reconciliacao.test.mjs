@@ -63,6 +63,20 @@ test('erros operacionais e diagnóstico de fronteira também passam pela sanitiz
     assert.equal(result,1);assert.ok(!privatePattern.test(diagnosis.join('\n')))
 })
 
+test('falha da guarda grava relatório persistente com os números da decisão',async()=>{
+    const directory=await fs.mkdtemp(path.join('verificacao','observabilidade-'))
+    const error=new Error('Queda suspeita na quantidade reconhecida; revisão necessária.')
+    error.report={...report(),quantityGuard:{baselineExpected:507,authorizedLoss:11,minimumSafe:496,recognized:495,difference:-1,decision:'block',reason:error.message}}
+    const stdout=[],stderr=[]
+    try {
+        const status=await runCLI({args:['--dry-run'],env:{GITHUB_ACTIONS:'true',CATALOG_REPORT_DIR:directory},runUpdate:async()=>{throw error},stdout:value=>stdout.push(value),stderr:value=>stderr.push(value)})
+        assert.equal(status,1)
+        const saved=JSON.parse(await fs.readFile(path.join(directory,'relatorio-falha.json'),'utf8'))
+        assert.deepEqual(saved.quantityGuard,error.report.quantityGuard)
+        assert.match(stderr.join('\n'),/baseline=507; perda autorizada=11; mínimo seguro=496; reconhecidos=495; diferença=-1; decisão=block/u)
+    } finally { await fs.rm(directory,{recursive:true,force:true}) }
+})
+
 function identityReport(){
     const value=report()
     Object.assign(value.reconciliacao,{matchingVersion:2,automaticArchivingEnabled:false,

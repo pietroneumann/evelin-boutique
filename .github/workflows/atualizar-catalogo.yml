@@ -54,10 +54,22 @@ jobs:
 
       - name: Atualizar catálogo com validações
         id: catalogo
+        env:
+          CATALOG_REPORT_DIR: verificacao/relatorios/atualizador
         run: |
-          node scripts/atualizar-catalogo.mjs > "$RUNNER_TEMP/catalogo-relatorio.json"
-          cat "$RUNNER_TEMP/catalogo-relatorio.json"
+          mkdir -p "$CATALOG_REPORT_DIR"
+          node scripts/atualizar-catalogo.mjs > "$CATALOG_REPORT_DIR/saida.json"
+          cat "$CATALOG_REPORT_DIR/saida.json"
           cat "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/catalogo-resumo.md"
+
+      - name: Publicar relatório do atualizador
+        if: always()
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
+        with:
+          name: atualizador-catalogo-${{ github.run_id }}
+          path: verificacao/relatorios/atualizador
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Testar os dados preparados e o atualizador
         run: |
