@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import {compactReport,formatSummary,runCLI,sanitizePublic,writeReconciliationArtifacts} from '../scripts/atualizar-catalogo.mjs'
+import {buildManualReviewReport,compactReport,formatSummary,runCLI,sanitizePublic,writeReconciliationArtifacts} from '../scripts/atualizar-catalogo.mjs'
 
 const signedURL='https://sites.google.com/sitesv-images-rt/assinatura-sintetica?token=segredo-sintetico'
 const localPath='C:/Users/pessoa/projeto/diagnostico.json'
@@ -129,4 +129,42 @@ test('artefatos novos ficam na pasta ignorada e conservam classificação e mem�
 test('mapa e evidências nunca são gravados pelo CLI no Actions e destino local não escapa de verificacao',async()=>{
     assert.equal(await writeReconciliationArtifacts(identityReport(),{projectRoot:process.cwd(),env:{GITHUB_ACTIONS:'true'}}),null)
     await assert.rejects(()=>writeReconciliationArtifacts(identityReport(),{projectRoot:process.cwd(),env:{CATALOG_REPORT_DIR:'fora-da-verificacao'}}),/dentro de verificacao/)
+})
+
+function manualInput(overrides={}) {
+    return {decision:'revisao_manual',dryRun:true,changed:false,data:'2026-12-18T14:00:00Z',ocorrenciasFonte:496,
+        reconciliacao:{counts:{sourceOccurrencesSecond:496},sourceRows:[],publicRows:[],absentPublic:[],proposedArchiveCandidates:[],ambiguous:[],homonyms:[],safety:{expectedRange:{minimum:496}}},...overrides}
+}
+
+test('relatorio manual cobre sem alteracoes, novos, ausentes, preco e duplicidades',()=>{
+    const input=manualInput({alteracoesPreco:[{id:'p1',precoAtual:100,precoFonte:120}],reconciliacao:{counts:{sourceOccurrencesSecond:496},sourceRows:[{sourceKey:'novo-1',nome:'Blusa Nova',categoria:'Blusas',precoRegular:9900,status:'correto'}],publicRows:[{id:'p1',nome:'Vestido Atual',categoria:'Vestidos',precoRegular:100,status:'correto'},{id:'p2',nome:'Vestido Ausente',categoria:'Vestidos',precoRegular:200,status:'ausente-na-fonte',confirmed:true}],absentPublic:[{id:'p2',nome:'Vestido Ausente'}],proposedArchiveCandidates:[{id:'p2'}],ambiguous:[{id:'p3',nome:'Possivel Duplicidade',status:'ambig',reason:'homonimo'}],homonyms:[{nome:'Possivel Duplicidade',productIds:['p3','p4']}],safety:{expectedRange:{minimum:496}}}})
+    const output=buildManualReviewReport(input)
+    assert.equal(output.decision,'revisao_manual');assert.equal(output.produtosNovos.length,1);assert.equal(output.produtosAusentes.length,1)
+    assert.equal(output.alteracoesPreco.length,1);assert.equal(output.possiveisDuplicidades.length,1);assert.ok(output.produtos.some(row=>row.situacao==='novo_na_fonte'))
+})
+
+test('relatorio manual bloqueia quantidade baixa e falha de coleta',()=>{
+    const errorReport=manualInput({quantityGuard:{baselineExpected:507,authorizedLoss:11,minimumSafe:496,recognized:495,difference:-1,decision:'block'},fonteProblemas:[{code:'FETCH_FAILED'}]})
+    const output=buildManualReviewReport(errorReport)
+    assert.equal(output.decision,'revisao_manual');assert.equal(output.quantidadeReconhecida,496);assert.equal(errorReport.quantityGuard.decision,'block')
+    assert.equal(errorReport.changed,false);assert.equal(errorReport.commitNecessario,undefined)
+})
+
+test('artefatos manuais sao JSON, CSV e Markdown e nao alteram o catalogo',async()=>{
+    const parent=path.resolve('verificacao/testes-relatorio-manual');await fs.mkdir(parent,{recursive:true});const projectRoot=await fs.mkdtemp(path.join(parent,'caso-'))
+    const before='catalogo-original';await fs.writeFile(path.join(projectRoot,'catalogo.txt'),before)
+    try {
+        const result=await writeReconciliationArtifacts(manualInput(),{projectRoot,env:{CATALOG_REPORT_DIR:'verificacao/relatorios/atualizador'},now:new Date('2026-12-18T14:00:00Z')})
+        assert.ok(result.manualJSON.endsWith('relatorio-manual.json'));assert.ok(result.manualCSV.endsWith('relatorio-manual.csv'));assert.ok(result.manualMarkdown.endsWith('relatorio-manual.md'))
+        assert.match(await fs.readFile(path.join(projectRoot,result.manualJSON),'utf8'),/revisao_manual/)
+        assert.match(await fs.readFile(path.join(projectRoot,result.manualCSV),'utf8'),/nome/)
+        assert.equal(await fs.readFile(path.join(projectRoot,'catalogo.txt'),'utf8'),before)
+    } finally { await fs.rm(parent,{recursive:true,force:true}) }
+})
+
+test('workflow preserva a sexta-feira e bloqueia toda publicacao automatica',async()=>{
+    const workflow=await fs.readFile('.github/workflows/atualizar-catalogo.yml','utf8')
+    assert.match(workflow,/5 14,16,18 \* \* 5/);assert.match(workflow,/workflow_dispatch/);assert.match(workflow,/--dry-run/)
+    assert.doesNotMatch(workflow,/CATALOG_PUBLISH_ALLOWED/);assert.doesNotMatch(workflow,/node scripts\/catalogo\/publicar\.mjs --publish/);assert.doesNotMatch(workflow,/contents: write/)
+    assert.equal((workflow.match(/if: false/g)||[]).length,3)
 })

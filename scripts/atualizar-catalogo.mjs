@@ -58,6 +58,7 @@ export function formatSummary(report) {
         '', '### Validações', ...(report.testes || []).map(n => '- ' + escape(n)),
         ...(reconciliation?.safety?.safeToArchive===false ? ['', '### Proteção de arquivamento', 'Arquivamento bloqueado. As ausências não confirmadas são somente diagnóstico; nenhuma retirada é autorizada por esta contagem.', ...(reconciliation.archiveBlockedReasons || []).map(reason=>'- '+escape(reason))] : []),
         '', '### Revisão necessária', ...(report.revisoes?.length ? ['Há candidatos não importados. A ausência de adições não significa ausência de pendências.', ...report.revisoes.map(r => '- ' + escape(r.nome) + ': ' + escape(r.motivo))] : ['Nenhuma.']), '']
+    lines.splice(2,0,'- Decisao do sistema: `revisao_manual`.')
     return lines.join('\n')
 }
 
@@ -65,7 +66,7 @@ async function summary(report,env) {
     if(env.GITHUB_STEP_SUMMARY) await fs.appendFile(env.GITHUB_STEP_SUMMARY,formatSummary(report))
 }
 
-const publicFields=new Set(['changed','dryRun','data','anterior','antes','novos','total','novidades','blackFriday','entregaRapida','precosConfirmados','consultarPreco','nomes','lote','lotesNovidades','imagens','revisoes','ocorrenciasFonte','gruposJaConhecidos','testes','mensagem','fronteiraIdentificada','fronteira','ancoraUtilizada','fallbackUtilizado','scoreFronteira','confiancaFronteira','novosLotes','commitNecessario','ambiguidadesHistoricas','candidatosAntesFronteira','candidatosNovosConfirmados','candidatosNovosAmbiguos','leiturasFonte','variantesNovas','reutilizados','restaurados','arquivados','nomesRestaurados','nomesArquivados','validacao','quantityGuard'])
+const publicFields=new Set(['decision','changed','dryRun','data','anterior','antes','novos','total','novidades','blackFriday','entregaRapida','precosConfirmados','consultarPreco','nomes','lote','lotesNovidades','imagens','revisoes','ocorrenciasFonte','gruposJaConhecidos','testes','mensagem','fronteiraIdentificada','fronteira','ancoraUtilizada','fallbackUtilizado','scoreFronteira','confiancaFronteira','novosLotes','commitNecessario','ambiguidadesHistoricas','candidatosAntesFronteira','candidatosNovosConfirmados','candidatosNovosAmbiguos','leiturasFonte','variantesNovas','reutilizados','restaurados','arquivados','nomesRestaurados','nomesArquivados','validacao','quantityGuard'])
 const pick=(value,keys)=>Object.fromEntries(keys.filter(key=>value?.[key]!==undefined).map(key=>[key,value[key]]))
 
 /** Somente contagens e segurança vão ao stdout/Actions; listas completas ficam locais. */
@@ -86,7 +87,7 @@ export function compactReport(report,artifacts=null) {
                 anchors:(safety.anchors || []).map(anchor=>pick(anchor,['recognized','anchorUsed','frontier','score','confidence'])),
                 readings:(safety.readings || []).map(read=>pick(read,['id','index','startedAt','completedAt','httpChromeConsistent','complete','imagesComplete','sourceCount']))}}
     }
-    if(artifacts){output.relatorioReconciliacaoPath=artifacts.markdown;output.relatorioReconciliacaoJSON=artifacts.json}
+    if(artifacts){output.relatorioReconciliacaoPath=artifacts.markdown;output.relatorioReconciliacaoJSON=artifacts.json;output.relatorioManualPath=artifacts.manualMarkdown;output.relatorioManualJSON=artifacts.manualJSON;output.relatorioManualCSV=artifacts.manualCSV}
     return sanitizePublic(output)
 }
 
@@ -113,9 +114,41 @@ const csv=rows=>'\uFEFF'+[columns.map(csvCell).join(';'),...rows.map(row=>column
 const table=rows=>rows.length?['| Nome | Categoria | Posição | Estado | Motivo |','|---|---|---|---|---|',...rows.map(row=>'| '+[row.nome||row.name||row.names?.join(', ')||row.id,row.categoria||row.type,(row.positions || (row.position?[row.position]:[])).join(', '),row.threeState||row.state||row.status,row.reason||row.classification].map(value=>escape(value??'')).join(' | ')+' |')].join('\n'):'Nenhum.'
 const countTable=counts=>Object.keys(counts||{}).length?['| Motivo | Quantidade |','|---|---:|',...Object.entries(counts).map(([reason,total])=>'| '+escape(reason)+' | '+escape(total)+' |')].join('\n'):'Nenhum.'
 
+const rowValue=(row,...keys)=>keys.map(key=>row?.[key]).find(value=>value!==undefined&&value!==null)??null
+function manualProductRow(row,{situation,recommendation,confidence='media',sourcePrice=null,currentPrice=null}={}) {
+    return {nome:rowValue(row,'nome','name','names')??null,identificador:rowValue(row,'id','productId','sourceKey')??null,
+        categoria:rowValue(row,'categoria','category','type')??null,precoAtual:currentPrice??rowValue(row,'precoAtual','precoRegular','price')??null,
+        precoFonte:sourcePrice??rowValue(row,'precoFonte','precoRegular','supplierPriceCents')??null,
+        situacao:situation??rowValue(row,'status','threeState','state')??'nao_confirmada',
+        evidencias:rowValue(row,'evidence','searchedEvidence','evidenceDetails','reason')??'Nenhuma evidencia estruturada.',
+        recomendacao:recommendation??'Revisar manualmente antes de qualquer alteracao.',nivelConfianca:confidence}
+}
+
+/** Relatorio destinado a revisao humana; nunca autoriza mutacao ou publicacao. */
+export function buildManualReviewReport(report) {
+    const reconciliation=report.reconciliacao||{}, sourceRows=reconciliation.sourceRows||[], publicRows=reconciliation.publicRows||[]
+    const ambiguousStatus=row=>/ambig|nao-confirm/iu.test(String(row?.status||row?.threeState||''))
+    const sourceByProduct=new Map(sourceRows.flatMap(row=>(row.productIds||[]).map(id=>[id,row])))
+    const produtos=[
+        ...sourceRows.filter(row=>!row.productIds?.length).map(row=>manualProductRow(row,{situation:ambiguousStatus(row)?'nao_confirmada':'novo_na_fonte',recommendation:'Validar e aprovar manualmente se o produto for incluido.',confidence:ambiguousStatus(row)?'baixa':'media'})),
+        ...publicRows.filter(row=>row.status==='ausente-na-fonte'||row.confirmed===false).map(row=>manualProductRow(row,{situation:row.confirmed===false?'ausencia_nao_confirmada':'ausente_na_fonte',recommendation:'Manter no catalogo ate revisao humana; nao arquivar automaticamente.',confidence:row.confirmed===false?'baixa':'media',currentPrice:row.precoRegular})),
+        ...(reconciliation.ambiguous||[]).map(row=>manualProductRow(row,{situation:'nao_confirmada',recommendation:'Resolver a ambiguidade manualmente.',confidence:'baixa',sourcePrice:row.precoRegular,currentPrice:row.precoAtual})),
+    ]
+    for(const row of publicRows.filter(row=>row.status==='correto'||row.status==='restauravel')) {
+        const source=sourceByProduct.get(row.id)
+        produtos.push(manualProductRow(row,{situation:'existente_confirmado',recommendation:'Nenhuma alteracao automatica; manter para revisao.',confidence:'alta',sourcePrice:source?.precoRegular,currentPrice:row.precoRegular}))
+    }
+    return {decision:'revisao_manual',data:report.data||new Date().toISOString(),quantidadeReconhecida:report.ocorrenciasFonte??reconciliation.counts?.sourceOccurrencesSecond??null,
+        baselineUsada:report.quantityGuard||reconciliation.safety?.expectedRange||null,produtosNovos:sourceRows.filter(row=>!row.productIds?.length),
+        produtosAusentes:reconciliation.absentPublic||[],possiveisRemovidos:reconciliation.proposedArchiveCandidates||reconciliation.absentPublic||[],
+        alteracoesPreco:report.alteracoesPreco||[],alteracoesTamanho:report.alteracoesTamanho||[],alteracoesImagem:report.alteracoesImagem||[],
+        possiveisDuplicidades:reconciliation.homonyms||[],situacaoNaoConfirmada:reconciliation.ambiguous||[],produtos,
+        totalReconhecido:report.ocorrenciasFonte??reconciliation.counts?.sourceOccurrencesSecond??null,geradoEm:report.data||new Date().toISOString()}
+}
+
 /** Nunca grava fora de verificacao/, nem grava artefatos locais no GitHub Actions. */
 export async function writeReconciliationArtifacts(report,{projectRoot=root,env=process.env,now=new Date()}={}) {
-    if(env.GITHUB_ACTIONS==='true'||!report.reconciliacao)return null
+    if(!report.reconciliacao||env.GITHUB_ACTIONS==='true'&&!env.CATALOG_REPORT_DIR)return null
     const verificationRoot=path.resolve(projectRoot,'verificacao')
     const requested=env.CATALOG_REPORT_DIR?path.resolve(projectRoot,env.CATALOG_REPORT_DIR):path.join(verificationRoot,report.reconciliacao.matchingVersion===2?'identidades-2026-11-30':'reconciliacao-2026-11-29')
     const relative=path.relative(verificationRoot,requested)
@@ -148,9 +181,16 @@ export async function writeReconciliationArtifacts(report,{projectRoot=root,env=
         '', '## Restauráveis', '', table(lists.restauraveis),
         '', '## Homônimos e variantes preservados', '',table((reconciliation.homonyms || []).map(row=>({...row,reason:(row.productIds || []).join('; ')}))),
         '', 'Listas completas de ocorrências, identidades, evidências e proteções estão em diagnostico.json e nos CSVs desta pasta. Valores monetários das tabelas são preços públicos; valores da fonte não são enviados ao resumo público.',''].join('\n')
+    const manual=buildManualReviewReport(report)
+    const manualJSON='relatorio-manual.json',manualCSV='relatorio-manual.csv',manualMarkdown='relatorio-manual.md'
+    await fs.writeFile(path.join(target,manualJSON),JSON.stringify(manual,null,2)+'\n')
+    const manualColumns=['nome','identificador','categoria','precoAtual','precoFonte','situacao','evidencias','recomendacao','nivelConfianca']
+    await fs.writeFile(path.join(target,manualCSV),csv(manual.produtos.map(row=>Object.fromEntries(manualColumns.map(key=>[key,row[key]])))))
+    const manualMarkdownText=['# Relatorio semanal - revisao manual','', '- Decisao do sistema: `revisao_manual`.',`- Data/hora da analise: ${escape(manual.geradoEm)}`,`- Quantidade reconhecida: ${escape(manual.quantidadeReconhecida??'nao calculada')}`,`- Baseline usada: ${escape(manual.baselineUsada??'nao calculada')}`,'','Nenhuma remocao, arquivamento, alteracao de catalogo ou publicacao e autorizada por este relatorio.','','## Resumo','',`- Produtos novos: ${manual.produtosNovos.length}`,`- Produtos ausentes/possiveis removidos: ${manual.produtosAusentes.length}`,`- Alteracoes de preco: ${manual.alteracoesPreco.length}`,`- Alteracoes de tamanho: ${manual.alteracoesTamanho.length}`,`- Alteracoes de imagem: ${manual.alteracoesImagem.length}`,`- Possiveis duplicidades: ${manual.possiveisDuplicidades.length}`,`- Situacoes nao confirmadas: ${manual.situacaoNaoConfirmada.length}`,'','## Produtos','',manual.produtos.length?['| Nome | Identificador | Categoria | Preco atual | Preco fonte | Situacao | Recomendacao | Confianca |','|---|---|---|---:|---:|---|---|---|',...manual.produtos.map(row=>'| '+[row.nome,row.identificador,row.categoria,row.precoAtual,row.precoFonte,row.situacao,row.recomendacao,row.nivelConfianca].map(value=>escape(value??'')).join(' | ')+' |')].join('\n'):'Nenhum produto reconhecido.',''].join('\n')
+    await fs.writeFile(path.join(target,manualMarkdown),manualMarkdownText)
     await fs.writeFile(path.join(target,'relatorio.md'),markdown)
     const local=file=>path.relative(projectRoot,path.join(target,file)).split(path.sep).join('/')
-    return {directory:path.relative(projectRoot,target).split(path.sep).join('/'),json:local('diagnostico.json'),markdown:local('relatorio.md')}
+    return {directory:path.relative(projectRoot,target).split(path.sep).join('/'),json:local('diagnostico.json'),markdown:local('relatorio.md'),manualJSON:local(manualJSON),manualCSV:local(manualCSV),manualMarkdown:local(manualMarkdown)}
 }
 
 export async function runCLI({args=process.argv.slice(2),projectRoot=root,env=process.env,runUpdate=executeUpdate,runDiagnosis=diagnoseCatalog,stdout=value=>console.log(value),stderr=value=>console.error(value)}={}) {

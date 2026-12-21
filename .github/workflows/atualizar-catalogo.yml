@@ -20,10 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
-      contents: write
+      contents: read
       pages: read
-    outputs:
-      commit: ${{ steps.publicar.outputs.commit }}
     steps:
       - name: Obter main
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -58,7 +56,7 @@ jobs:
           CATALOG_REPORT_DIR: verificacao/relatorios/atualizador
         run: |
           mkdir -p "$CATALOG_REPORT_DIR"
-          node scripts/atualizar-catalogo.mjs > "$CATALOG_REPORT_DIR/saida.json"
+          node scripts/atualizar-catalogo.mjs --dry-run > "$CATALOG_REPORT_DIR/saida.json"
           cat "$CATALOG_REPORT_DIR/saida.json"
           cat "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/catalogo-resumo.md"
 
@@ -74,7 +72,6 @@ jobs:
       - name: Testar os dados preparados e o atualizador
         run: |
           npm test
-          node scripts/atualizar-catalogo.mjs --validate-only
           node --check script.js
           git diff --check
 
@@ -92,14 +89,8 @@ jobs:
           node tests/v3-build.integration.mjs verificacao/pre-publicacao/v3 --catalogo-atual
 
       - name: Criar commit validado e enviar para o job de publicação restrita
-        id: publicar
-        if: steps.catalogo.outputs.changed == 'true'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          CATALOG_BASE_SHA: ${{ steps.preflight.outputs.base_sha }}
-          CATALOG_PUBLISH_ALLOWED: 'true'
-          EVELIN_PUBLICADOR: ${{ vars.EVELIN_PUBLICADOR }}
-        run: node scripts/catalogo/publicar.mjs --publish
+        if: false
+        run: echo 'Publicacao automatica desativada: modo revisao_manual.'
 
       - name: Registrar falha sem publicar dados parciais
         if: failure()
@@ -117,7 +108,7 @@ jobs:
 
   publicar-site:
     needs: atualizar
-    if: needs.atualizar.outputs.commit != '' && vars.EVELIN_PUBLICADOR != 'cloudflare'
+    if: false
     permissions:
       contents: read
       pages: write
@@ -128,7 +119,7 @@ jobs:
 
   publicar-v3:
     needs: atualizar
-    if: needs.atualizar.outputs.commit != '' && vars.EVELIN_PUBLICADOR == 'cloudflare'
+    if: false
     permissions:
       contents: read
     uses: ./.github/workflows/publicar-v3.yml

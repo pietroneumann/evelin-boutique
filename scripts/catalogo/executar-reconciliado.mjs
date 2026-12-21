@@ -24,7 +24,7 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
     const reconcile=(nextProducts,nextHistory)=>reconcileCatalog({products:nextProducts,history:nextHistory,
         first:readings.first,second:readings.second,firstRead:readings.cycles[0].proof,secondRead:readings.cycles[1].proof,
         now,allowArchive:automaticArchive&&history.reconciliation?.automaticArchivingEnabled===true,allowRestore:true})
-    const baseReport=()=>({changed:false,dryRun,data:now.toISOString(),anterior:products.length,novos:0,novosLotes:0,
+    const baseReport=()=>({decision:'revisao_manual',changed:false,dryRun,data:now.toISOString(),anterior:products.length,novos:0,novosLotes:0,
         variantesNovas:0,reutilizados:0,restaurados:0,arquivados:0,nomes:[],nomesRestaurados:[],nomesArquivados:[],lote:null,...initial,
         ocorrenciasFonte:readings?.first.items.length??null,leiturasFonte:readings?.cycles.length??0,
         lotesNovidades:latestBatches(history).slice(-1).map(batch=>({id:batch.id,nome:batch.label})),
