@@ -9,11 +9,22 @@ import {publicFiles, auditPublicBytes, auditPublicText} from './site-publico.mjs
 import {validateImageFiles} from './catalogo/imagens.mjs'
 import {photosFor, preparePhotos, photoFiles} from './imagens-v3.mjs'
 import {inspectPublicHtml,securityHeaders} from './politica-v3.mjs'
+import {galleryFiles,lerItens} from './galeria-medidas/publico.mjs'
+import {exibir} from '../src/shared/exibicao.ts'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const verification=path.resolve(root,'verificacao')
 const slug=value=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')
 const catalog=async()=>readSite(await fs.readFile(path.join(root,storefrontPath),'utf8'))
+
+// Foto do cadastro que a capa substituiu em todas as peças não vai para o site, a não ser que a página a cite por outro motivo.
+export async function siteAssets(){
+    const site=await catalog(),mostrado=JSON.stringify(exibir(site,await lerItens(root)).products.map(p=>[p.imagem,...(p.variacoes??[]).map(v=>v.imagem)]))
+    const cadastro=new Set(site.products.flatMap(p=>[p.imagem,...(p.variacoes??[]).map(v=>v.imagem)]))
+    const paginas=(await Promise.all(['script.js','index.html','style.css'].map(file=>fs.readFile(path.join(root,file),'utf8')))).join('\n')
+    const usadas=(await publicFiles(root)).filter(f=>f.startsWith('assets/')&&!(cadastro.has(f)&&!mostrado.includes(JSON.stringify(f))&&!paginas.includes(f)))
+    return [...usadas,...await galleryFiles(root)]
+}
 
 async function filesAt(directory,prefix=''){
     const files=[]
@@ -40,7 +51,7 @@ function allowedFiles(site,assets){
 }
 
 export async function auditV3(directory,photoIndex){
-    const site=await catalog(), assets=(await publicFiles(root)).filter(f=>f.startsWith('assets/'))
+    const site=exibir(await catalog(),await lerItens(root)), assets=await siteAssets()
     const photos=photoIndex??await photosFor(root,assets)
     const derivatives=photoFiles(photos)
     const allowed=allowedFiles(site,[...assets,...derivatives.keys()]), files=await filesAt(directory)
@@ -90,7 +101,7 @@ async function build(destination){
     const site=await catalog(),history=JSON.parse(await fs.readFile(path.join(root,'data/catalog-history.json'),'utf8'))
     validateProducts(site.products,history)
     await validateImageFiles(root,site.products,history)
-    const assets=(await publicFiles(root)).filter(f=>f.startsWith('assets/'))
+    const assets=await siteAssets()
     const photos=await photosFor(root,assets)
     const photoIndex=path.join(workspace,'imagens-v3.json')
     await fs.writeFile(photoIndex,JSON.stringify(photos))

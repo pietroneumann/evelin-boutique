@@ -710,10 +710,11 @@ function criarCategorias() {
     const filtros = document.querySelector('#filtros-categorias')
     filtros.appendChild(criarBotaoFiltro(undefined, 'Todas'))
     const area = document.querySelector('.categorias')
+    // Peça que ilustra cada categoria: a foto é sempre a que o catálogo mostra hoje.
     const capasAtuais = {
-        Vestidos: 'assets/imagens/produtos/vestido-mariana.jpg',
-        Blusas: 'assets/imagens/produtos/blusa-jessica.png',
-        Saias: 'assets/imagens/produtos/saia-andreia.png'
+        Vestidos: 'vestido-mariana',
+        Blusas: 'blusa-jessica',
+        Saias: 'saia-andreia'
     }
     const colecoes = new Map()
     const vitrine = Boolean(document.querySelector('#inicio'))
@@ -733,7 +734,7 @@ function criarCategorias() {
         const foto = document.createElement('img')
         foto.className = 'foto-categoria'
         foto.alt = ''
-        atribuirFoto(foto, capasAtuais[categoria] || colecao[0].imagem, '(max-width: 480px) 48vw, (max-width: 768px) 24vw, 175px')
+        atribuirFoto(foto, (colecao.find(produto => produto.slug === capasAtuais[categoria]) || colecao[0]).imagem, '(max-width: 480px) 48vw, (max-width: 768px) 24vw, 175px')
         botao.appendChild(foto)
         const overlay = document.createElement('span')
         overlay.className = 'categoria-overlay'

@@ -1,0 +1,31 @@
+---
+import {primary} from '../services/catalog'
+import {galleryOf, galleryPath, largest} from '../services/galeria'
+import {photoAttributes} from '../services/photos'
+import {productSizes} from '../shared/photos'
+import type {GalleryItem} from '../types/galeria'
+import type {Product} from '../types/catalog'
+import '../styles/galeria.css'
+interface Props {product: Product}
+const {product} = Astro.props
+const option = primary(product)
+const image = photoAttributes(option.imagem, productSizes)
+// Uma entrada por variação: a cor escolhida nunca recebe fotos de outra.
+const galleries: Record<string, Pick<GalleryItem, 'fotos' | 'medidas'>> = {}
+for (const v of product.variacoes ?? [{...product, id: undefined}]) {
+    const item = galleryOf(product.identityKey, v.id, v.imagem)
+    if (item) galleries[v.id ?? ''] = {fotos: item.fotos, medidas: item.medidas}
+}
+// A foto principal da página é a da primeira variação: só a galeria dela pode abrir, mesmo que esteja vazia.
+const initial = product.variacoes?.[0]?.id ?? ''
+const first = galleries[initial]
+---
+<div class="v3-galeria" data-galeria={Object.keys(galleries).length ? JSON.stringify(galleries) : undefined} data-galeria-inicial={initial} data-galeria-reserva={first?.fotos.length ? '' : undefined} data-galeria-nome={product.nome}>
+    <figure class="v3-product-media">
+        <img {...image} alt={product.nome} fetchpriority="high" data-v3-foto />
+        <button type="button" data-v3-ampliar hidden>Ampliar foto <span aria-hidden="true">↗</span></button>
+    </figure>
+    {first?.medidas.length ? <noscript><p class="v3-galeria-links">{first.medidas.map(f => <a href={galleryPath(f, largest(f))}>Tabela de medidas</a>)}</p></noscript> : null}
+    {first?.fotos.length ? <noscript><p class="v3-galeria-links">Mais fotos: {first.fotos.map((f, i) => <a href={galleryPath(f, largest(f))}>foto {i + 2}</a>)}</p></noscript> : null}
+</div>
+{Object.keys(galleries).length ? <script>import '../scripts/galeria'</script> : null}

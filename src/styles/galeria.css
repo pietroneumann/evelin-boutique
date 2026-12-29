@@ -1,0 +1,55 @@
+/* Galeria e tabela de medidas da página de produto. Segue as cores e a tipografia da V3. */
+.premium-store .v3-galeria { min-width:0;display:grid;gap:10px }
+/* Guarda o lugar das miniaturas até o script montá-las: o texto abaixo não pula. Se o script não vier em 8 segundos, o espaço fecha. */
+@keyframes v3-reserva { to { padding-bottom:0 } }
+@media (scripting:enabled) { .premium-store .v3-galeria[data-galeria-reserva]:not(:has(.v3-miniaturas)) { padding-bottom:98px;animation:v3-reserva 0s 8s forwards } }
+.premium-store .v3-galeria .v3-trilho { display:flex;width:100%;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom }
+.premium-store .v3-galeria .v3-trilho::-webkit-scrollbar { display:none }
+.premium-store .v3-galeria .v3-trilho:focus-visible { outline:2px solid var(--accent);outline-offset:-4px }
+.premium-store .v3-galeria .v3-quadro { flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always }
+.premium-store .v3-galeria .v3-quadro img { display:block;cursor:zoom-in }
+.premium-store .v3-galeria .v3-seta { position:absolute;inset:calc(50% - 24px) auto auto 12px;width:48px;height:48px;min-height:48px;margin:0;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);font-size:1.15rem;line-height:1 }
+.premium-store .v3-galeria .v3-seta-proxima { inset:calc(50% - 24px) 12px auto auto }
+.premium-store .v3-galeria .v3-contador { position:absolute;left:12px;bottom:12px;margin:0;padding:.55em .8em;background:var(--paper);color:var(--ink);font-size:.8rem;font-variant-numeric:tabular-nums }
+.premium-store .v3-miniaturas { display:flex;gap:8px;margin:0;padding:4px;list-style:none;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent }
+.premium-store .v3-miniaturas li { flex:none;margin:0 }
+.premium-store .v3-miniaturas button { display:block;width:64px;height:80px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:var(--panel);outline:1px solid transparent;outline-offset:2px;opacity:.72 }
+.premium-store .v3-miniaturas button:is(:hover,[aria-current]) { opacity:1 }
+.premium-store .v3-miniaturas button[aria-current] { outline:2px solid var(--accent) }
+.premium-store .v3-miniaturas button:focus-visible { opacity:1;outline:2px solid var(--ink);outline-offset:2px }
+.premium-store .v3-miniaturas img { display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20% }
+.premium-store .v3-galeria-links { font-size:.9rem }
+.premium-store .v3-galeria-links a { margin-right:.7em }
+:is(.premium-store .v3-product-info .escolha-tamanho,.premium-store .v3-product-info) .v3-medidas { display:block;justify-self:start;width:max-content;min-height:44px;margin:0 auto 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--accent);font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer }
+.premium-store .v3-visor { box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);overflow:hidden }
+.premium-store .v3-visor[open] { display:grid;grid-template-rows:auto minmax(0,1fr) }
+.premium-store .v3-visor::backdrop { background:#261c17 }
+.premium-store .v3-visor .v3-visor-topo { position:static;display:flex;align-items:center;gap:6px 16px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--rule);background:var(--paper) }
+.premium-store .v3-visor h2 { flex:1;min-width:0;margin:0;font-size:1.15rem;line-height:1.2;letter-spacing:-.01em;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+.premium-store .v3-visor .v3-visor-contador { margin:0;font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums }
+.premium-store .v3-visor .v3-visor-topo button { flex:none;min-height:44px;margin:0;padding:0 10px;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer }
+.premium-store .v3-visor-palco { position:relative;min-height:0 }
+.premium-store .v3-visor-trilho { display:flex;width:100%;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none }
+.premium-store .v3-visor-trilho.parado { overflow:hidden;scroll-snap-type:none }
+.premium-store .v3-visor-trilho:focus-visible { outline-offset:-4px }
+.premium-store .v3-visor-quadro { flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;padding:0;box-sizing:border-box }
+.premium-store .v3-visor-quadro img { display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;cursor:zoom-in }
+.premium-store .v3-visor[data-tipo=medidas] .v3-visor-quadro { padding:clamp(12px,3vw,40px);background:#fff }
+.premium-store .v3-visor[data-tipo=medidas] .v3-visor-quadro img { width:min(100%,900px);height:auto }
+.premium-store .v3-visor-quadro.ampliada { display:block;overflow:auto }
+.premium-store .v3-visor .v3-visor-quadro.ampliada img { width:max(200%,1000px);max-width:none;max-height:none;height:auto;cursor:zoom-out }
+.premium-store .v3-visor .v3-seta { position:absolute;inset:calc(50% - 26px) auto auto 12px;width:52px;height:52px;margin:0;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);font-size:1.25rem }
+.premium-store .v3-visor .v3-seta-proxima { inset:calc(50% - 26px) 12px auto auto }
+.v3-visor-aberto { overflow:hidden }
+@media(max-width:700px){
+    .premium-store .v3-galeria .v3-product-media { max-height:none }
+    .premium-store .v3-visor h2 { font-size:1rem }
+    .premium-store .v3-visor .v3-visor-topo { gap:2px 8px }
+}
+@media(prefers-reduced-motion:reduce){ .premium-store .v3-galeria * { scroll-behavior:auto } }
+/* Toque: o arraste não começa em cima de um botão. Na página ficam as miniaturas; no visor, as setas descem para os cantos. */
+@media(hover:none) and (pointer:coarse){
+    .premium-store .v3-galeria .v3-seta { display:none }
+    .premium-store .v3-visor .v3-seta { inset:auto auto max(12px,env(safe-area-inset-bottom)) 12px }
+    .premium-store .v3-visor .v3-seta-proxima { inset:auto 12px max(12px,env(safe-area-inset-bottom)) auto }
+}
