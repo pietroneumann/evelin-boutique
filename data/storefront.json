@@ -27,7 +27,13 @@
           "id": "v-e89db5780c26e3e5",
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/vestido-clarissa.jpeg",
-          "tamanhos": null,
+          "tamanhos": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
           "codigoFornecedor": null,
           "precoRegular": 379.81,
           "sourceIdentity": "ocorrencia:h.32c79f3461ce27_21:produto:1"
@@ -36,7 +42,11 @@
           "id": "v-bae4c869ac2b29b3",
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/vestido-clarissa-variacao-2-5aad6ddf0200.jpg",
-          "tamanhos": null,
+          "tamanhos": [
+            "PP",
+            "G",
+            "GG"
+          ],
           "codigoFornecedor": null,
           "precoRegular": 379.81,
           "sourceIdentity": "ocorrencia:h.4565c6ef8dfdce3e_10:produto:1"
@@ -127,10 +137,8 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -151,8 +159,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -192,10 +199,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -215,7 +219,8 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P"
+        "P",
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -234,11 +239,7 @@
       "precoRegular": 410.21,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -302,6 +303,7 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
+        "PP",
         "P",
         "M",
         "G",
@@ -414,7 +416,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -435,9 +436,9 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G"
+        "G",
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -457,8 +458,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -478,8 +478,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -499,7 +498,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
         "M"
       ],
       "cores": null,
@@ -610,8 +608,9 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
+        "PP",
         "P",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -630,11 +629,9 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -653,7 +650,6 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "P",
         "M",
         "G",
@@ -721,7 +717,6 @@
       "tamanhos": [
         "PP",
         "P",
-        "M",
         "G",
         "GG"
       ],
@@ -743,9 +738,9 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
         "M",
-        "EXG"
+        "G",
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -766,8 +761,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "EXG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -846,7 +840,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -866,7 +859,6 @@
       "precoRegular": 436.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G"
       ],
@@ -887,7 +879,6 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "G",
         "GG",
         "EXG"
       ],
@@ -930,8 +921,7 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -950,8 +940,7 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -1008,9 +997,7 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -1050,7 +1037,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -1094,8 +1080,7 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -1115,9 +1100,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -1137,8 +1120,7 @@
       "precoRegular": 455.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -1179,8 +1161,7 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -1279,9 +1260,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "48",
-        "50"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -1320,9 +1299,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -1362,8 +1339,7 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -1424,6 +1400,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "G",
+        "GG",
         "EXG"
       ],
       "cores": null,
@@ -1444,8 +1421,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -1503,9 +1479,7 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -1546,8 +1520,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -1751,9 +1724,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -1793,7 +1764,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -1966,7 +1936,6 @@
       "precoRegular": 189.98,
       "precoBlackFriday": null,
       "tamanhos": [
-        "50",
         "54"
       ],
       "cores": null,
@@ -1981,7 +1950,6 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-helena.png",
           "tamanhos": [
-            "50",
             "54"
           ],
           "codigoFornecedor": null,
@@ -1993,7 +1961,6 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/blusa-helena-variacao-2-714a1c48ab81.png",
           "tamanhos": [
-            "50",
             "54"
           ],
           "codigoFornecedor": null,
@@ -2005,9 +1972,6 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/blusa-helena-variacao-3-898ac23fe8d8.png",
           "tamanhos": [
-            "48",
-            "50",
-            "52",
             "54"
           ],
           "codigoFornecedor": null,
@@ -2052,7 +2016,7 @@
         "P",
         "M",
         "G",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -2071,10 +2035,6 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -2116,7 +2076,8 @@
         "P",
         "M",
         "G",
-        "GG"
+        "GG",
+        "EXG"
       ],
       "cores": null,
       "novidade": false,
@@ -2156,8 +2117,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -2178,7 +2137,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -2263,7 +2222,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "GG",
         "EXG"
       ],
@@ -2284,9 +2242,7 @@
       "precoRegular": 246.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -2306,9 +2262,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -2328,9 +2282,7 @@
       "precoRegular": 208.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "G",
-        "GG",
-        "EXG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -2349,10 +2301,8 @@
       "precoRegular": 170.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -2374,8 +2324,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -2395,7 +2344,8 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M"
+        "M",
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -2417,7 +2367,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -2438,8 +2387,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -2532,7 +2480,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -2628,7 +2576,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "48",
         "50",
         "52",
         "54"
@@ -2645,7 +2592,6 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-iolanda-plus-size.png",
           "tamanhos": [
-            "48",
             "50",
             "52",
             "54"
@@ -2703,7 +2649,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -2765,7 +2710,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -2803,7 +2748,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
         "G"
       ],
       "cores": null,
@@ -2823,7 +2767,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "GG"
       ],
       "cores": null,
@@ -2843,9 +2786,7 @@
       "precoRegular": 142.31,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -2967,7 +2908,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -3026,7 +2966,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -3070,7 +3009,6 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG",
@@ -3115,7 +3053,6 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "GG"
       ],
       "cores": null,
@@ -3151,8 +3088,7 @@
           "imagem": "assets/imagens/produtos/saia-melissa.png",
           "tamanhos": [
             "PP",
-            "P",
-            "M"
+            "P"
           ],
           "codigoFornecedor": null,
           "precoRegular": null,
@@ -3167,7 +3103,6 @@
           "tamanhos": [
             "PP",
             "P",
-            "M",
             "G"
           ],
           "codigoFornecedor": null,
@@ -3316,10 +3251,7 @@
           "nome": "Variação 4",
           "imagem": "assets/imagens/produtos/saia-rosane-plus-size-variacao-4-37f2b85fa286.png",
           "tamanhos": [
-            "48",
-            "50",
-            "52",
-            "54"
+            "48"
           ],
           "codigoFornecedor": "00840",
           "precoRegular": 155.61,
@@ -3337,8 +3269,7 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "G",
+        "P",
         "GG",
         "EXG"
       ],
@@ -3398,9 +3329,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -3420,7 +3349,6 @@
       "precoRegular": 180.31,
       "precoBlackFriday": null,
       "tamanhos": [
-        "G",
         "GG",
         "EXG"
       ],
@@ -3443,8 +3371,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -3573,8 +3500,7 @@
       "precoRegular": 227.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "G"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -3594,9 +3520,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -3635,7 +3559,6 @@
       "precoRegular": 303.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "EXG"
       ],
       "cores": null,
@@ -3697,11 +3620,8 @@
       "precoRegular": 170.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -3817,8 +3737,7 @@
         "PP",
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -3915,8 +3834,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -3937,7 +3854,8 @@
       "precoRegular": 170.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "GG"
+        "GG",
+        "EXG"
       ],
       "cores": null,
       "novidade": false,
@@ -3956,6 +3874,8 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "M",
+        "G",
         "GG",
         "EXG"
       ],
@@ -3976,8 +3896,6 @@
       "precoRegular": 208.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "G",
         "EXG"
       ],
       "cores": null,
@@ -3997,7 +3915,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "GG",
         "EXG"
       ],
@@ -4116,7 +4033,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "G",
         "GG",
         "EXG"
       ],
@@ -4157,7 +4073,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "G",
         "GG",
         "EXG"
       ],
@@ -4199,7 +4114,6 @@
       "tamanhos": [
         "PP",
         "P",
-        "M",
         "G",
         "GG"
       ],
@@ -4222,7 +4136,6 @@
       "tamanhos": [
         "P",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -4266,9 +4179,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -4288,7 +4199,6 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "G",
         "GG",
         "EXG"
       ],
@@ -4446,8 +4356,7 @@
       "precoRegular": 398.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
-        "P"
+        "PP"
       ],
       "cores": null,
       "novidade": false,
@@ -4491,7 +4400,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -4514,7 +4422,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -4534,7 +4441,6 @@
       "precoRegular": 474.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "G",
         "GG",
         "EXG"
       ],
@@ -4555,9 +4461,7 @@
       "precoRegular": 474.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -4578,9 +4482,7 @@
       "precoRegular": 569.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -4602,7 +4504,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "EXG"
       ],
       "cores": null,
@@ -4666,9 +4567,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -4690,7 +4589,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -4754,7 +4652,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -4795,7 +4692,8 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P"
+        "P",
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -4875,7 +4773,7 @@
       "tamanhos": [
         "M",
         "G",
-        "GG"
+        "EXG"
       ],
       "cores": null,
       "novidade": false,
@@ -4895,7 +4793,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "EXG"
       ],
@@ -4939,10 +4836,7 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -4961,7 +4855,6 @@
       "precoRegular": 227.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -5066,7 +4959,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G"
       ],
       "cores": null,
@@ -5086,11 +4978,7 @@
       "precoRegular": 626.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -5152,11 +5040,8 @@
       "precoRegular": 474.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -5233,11 +5118,7 @@
       "precoRegular": 303.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
-        "P",
-        "M",
-        "G",
-        "GG"
+        "PP"
       ],
       "cores": null,
       "novidade": false,
@@ -5258,9 +5139,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -5276,9 +5155,7 @@
           "imagem": "assets/imagens/produtos/vestido-louise.jpg",
           "tamanhos": [
             "P",
-            "M",
-            "GG",
-            "EXG"
+            "GG"
           ],
           "codigoFornecedor": null,
           "precoRegular": 417.81,
@@ -5314,8 +5191,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -5336,8 +5212,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -5353,8 +5228,7 @@
           "imagem": "assets/imagens/produtos/body-tamires.png",
           "tamanhos": [
             "P",
-            "M",
-            "G"
+            "M"
           ],
           "codigoFornecedor": null,
           "precoRegular": 189.81,
@@ -5366,8 +5240,7 @@
           "imagem": "assets/imagens/produtos/body-tamires-variacao-2-562b13b12491.png",
           "tamanhos": [
             "P",
-            "M",
-            "G"
+            "M"
           ],
           "codigoFornecedor": null,
           "precoRegular": 189.81,
@@ -5378,8 +5251,7 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/body-tamires-variacao-3-3c4afdde83ad.png",
           "tamanhos": [
-            "P",
-            "M"
+            "P"
           ],
           "codigoFornecedor": null,
           "precoRegular": 189.81,
@@ -5397,7 +5269,6 @@
       "precoRegular": 284.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -5419,10 +5290,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -5514,7 +5382,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -5590,7 +5457,6 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/vestido-cintia-variacao-2-b549cd9627ff.jpg",
           "tamanhos": [
-            "PP",
             "P",
             "M",
             "G",
@@ -5612,8 +5478,7 @@
       "precoRegular": 360.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -5628,8 +5493,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/vestido-mel.png",
           "tamanhos": [
-            "M",
-            "GG"
+            "M"
           ],
           "codigoFornecedor": null,
           "precoRegular": 360.81,
@@ -5663,8 +5527,7 @@
       "tamanhos": [
         "PP",
         "P",
-        "M",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -5730,8 +5593,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -5749,7 +5610,6 @@
           "tamanhos": [
             "P",
             "M",
-            "GG",
             "EXG"
           ],
           "codigoFornecedor": null,
@@ -5761,9 +5621,7 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/blusa-laisa-variacao-2-c9b4375f910c.png",
           "tamanhos": [
-            "P",
-            "M",
-            "EXG"
+            "P"
           ],
           "codigoFornecedor": null,
           "precoRegular": 170.81,
@@ -5805,8 +5663,7 @@
       "precoRegular": 322.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -5826,7 +5683,6 @@
       "precoRegular": 170.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M"
       ],
       "cores": null,
@@ -5896,8 +5752,6 @@
       "tamanhos": [
         "PP",
         "P",
-        "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -5945,9 +5799,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -5964,9 +5816,7 @@
           "tamanhos": [
             "P",
             "M",
-            "G",
-            "GG",
-            "EXG"
+            "GG"
           ],
           "codigoFornecedor": null,
           "precoRegular": 398.81,
@@ -6047,9 +5897,7 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "EXG"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -6070,7 +5918,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -6093,8 +5940,6 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -6165,8 +6010,7 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/saia-angela-variacao-3-ca7bab013972.jpg",
           "tamanhos": [
-            "PP",
-            "P"
+            "PP"
           ],
           "codigoFornecedor": null,
           "precoRegular": 246.81,
@@ -6186,7 +6030,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -6209,8 +6052,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -6257,8 +6099,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -6304,7 +6145,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -6362,8 +6202,7 @@
           "tamanhos": [
             "PP",
             "P",
-            "M",
-            "GG"
+            "M"
           ],
           "codigoFornecedor": "01225",
           "precoRegular": 189.81,
@@ -6399,6 +6238,7 @@
         "P",
         "M",
         "G",
+        "GG",
         "EXG"
       ],
       "cores": null,
@@ -6419,10 +6259,8 @@
       "precoRegular": 341.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -6446,6 +6284,7 @@
         "P",
         "M",
         "G",
+        "GG",
         "EXG"
       ],
       "cores": null,
@@ -6468,7 +6307,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -6489,7 +6327,6 @@
       "precoRegular": 341.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
         "G",
         "GG"
       ],
@@ -6511,9 +6348,7 @@
       "precoRegular": 132.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "GG",
-        "48",
+        "50",
         "52",
         "54"
       ],
@@ -6529,7 +6364,11 @@
           "id": "v-741b26acf7fca958",
           "nome": "Variação 1 — Malha Viscolycra",
           "imagem": "assets/imagens/produtos/blusa-luiza.png",
-          "tamanhos": null,
+          "tamanhos": [
+            "50",
+            "52",
+            "54"
+          ],
           "codigoFornecedor": "01420",
           "precoRegular": 132.81,
           "sourceIdentity": "ocorrencia:h.7a3b86d4d9cc4d91_27:produto:1",
@@ -6609,7 +6448,7 @@
       "precoRegular": 398.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P"
+        "PP"
       ],
       "cores": null,
       "novidade": false,
@@ -6629,11 +6468,9 @@
       "precoRegular": 410.21,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -6709,11 +6546,8 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "P",
-        "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -6733,6 +6567,7 @@
       "precoRegular": 398.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "PP",
         "GG"
       ],
       "cores": null,
@@ -6774,7 +6609,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -6914,10 +6748,8 @@
           "nome": "Variação 4",
           "imagem": "assets/imagens/produtos/t-shirt-personalizada-variacao-4-82b4f61a72e8.png",
           "tamanhos": [
-            "P",
             "M",
-            "G",
-            "GG"
+            "G"
           ],
           "codigoFornecedor": "00982",
           "precoRegular": 94.81,
@@ -6942,7 +6774,8 @@
           "nome": "Variação 6",
           "imagem": "assets/imagens/produtos/t-shirt-personalizada-variacao-6-f5f1b1b97059.png",
           "tamanhos": [
-            "M"
+            "M",
+            "G"
           ],
           "codigoFornecedor": "00982",
           "precoRegular": 94.81,
@@ -6982,10 +6815,10 @@
       "precoRegular": 436.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "PP",
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -7049,8 +6882,7 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -7070,9 +6902,7 @@
       "precoRegular": 303.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "EXG"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -7148,7 +6978,6 @@
       "precoRegular": 281.01,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG",
@@ -7167,7 +6996,6 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/vestido-ana-clara.jpg",
           "tamanhos": [
-            "P",
             "M",
             "G",
             "GG",
@@ -7197,9 +7025,6 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/vestido-ana-clara-variacao-3-dadcb118666e.jpg",
           "tamanhos": [
-            "P",
-            "M",
-            "G",
             "GG",
             "EXG"
           ],
@@ -7244,7 +7069,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -7264,7 +7088,6 @@
             "P",
             "M",
             "G",
-            "GG",
             "EXG"
           ],
           "codigoFornecedor": null,
@@ -7302,7 +7125,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -7321,7 +7143,6 @@
             "P",
             "M",
             "G",
-            "GG",
             "EXG"
           ],
           "codigoFornecedor": null,
@@ -7344,9 +7165,7 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/saia-marly-variacao-3-475d5d1f4b4c.jpg",
           "tamanhos": [
-            "M",
-            "G",
-            "EXG"
+            "G"
           ],
           "codigoFornecedor": null,
           "precoRegular": 189.81,
@@ -7439,9 +7258,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -7459,7 +7276,6 @@
           "tamanhos": [
             "P",
             "M",
-            "G",
             "GG"
           ],
           "codigoFornecedor": null,
@@ -7474,7 +7290,6 @@
           "imagem": "assets/imagens/produtos/blusa-betania-variacao-2-a9ed24cb7172.jpg",
           "tamanhos": [
             "P",
-            "M",
             "G",
             "GG",
             "EXG"
@@ -7552,8 +7367,7 @@
       "tamanhos": [
         "PP",
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -7600,8 +7414,7 @@
         "PP",
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -7621,10 +7434,8 @@
       "precoRegular": 379.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "P",
-        "M",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -7639,10 +7450,8 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/vestido-kesia.jpg",
           "tamanhos": [
-            "PP",
             "P",
-            "M",
-            "GG"
+            "M"
           ],
           "codigoFornecedor": null,
           "precoRegular": 379.81,
@@ -7675,7 +7484,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -7720,6 +7528,7 @@
       "precoRegular": 170.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "P",
         "M",
         "G",
         "GG"
@@ -7737,6 +7546,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-alice.png",
           "tamanhos": [
+            "P",
             "M",
             "G",
             "GG"
@@ -7751,7 +7561,6 @@
           "imagem": "assets/imagens/produtos/blusa-alice-variacao-2-45c8cf22aed5.jpg",
           "tamanhos": [
             "P",
-            "M",
             "G",
             "GG"
           ],
@@ -7764,11 +7573,9 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/blusa-alice-variacao-3-fef81a3f343f.jpg",
           "tamanhos": [
-            "P",
             "M",
             "G",
-            "GG",
-            "EXG"
+            "GG"
           ],
           "codigoFornecedor": null,
           "precoRegular": 170.81,
@@ -7814,7 +7621,8 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/body-leticia-variacao-2-7664abba99e3.jpg",
           "tamanhos": [
-            "M"
+            "M",
+            "G"
           ],
           "codigoFornecedor": null,
           "precoRegular": 208.81,
@@ -7890,7 +7698,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
         "G",
         "GG"
       ],
@@ -7908,7 +7715,6 @@
           "imagem": "assets/imagens/produtos/saia-julia.jpg",
           "tamanhos": [
             "PP",
-            "P",
             "G",
             "GG"
           ],
@@ -7922,10 +7728,7 @@
           "imagem": "assets/imagens/produtos/saia-julia-variacao-2-0b533bc0a235.png",
           "tamanhos": [
             "PP",
-            "P",
-            "M",
-            "G",
-            "GG"
+            "P"
           ],
           "codigoFornecedor": null,
           "precoRegular": 227.81,
@@ -8005,11 +7808,7 @@
       "precoRegular": 227.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -8024,11 +7823,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-fiorella.png",
           "tamanhos": [
-            "P",
-            "M",
-            "G",
-            "GG",
-            "EXG"
+            "M"
           ],
           "codigoFornecedor": null,
           "precoRegular": 227.81,
@@ -8039,10 +7834,10 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/blusa-fiorella-variacao-2-16aa5e3e2d65.jpg",
           "tamanhos": [
-            "P",
             "M",
             "G",
-            "GG"
+            "GG",
+            "EXG"
           ],
           "codigoFornecedor": null,
           "precoRegular": 227.81,
@@ -8053,9 +7848,10 @@
           "nome": "Variação 3",
           "imagem": "assets/imagens/produtos/blusa-fiorella-variacao-3-9731eed1353a.jpg",
           "tamanhos": [
+            "P",
             "M",
-            "G",
-            "GG"
+            "GG",
+            "EXG"
           ],
           "codigoFornecedor": null,
           "precoRegular": 227.81,
@@ -8073,9 +7869,7 @@
       "precoRegular": 303.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G",
         "50"
       ],
       "cores": null,
@@ -8092,9 +7886,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blazer-joyce.png",
           "tamanhos": [
-            "P",
             "M",
-            "G",
             "50"
           ],
           "codigoFornecedor": null,
@@ -8119,7 +7911,6 @@
           "tamanhos": [
             "P",
             "M",
-            "48",
             "50"
           ],
           "codigoFornecedor": null,
@@ -8182,8 +7973,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -8226,7 +8015,6 @@
       "precoRegular": 227.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG",
@@ -8277,8 +8065,7 @@
           "imagem": "assets/imagens/produtos/camisa-marly-variacao-2-6ebd240a16cc.jpg",
           "tamanhos": [
             "P",
-            "M",
-            "G"
+            "M"
           ],
           "codigoFornecedor": null,
           "precoRegular": 246.81,
@@ -8378,8 +8165,6 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/blusa-regina-variacao-2-37f2b85fa286.png",
           "tamanhos": [
-            "50",
-            "52",
             "54"
           ],
           "codigoFornecedor": null,
@@ -8398,9 +8183,9 @@
       "precoRegular": 170.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -8422,10 +8207,8 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -8445,7 +8228,7 @@
       "precoRegular": 161.31,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
+        "P",
         "G"
       ],
       "cores": null,
@@ -8507,7 +8290,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "48",
         "50",
         "52",
         "54"
@@ -8531,7 +8313,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "50",
-        "52",
         "54"
       ],
       "cores": null,
@@ -8548,7 +8329,6 @@
           "imagem": "assets/imagens/produtos/saia-karol-plus.png",
           "tamanhos": [
             "50",
-            "52",
             "54"
           ],
           "codigoFornecedor": "00507",
@@ -8606,8 +8386,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
         "G"
       ],
       "cores": null,
@@ -8623,8 +8401,6 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-eliz.png",
           "tamanhos": [
-            "P",
-            "M",
             "G"
           ],
           "codigoFornecedor": "01273",
@@ -8657,9 +8433,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -8682,7 +8456,6 @@
         "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -8763,8 +8536,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -8782,8 +8554,7 @@
             "P",
             "M",
             "G",
-            "GG",
-            "EXG"
+            "GG"
           ],
           "codigoFornecedor": "00436",
           "precoRegular": 151.81,
@@ -8796,7 +8567,6 @@
           "tamanhos": [
             "P",
             "M",
-            "G",
             "GG",
             "EXG"
           ],
@@ -8861,7 +8631,6 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -8924,10 +8693,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -9001,9 +8766,7 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "GG"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -9185,6 +8948,8 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "P",
+        "M",
         "G",
         "GG",
         "EXG"
@@ -9207,8 +8972,6 @@
       "precoRegular": 246.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -9302,7 +9065,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -9350,7 +9112,6 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG"
@@ -9451,7 +9212,8 @@
       "tamanhos": [
         "M",
         "G",
-        "GG"
+        "GG",
+        "EXG"
       ],
       "cores": null,
       "novidade": false,
@@ -9475,8 +9237,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -9596,11 +9357,7 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -9623,7 +9380,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -9673,8 +9429,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -9696,9 +9451,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
-        "M",
-        "G"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -9720,7 +9473,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -9739,7 +9491,6 @@
           "imagem": "assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg",
           "tamanhos": [
             "G",
-            "GG",
             "EXG"
           ],
           "codigoFornecedor": null,
@@ -9921,7 +9672,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
         "GG"
       ],
       "cores": null,
@@ -10032,11 +9782,9 @@
       "precoRegular": 455.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -10056,9 +9804,7 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -10079,7 +9825,6 @@
       "precoRegular": 281.01,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG",
@@ -10125,11 +9870,8 @@
       "precoRegular": 180.31,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -10175,9 +9917,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -10198,8 +9938,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
-        "M",
         "G"
       ],
       "cores": null,
@@ -10220,6 +9958,7 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
+        "PP",
         "P",
         "M",
         "G",
@@ -10243,8 +9982,6 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -10268,8 +10005,7 @@
       "tamanhos": [
         "PP",
         "P",
-        "M",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -10310,9 +10046,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "PP",
-        "P",
-        "M",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -10333,8 +10067,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -10356,8 +10089,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -10378,12 +10109,10 @@
       "precoRegular": 360.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -10423,10 +10152,8 @@
       "precoRegular": 412.11,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -10474,8 +10201,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -10495,9 +10221,9 @@
       "precoRegular": 455.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
-        "GG"
+        "GG",
+        "EXG"
       ],
       "cores": null,
       "novidade": false,
@@ -10543,8 +10269,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -10568,8 +10292,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -10591,7 +10314,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -10657,7 +10379,7 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "50"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -10672,7 +10394,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-betania-0bc449a674cb.png",
           "tamanhos": [
-            "50"
+            "G"
           ],
           "codigoFornecedor": null,
           "precoRegular": 189.81,
@@ -10682,7 +10404,11 @@
           "id": "v-9eef069527bd59d1",
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/blusa-betania-2-variacao-2-96b64f08042f.png",
-          "tamanhos": null,
+          "tamanhos": [
+            "G",
+            "50",
+            "52"
+          ],
           "codigoFornecedor": null,
           "precoRegular": 189.81,
           "sourceIdentity": "ocorrencia:h.2503c9b21a5750cb_27:produto:1"
@@ -10722,8 +10448,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "GG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -10836,10 +10561,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": true,
@@ -10863,8 +10585,7 @@
         "P",
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": true,
@@ -10885,7 +10606,6 @@
       "precoRegular": 189.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG",
@@ -10999,7 +10719,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -11025,8 +10744,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
         "EXG"
       ],
       "cores": null,

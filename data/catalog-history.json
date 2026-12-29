@@ -66668,6 +66668,3297 @@
         }
       ],
       "automaticArchivingEnabled": false
+    },
+    {
+      "id": "tamanhos-pelo-site-2026-12-29",
+      "at": "2026-12-29T21:21:43.823Z",
+      "added": [],
+      "archived": [],
+      "consolidated": [],
+      "sizeChanges": [
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Clarissa\",\"assets/imagens/produtos/vestido-clarissa.jpeg\"]",
+          "optionId": "v-e89db5780c26e3e5",
+          "before": null,
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Clarissa\",\"assets/imagens/produtos/vestido-clarissa.jpeg\"]",
+          "optionId": "v-bae4c869ac2b29b3",
+          "before": null,
+          "after": [
+            "PP",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01367",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01416",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Camily\",\"assets/imagens/produtos/vestido-camily.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Stella\",\"assets/imagens/produtos/vestido-stella.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Priscila\",\"assets/imagens/produtos/vestido-priscila.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Grace\",\"assets/imagens/produtos/vestido-grace.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Tamara\",\"assets/imagens/produtos/vestido-tamara.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Janete\",\"assets/imagens/produtos/vestido-janete.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Cecy\",\"assets/imagens/produtos/vestido-cecy.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Malu\",\"assets/imagens/produtos/vestido-malu.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Carla\",\"assets/imagens/produtos/vestido-carla.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M"
+          ],
+          "after": [
+            "PP",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Emília\",\"assets/imagens/produtos/vestido-emilia.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "EXG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "codigo:01404",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Analise\",\"assets/imagens/produtos/vestido-analise.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Jade\",\"assets/imagens/produtos/vestido-jade.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Gislaine\",\"assets/imagens/produtos/vestido-gislaine.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "PP",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Solange\",\"assets/imagens/produtos/vestido-solange.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Jordana\",\"assets/imagens/produtos/vestido-jordana.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Sandra\",\"assets/imagens/produtos/vestido-sandra.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Joana\",\"assets/imagens/produtos/vestido-joana.jpg\"]",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Marion\",\"assets/imagens/produtos/vestido-marion.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Jaqueline\",\"assets/imagens/produtos/vestido-jaqueline.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Alexa\",\"assets/imagens/produtos/vestido-alexa.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Salete\",\"assets/imagens/produtos/vestido-salete.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01057",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Rebeca\",\"assets/imagens/produtos/vestido-rebeca.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01113",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "codigo:01168",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "codigo:01162",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "48",
+            "50"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Pamela\",\"assets/imagens/produtos/vestido-pamela.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:01351",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Vivien\",\"assets/imagens/produtos/vestido-vivien.jpg\"]",
+          "optionId": null,
+          "before": [
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01415",
+          "optionId": null,
+          "before": [
+            "P",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:01425",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "codigo:01350",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01231",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Jussara\",\"assets/imagens/produtos/blusa-jussara.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Helena\",\"assets/imagens/produtos/blusa-helena.png\"]",
+          "optionId": "v-992fc132dd5ad988",
+          "before": [
+            "50",
+            "54"
+          ],
+          "after": [
+            "54"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Helena\",\"assets/imagens/produtos/blusa-helena.png\"]",
+          "optionId": "v-d4bae5211c6c66b4",
+          "before": [
+            "50",
+            "54"
+          ],
+          "after": [
+            "54"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Helena\",\"assets/imagens/produtos/blusa-helena.png\"]",
+          "optionId": "v-6b8e6c12f2caee2d",
+          "before": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "54"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Agatha\",\"assets/imagens/produtos/blusa-agatha.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01101",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Valentina\",\"assets/imagens/produtos/blusa-valentina.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Tânia\",\"assets/imagens/produtos/blusa-tania.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Patrícia\",\"assets/imagens/produtos/blusa-patricia.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Melissa\",\"assets/imagens/produtos/blusa-melissa.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Lenita\",\"assets/imagens/produtos/blusa-lenita.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Lavinia\",\"assets/imagens/produtos/blusa-lavinia.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Fabiola\",\"assets/imagens/produtos/blusa-fabiola.png\"]",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:01362",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Yara\",\"assets/imagens/produtos/blusa-yara.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Valesca\",\"assets/imagens/produtos/blusa-valesca.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Lais\",\"assets/imagens/produtos/blusa-lais.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01294",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Clara\",\"assets/imagens/produtos/blusa-clara.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01047",
+          "optionId": "v-a75cca758332d918",
+          "before": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "50",
+            "52",
+            "54"
+          ]
+        },
+        {
+          "productId": "codigo:01376",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01213",
+          "optionId": null,
+          "before": [
+            "P",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "codigo:01261",
+          "optionId": null,
+          "before": [
+            "M",
+            "G"
+          ],
+          "after": [
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:01297",
+          "optionId": null,
+          "before": [
+            "P",
+            "GG"
+          ],
+          "after": [
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01292",
+          "optionId": null,
+          "before": [
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "codigo:01399",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:00697",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01234",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Bela\",\"assets/imagens/produtos/saia-bela.png\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "GG"
+          ],
+          "after": [
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Melissa\",\"assets/imagens/produtos/saia-melissa.png\"]",
+          "optionId": "v-2285689d21098309",
+          "before": [
+            "PP",
+            "P",
+            "M"
+          ],
+          "after": [
+            "PP",
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Melissa\",\"assets/imagens/produtos/saia-melissa.png\"]",
+          "optionId": "v-e8684ada89b259c1",
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:00840",
+          "optionId": "v-9bbf22f4e8466361",
+          "before": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "48"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Karen\",\"assets/imagens/produtos/saia-karen.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:00483",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01052",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Kelly\",\"assets/imagens/produtos/saia-kelly.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Larissa\",\"assets/imagens/produtos/saia-larissa.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "G"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Ester\",\"assets/imagens/produtos/saia-ester.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Yasmim\",\"assets/imagens/produtos/saia-yasmim.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Nancy\",\"assets/imagens/produtos/saia-nancy.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Cibele\",\"assets/imagens/produtos/saia-cibele.png\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:00696",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01378",
+          "optionId": null,
+          "before": [
+            "GG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01348",
+          "optionId": null,
+          "before": [
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01136",
+          "optionId": null,
+          "before": [
+            "P",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01230",
+          "optionId": null,
+          "before": [
+            "P",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:00137",
+          "optionId": null,
+          "before": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01310",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Talita\",\"assets/imagens/produtos/conjunto-talita.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01409",
+          "optionId": null,
+          "before": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Marina\",\"assets/imagens/produtos/conjunto-marina.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Cecilia\",\"assets/imagens/produtos/conjunto-cecilia.jpg\"]",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Ludmila\",\"assets/imagens/produtos/conjunto-ludmila.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P"
+          ],
+          "after": [
+            "PP"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Dione\",\"assets/imagens/produtos/conjunto-dione.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Lena\",\"assets/imagens/produtos/conjunto-lena.jpg\"]",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Tiffany\",\"assets/imagens/produtos/conjunto-tiffany.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Emma\",\"assets/imagens/produtos/conjunto-emma.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Shirley\",\"assets/imagens/produtos/conjunto-shirley.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Charlotte\",\"assets/imagens/produtos/conjunto-charlotte.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Clara\",\"assets/imagens/produtos/conjunto-clara.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01144",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01267",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Camisas\",\"Camisa Maisa\",\"assets/imagens/produtos/camisa-maisa.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Camisas\",\"Camisa Eugenia\",\"assets/imagens/produtos/camisa-eugenia.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01400",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Camisas\",\"Camisa Relga\",\"assets/imagens/produtos/camisa-relga.png\"]",
+          "optionId": null,
+          "before": [
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Outros\",\"Sobretudo Tamires\",\"assets/imagens/produtos/sobretudo-tamires.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Outros\",\"Sobretudo Michelle\",\"assets/imagens/produtos/sobretudo-michelle.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Rute\",\"assets/imagens/produtos/vestido-rute.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Betania\",\"assets/imagens/produtos/saia-betania.png\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Louise\",\"assets/imagens/produtos/vestido-louise.jpg\"]",
+          "optionId": "v-efb57903426ab333",
+          "before": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Helena\",\"assets/imagens/produtos/vestido-helena.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Outros\",\"Body Tamires\",\"assets/imagens/produtos/body-tamires.png\"]",
+          "optionId": "v-ef26c47ddf7a520c",
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Outros\",\"Body Tamires\",\"assets/imagens/produtos/body-tamires.png\"]",
+          "optionId": "v-29d274292d381721",
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Outros\",\"Body Tamires\",\"assets/imagens/produtos/body-tamires.png\"]",
+          "optionId": "v-cdefc80631cf3868",
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Sonia\",\"assets/imagens/produtos/saia-sonia.png\"]",
+          "optionId": null,
+          "before": [
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Valentina\",\"assets/imagens/produtos/vestido-valentina.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Mayara\",\"assets/imagens/produtos/saia-mayara.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Cintia\",\"assets/imagens/produtos/vestido-cintia.jpg\"]",
+          "optionId": "v-f62cb061ad4385f8",
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Mel\",\"assets/imagens/produtos/vestido-mel.png\"]",
+          "optionId": "v-addb782e9e271fba",
+          "before": [
+            "M",
+            "GG"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Dara\",\"assets/imagens/produtos/vestido-dara.png\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Laisa\",\"assets/imagens/produtos/blusa-laisa.png\"]",
+          "optionId": "v-0dfef738cd0d01a9",
+          "before": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Laisa\",\"assets/imagens/produtos/blusa-laisa.png\"]",
+          "optionId": "v-8b7c10ea6ee03151",
+          "before": [
+            "P",
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Zaila\",\"assets/imagens/produtos/vestido-zaila.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Flor\",\"assets/imagens/produtos/blusa-flor.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Serena\",\"assets/imagens/produtos/saia-serena.png\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Dayane\",\"assets/imagens/produtos/vestido-dayane.jpg\"]",
+          "optionId": "v-80f3c792e945709c",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Nubia\",\"assets/imagens/produtos/blusa-nubia.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Raica\",\"assets/imagens/produtos/vestido-raica.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Camisas\",\"Camisa Dolores\",\"assets/imagens/produtos/camisa-dolores.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Angela\",\"assets/imagens/produtos/saia-angela.png\"]",
+          "optionId": "v-c4698ee2528b1904",
+          "before": [
+            "PP",
+            "P"
+          ],
+          "after": [
+            "PP"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Iris\",\"assets/imagens/produtos/vestido-iris.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Iza\",\"assets/imagens/produtos/vestido-iza.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Zenilda\",\"assets/imagens/produtos/vestido-zenilda.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Janaina\",\"assets/imagens/produtos/blusa-janaina.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Poliana\",\"assets/imagens/produtos/saia-poliana.png\"]",
+          "optionId": "v-4cec67d3634efef9",
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Perola\",\"assets/imagens/produtos/vestido-perola.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Virgínia\",\"assets/imagens/produtos/vestido-virginia.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Rosángela\",\"assets/imagens/produtos/vestido-rosangela.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Lana\",\"assets/imagens/produtos/vestido-lana.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Brenda\",\"assets/imagens/produtos/vestido-brenda.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01420",
+          "optionId": "v-741b26acf7fca958",
+          "before": null,
+          "after": [
+            "50",
+            "52",
+            "54"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Livia\",\"assets/imagens/produtos/vestido-livia.png\"]",
+          "optionId": null,
+          "before": [
+            "P"
+          ],
+          "after": [
+            "PP"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Melissa\",\"assets/imagens/produtos/vestido-melissa.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Adriana\",\"assets/imagens/produtos/vestido-adriana.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Milena\",\"assets/imagens/produtos/vestido-milena.png\"]",
+          "optionId": null,
+          "before": [
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Alika\",\"assets/imagens/produtos/conjunto-alika.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:00982",
+          "optionId": "v-1d9439a4ca7107fa",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:00982",
+          "optionId": "v-599b829245ad178e",
+          "before": [
+            "M"
+          ],
+          "after": [
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Samantha\",\"assets/imagens/produtos/vestido-samantha.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Marina\",\"assets/imagens/produtos/vestido-marina.jpg\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Lucy\",\"assets/imagens/produtos/vestido-lucy.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Ana Clara\",\"assets/imagens/produtos/vestido-ana-clara.jpg\"]",
+          "optionId": "v-cc2caf28114f94a7",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Ana Clara\",\"assets/imagens/produtos/vestido-ana-clara.jpg\"]",
+          "optionId": "v-2084d8a9b844f8f3",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Rose\",\"assets/imagens/produtos/saia-rose.png\"]",
+          "optionId": "v-42f0ecd740d7ce4c",
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Marly\",\"assets/imagens/produtos/saia-marly.png\"]",
+          "optionId": "v-e2f3929eab6f8380",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Marly\",\"assets/imagens/produtos/saia-marly.png\"]",
+          "optionId": "v-de29d2cd09e94e1f",
+          "before": [
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Lúcia\",\"assets/imagens/produtos/saia-lucia.png\"]",
+          "optionId": "v-c2e579a512c57c02",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Lúcia\",\"assets/imagens/produtos/saia-lucia.png\"]",
+          "optionId": "v-0e2f6b95f0e87bad",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Cleo\",\"assets/imagens/produtos/vestido-cleo.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Elen\",\"assets/imagens/produtos/vestido-elen.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Késia\",\"assets/imagens/produtos/vestido-kesia.jpg\"]",
+          "optionId": "v-6b459c566a26142f",
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Vania\",\"assets/imagens/produtos/saia-vania.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Alice\",\"assets/imagens/produtos/blusa-alice.png\"]",
+          "optionId": "v-630536e90c5ff95e",
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Alice\",\"assets/imagens/produtos/blusa-alice.png\"]",
+          "optionId": "v-ebe9ac12c362bfc5",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Alice\",\"assets/imagens/produtos/blusa-alice.png\"]",
+          "optionId": "v-fa17f400b7b67a87",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Outros\",\"Body Leticia\",\"assets/imagens/produtos/body-leticia.png\"]",
+          "optionId": "v-2cc35e441304533e",
+          "before": [
+            "M"
+          ],
+          "after": [
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Júlia\",\"assets/imagens/produtos/saia-julia.jpg\"]",
+          "optionId": "v-2bc48c1b9f0bcc18",
+          "before": [
+            "PP",
+            "P",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Júlia\",\"assets/imagens/produtos/saia-julia.jpg\"]",
+          "optionId": "v-dae28497f9aa76c5",
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Fiorella\",\"assets/imagens/produtos/blusa-fiorella.png\"]",
+          "optionId": "v-32d2ad0221816b11",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Fiorella\",\"assets/imagens/produtos/blusa-fiorella.png\"]",
+          "optionId": "v-c798bef73b235182",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Fiorella\",\"assets/imagens/produtos/blusa-fiorella.png\"]",
+          "optionId": "v-dc17fdf209403812",
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blazers\",\"Blazer Joyce\",\"assets/imagens/produtos/blazer-joyce.png\"]",
+          "optionId": "v-a3ab93e148a22b40",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "50"
+          ],
+          "after": [
+            "M",
+            "50"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blazers\",\"Blazer Joyce\",\"assets/imagens/produtos/blazer-joyce.png\"]",
+          "optionId": "v-406661010b0852b6",
+          "before": [
+            "P",
+            "M",
+            "48",
+            "50"
+          ],
+          "after": [
+            "P",
+            "M",
+            "50"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Sabrina\",\"assets/imagens/produtos/saia-sabrina.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Angela\",\"assets/imagens/produtos/blusa-angela.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Camisas\",\"Camisa Marly\",\"assets/imagens/produtos/camisa-marly.png\"]",
+          "optionId": "v-15bcfc18d049bf17",
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Regina\",\"assets/imagens/produtos/blusa-regina.png\"]",
+          "optionId": "v-4f4ec828faf32767",
+          "before": [
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "54"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Thaís\",\"assets/imagens/produtos/blusa-thais.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Daniela\",\"assets/imagens/produtos/blusa-daniela.png\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:01220",
+          "optionId": null,
+          "before": [
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Bianca\",\"assets/imagens/produtos/blusa-bianca.png\"]",
+          "optionId": null,
+          "before": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "50",
+            "52",
+            "54"
+          ]
+        },
+        {
+          "productId": "codigo:00507",
+          "optionId": "v-83ba307fb1b79b89",
+          "before": [
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "50",
+            "54"
+          ]
+        },
+        {
+          "productId": "codigo:01273",
+          "optionId": "v-6f1e8d2cd652c25a",
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Stela\",\"assets/imagens/produtos/saia-stela.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01260",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:00436",
+          "optionId": "v-10a97d572d82dc92",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:00436",
+          "optionId": "v-11ff430949691a83",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01374",
+          "optionId": null,
+          "before": [
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01346",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01263",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "P"
+          ]
+        },
+        {
+          "productId": "codigo:00957",
+          "optionId": null,
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:01287",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Cleo\",\"assets/imagens/produtos/vestido-cleo-magnific.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Evelin\",\"assets/imagens/produtos/vestido-evelin.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Clarita\",\"assets/imagens/produtos/vestido-clarita.jpg\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Camisas\",\"Camisa Sara\",\"assets/imagens/produtos/camisa-sara.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Yasmim\",\"assets/imagens/produtos/vestido-yasmim-f53f0580eb1f.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Mariah\",\"assets/imagens/produtos/vestido-mariah-ceb9d8a7061d.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Fernanda\",\"assets/imagens/produtos/vestido-fernanda-7fa1badc301a.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Amanda\",\"assets/imagens/produtos/vestido-amanda-e87c9361cfaf.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "PP",
+            "P"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg\"]",
+          "optionId": "v-db205e0816201089",
+          "before": [
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "variante:4128d5b3f9d0d5ed9fb7dfce",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01438",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01423",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "modelo:e5c08cb4b10cdc7ed979ecd3",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:732939218c29b1bf076d3831",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:01340",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "codigo:01426",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "PP",
+            "G"
+          ]
+        },
+        {
+          "productId": "modelo:3f4f8bfb3b4dc0b52816f1a2",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:388e5e5bde03a76f888cb696",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:65ec1fb48cb03de57a9b2f04",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "modelo:78c434321ae273c62941010a",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "M"
+          ]
+        },
+        {
+          "productId": "modelo:5705b44b7785f565e38b8a01",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "modelo:a03e33b7cc3c0c14d4207e42",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:3a3f857a123ed145bef6059e",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "modelo:f9294e58c9ac34bec482edb9",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:e8b4b8000379b68cd882f71e",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "modelo:692bcd3920173f2372ca8a82",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:6930c224b6869e37e5f6600e",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "GG"
+          ]
+        },
+        {
+          "productId": "modelo:c8d32f846659c82217e575fc",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "modelo:16c17dc876b224e11d721494",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:c37d5c51c3f2bf97370456bb",
+          "optionId": "v-e6704b9fd22ca467",
+          "before": [
+            "50"
+          ],
+          "after": [
+            "G"
+          ]
+        },
+        {
+          "productId": "modelo:c37d5c51c3f2bf97370456bb",
+          "optionId": "v-9eef069527bd59d1",
+          "before": null,
+          "after": [
+            "G",
+            "50",
+            "52"
+          ]
+        },
+        {
+          "productId": "codigo:01214",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "modelo:9cf246eceacbde52834076f1",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "modelo:5a80c5e5eebd3ad8f2b78098",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "modelo:25f5b1259a04fa0b1fbeb71a",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:2542e8f9034e54b38bfa1f21",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:46a820b386ca7d9d0f6b521c",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "EXG"
+          ]
+        }
+      ],
+      "automaticArchivingEnabled": false
     }
   ],
   "reviewedFamilyRelations": [
