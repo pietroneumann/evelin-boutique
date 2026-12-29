@@ -64,6 +64,7 @@ test('erros operacionais e diagnóstico de fronteira também passam pela sanitiz
 })
 
 test('falha da guarda grava relatório persistente com os números da decisão',async()=>{
+    await fs.mkdir('verificacao',{recursive:true})
     const directory=await fs.mkdtemp(path.join('verificacao','observabilidade-'))
     const error=new Error('Queda suspeita na quantidade reconhecida; revisão necessária.')
     error.report={...report(),quantityGuard:{baselineExpected:507,authorizedLoss:11,minimumSafe:496,recognized:495,difference:-1,decision:'block',reason:error.message}}
