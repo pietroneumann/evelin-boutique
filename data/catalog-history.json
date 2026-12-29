@@ -66645,6 +66645,29 @@
         }
       ],
       "automaticArchivingEnabled": false
+    },
+    {
+      "id": "pamela-exg-2026-12-29",
+      "at": "2026-12-29T21:06:08.697Z",
+      "added": [],
+      "archived": [],
+      "consolidated": [],
+      "sizeChanges": [
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg\"]",
+          "optionId": "v-db205e0816201089",
+          "before": [
+            "G",
+            "GG"
+          ],
+          "after": [
+            "G",
+            "GG",
+            "EXG"
+          ]
+        }
+      ],
+      "automaticArchivingEnabled": false
     }
   ],
   "reviewedFamilyRelations": [
