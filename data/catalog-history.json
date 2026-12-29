@@ -69959,6 +69959,102 @@
         }
       ],
       "automaticArchivingEnabled": false
+    },
+    {
+      "id": "tamanhos-pelo-catalogo-2026-12-29",
+      "at": "2026-12-29T21:41:44.978Z",
+      "added": [],
+      "archived": [],
+      "consolidated": [],
+      "sizeChanges": [
+        {
+          "productId": "codigo:01155",
+          "optionId": null,
+          "before": [
+            "GG"
+          ],
+          "after": [
+            "48"
+          ]
+        },
+        {
+          "productId": "codigo:00646",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Celene\",\"assets/imagens/produtos/vestido-celene.jpg\"]",
+          "optionId": "v-0778f0090fe81fcb",
+          "before": [
+            "P",
+            "M",
+            "GG"
+          ],
+          "after": [
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Clara\",\"assets/imagens/produtos/vestido-clara-magnific.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg\"]",
+          "optionId": "v-19db217d4f140d51",
+          "before": [
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Dafne\",\"assets/imagens/produtos/conjunto-dafne-231ab4b2a2e7.jpg\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "codigo:00921",
+          "optionId": null,
+          "before": [
+            "P",
+            "G",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "EXG"
+          ]
+        }
+      ],
+      "automaticArchivingEnabled": false
     }
   ],
   "reviewedFamilyRelations": [
