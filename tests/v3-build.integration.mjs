@@ -5,6 +5,8 @@ import {execFileSync} from 'node:child_process'
 import {parse} from 'parse5'
 import {auditV3} from '../scripts/build-v3.mjs'
 import {digest,readSite,storefrontPath} from '../scripts/catalogo/model.mjs'
+import {lerItens} from '../scripts/galeria-medidas/publico.mjs'
+import {exibir} from '../src/shared/exibicao.ts'
 import {photosFor,preparePhotos,photoFiles} from '../scripts/imagens-v3.mjs'
 
 const output=path.resolve(process.argv[2]??'verificacao/v3-release')
@@ -12,9 +14,13 @@ const host='https://evelinboutiquedelivery.com.br'
 const reference=process.argv[3]
 assert(reference===undefined||reference==='--catalogo-atual','Referência de catálogo inválida.')
 const baseline=reference==='--catalogo-atual' ? 'catalogo-atual' : 'f208f94d51961c257244d7a958154218fac92071'
-const original=readSite(reference==='--catalogo-atual'
+const cadastro=readSite(reference==='--catalogo-atual'
     ? await fs.readFile(storefrontPath,'utf8')
     : execFileSync('git',['show',baseline+':script.js'],{encoding:'utf8'}))
+const original=exibir(cadastro,await lerItens(process.cwd()))
+// A capa só troca a foto mostrada: tirando o campo da imagem, tudo é idêntico ao cadastro.
+const semImagem=site=>JSON.parse(JSON.stringify(site,(k,v)=>k==='imagem'?undefined:v))
+assert.deepEqual(semImagem(original),semImagem(cadastro))
 const snapshot=JSON.parse(await fs.readFile(path.join(output,'catalogo-publico.json'),'utf8'))
 for(const key of ['products','archivedProducts','consolidatedProducts'])assert.deepEqual(snapshot[key],original[key])
 const expected=new Set(original.products.map(p=>host+'/produto/'+p.slug+'/'))
@@ -76,7 +82,7 @@ for(const url of listed){
         assert(sections.indexOf('entrega-selecao')<sections.indexOf('catalogo'))
         assert.match(attr(page.all.find(n=>attr(n,'id')==='hero-link'),'href'),/^\/produto\//u)
         const hero=page.all.find(n=>n.tagName==='img'&&attr(n,'class')?.split(/\s+/u).includes('hero-ativa'))
-        assert.match(attr(hero,'src'),/^\/assets\/imagens\/produtos\//u)
+        assert.match(attr(hero,'src'),/^\/assets\/(?:imagens\/produtos|galeria\/capas)\//u)
         assert.match(attr(hero,'srcset'),/^\/fotos-v3\//u)
         assert.equal(attr(hero,'fetchpriority'),'high')
         assert(page.all.some(n=>n.tagName==='script'&&attr(n,'type')==='module'&&attr(n,'src')?.startsWith('/_astro/')))
@@ -131,7 +137,7 @@ await fs.mkdir(path.join(quarantineTest,'_astro'))
 await fs.writeFile(path.join(quarantineTest,'_astro','interno.js'),'// arquivo sem relação com o build')
 await assert.rejects(()=>auditV3(quarantineTest),/Arquivo inesperado: _astro\/interno.js/)
 const newPhoto='assets/imagens/produtos/foto-do-proximo-lote.jpg'
-const originalPhoto=await fs.readFile(original.products.find(p=>p.slug==='vestido-carmita').imagem)
+const originalPhoto=await fs.readFile(cadastro.products.find(p=>p.slug==='vestido-carmita').imagem)
 const computed=[]
 for(let run=0;run<2;run++){
     const fixture=await fs.mkdtemp(path.resolve('verificacao/teste-fotos-v3-'))

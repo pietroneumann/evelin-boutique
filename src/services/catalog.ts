@@ -1,8 +1,10 @@
 import dados from '../../data/storefront.json'
 import type {Product, Storefront} from '../types/catalog'
+import {exibir} from '../shared/exibicao'
+import {items} from './galeria'
 
 // A validação comercial integral roda antes do build no adaptador do importador.
-export const catalog: Storefront = dados
+export const catalog: Storefront = exibir<Storefront>(dados, items)
 export const shopName = 'Evelin Boutique Delivery'
 export const officialSite = 'https://evelinboutiquedelivery.com.br'
 export const productPath = (slug: string) => '/produto/'+slug+'/'

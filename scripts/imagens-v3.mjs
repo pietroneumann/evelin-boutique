@@ -4,10 +4,11 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import {digest} from './catalogo/model.mjs'
 
-const widths = [160, 320, 480, 800, 1200]
+// 672 px é a foto da página de produto num celular comum: mesma nitidez, sem baixar a de 800 px.
+const widths = [160, 320, 480, 672, 800, 1200]
 const encoding = {quality: 83, alphaQuality: 95, effort: 4}
 const profile = digest(JSON.stringify({versions: sharp.versions, widths, encoding, pipeline: 2}))
-const raster = /^assets\/imagens\/[a-z0-9/-]+\.(?:jpeg|jpg|png|webp)$/i
+const raster = /^assets\/(?:imagens|galeria\/capas)\/[a-z0-9/-]+\.(?:jpeg|jpg|png|webp)$/i
 const nameOf = file => path.posix.basename(file, path.posix.extname(file))
 const derivative = (file, photo, width) => `fotos-v3/${photo.hash.slice(0,24)}/${nameOf(file)}-${width}.webp`
 

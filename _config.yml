@@ -13,6 +13,7 @@ exclude:
   - "tests"
   - "scripts"
   - "data"
+  - "assets/galeria"
   - "verificacao"
   - "node_modules"
   - "vendor"

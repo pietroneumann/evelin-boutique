@@ -1,18 +1,13 @@
 ﻿---
 import {priceLabel,primary,productDescription} from '../services/catalog'
 import type {Product} from '../types/catalog'
-import {photoAttributes} from '../services/photos'
-import {productSizes} from '../shared/photos'
+import ProductMedia from './ProductMedia.astro'
 interface Props {product:Product}
 const {product}=Astro.props
 const option=primary(product)
-const image=photoAttributes(option.imagem,productSizes)
 ---
 <article class="v3-detail" aria-labelledby="produto-titulo">
-    <figure class="v3-product-media">
-        <img {...image} alt={product.nome} fetchpriority="high" data-v3-foto />
-        <button type="button" data-v3-ampliar hidden>Ampliar foto <span aria-hidden="true">↗</span></button>
-    </figure>
+    <ProductMedia product={product}/>
     <div class="v3-product-info">
         <p class="premium-kicker">{product.categoria}</p>
         <h1 id="produto-titulo">{product.nome}</h1>
