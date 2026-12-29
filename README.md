@@ -24,9 +24,9 @@ Catálogo de moda feminina para descobrir peças, guardar escolhas e solicitar u
 
 ## Catálogo
 
-**Estado do catálogo:** **442 produtos**, incluindo 11 modelos da Coleção especial Fim de Ano. O candidato histórico Malu foi retirado antes de sua primeira publicação após confirmação de ausência na fonte atual. As inclusões históricas anteriores, 16 retiradas controladas e quatro consolidações por apresentação permanecem preservadas. Imagens, identidades e snapshots históricos são mantidos. A agenda semanal foi preservada; a publicação foi preparada para usar um artefato restrito.
+**Estado do catálogo:** **423 produtos**, incluindo 11 modelos da Coleção especial Fim de Ano. O candidato histórico Malu foi retirado antes de sua primeira publicação após confirmação de ausência na fonte atual. As inclusões históricas anteriores, 35 retiradas controladas e quatro consolidações por apresentação permanecem preservadas. Imagens, identidades e snapshots históricos são mantidos. A agenda semanal foi preservada; a publicação foi preparada para usar um artefato restrito.
 
-- **442 produtos** em **7 categorias**: Vestidos, Blusas, Saias, Conjuntos, Camisas, Blazers e Outros.
+- **423 produtos** em **7 categorias**: Vestidos, Blusas, Saias, Conjuntos, Camisas, Blazers e Outros.
 - Prévia de **6 novidades na home**, com botão **Ver todas as novidades** para abrir o catálogo filtrado. Coleções compactas, com imagem e contagem, ficam logo abaixo dos benefícios.
 - **11 novidades**: somente os produtos da **Coleção especial Fim de Ano**, último lote confirmado. Cada lançamento substitui o anterior na seleção Novo; produtos antigos continuam no catálogo.
 - **Variações em 52 modelos**, com 123 opções: miniaturas, foto, grade e preço próprios no detalhe. Versões técnicas conservam suas descrições de tecido/modelagem. Denominações não confirmadas usam rótulos neutros como **Variação 1**. Fotos adicionais e modelos homônimos de construção diferente não viram cores automaticamente. Peças distintas podem reutilizar uma fotografia compartilhada confirmada, mantendo identidade e descrição próprias.
@@ -39,7 +39,7 @@ Catálogo de moda feminina para descobrir peças, guardar escolhas e solicitar u
 
 ## Preços
 
-- **352 produtos** com preço regular confirmado na opção principal; **90 produtos** permanecem com **Consultar preço**, sem valores fictícios. As variações da Julieta e da Samara têm preço confirmado na fonte atual; seus campos históricos principais foram preservados.
+- **351 produtos** com preço regular confirmado na opção principal; **72 produtos** permanecem com **Consultar preço**, sem valores fictícios. As variações da Julieta e da Samara têm preço confirmado na fonte atual; seus campos históricos principais foram preservados.
 - **Black Friday encerrada: nenhuma oferta ativa.** Os preços regulares já aprovados são os valores vigentes, sem desconto, preço riscado ou badge da campanha. O filtro da campanha permanece oculto e desabilitado.
 - O suporte técnico a campanhas é preservado, mas o histórico registra `campaigns.blackFriday.active: false`. A rotação dos lotes de novidades não reativa descontos; o atualizador automático não pode alterar essa configuração.
 - A sacola e as mensagens do WhatsApp usam os preços regulares. Peças sem preço confirmado ficam identificadas separadamente e não entram no subtotal das peças com preço conhecido.
@@ -59,9 +59,9 @@ Catálogo de moda feminina para descobrir peças, guardar escolhas e solicitar u
 
 Os dados dos produtos ficam no JavaScript. Informações desconhecidas são representadas por `null`; referências internas não são exibidas nos cards. Os identificadores dos produtos anteriores foram preservados para manter favoritos, sacola e recentes já salvos.
 
-**Todos os 442 produtos públicos podem ser comprados**, com tamanho quando conhecido, quantidade na sacola e pedido individual ou coletivo pelo WhatsApp. Todos possuem `disponivel: true`; esse campo fica reservado à permissão de compra, separada da entrega. Não há fluxo de reposição ou aviso de retorno nesta versão.
+**Todos os 423 produtos públicos podem ser comprados**, com tamanho quando conhecido, quantidade na sacola e pedido individual ou coletivo pelo WhatsApp. Todos possuem `disponivel: true`; esse campo fica reservado à permissão de compra, separada da entrega. Não há fluxo de reposição ou aviso de retorno nesta versão.
 
-O campo independente `entregaRapida` define somente o benefício de entrega: **15 produtos** confirmados possuem `entregaRapida: true` e exibem o selo **ENTREGA RÁPIDA**; os **427 demais** possuem `entregaRapida: false`, continuam normalmente compráveis e não recebem selo de estado. Os filtros **Entrega rápida** e **Outros produtos** usam esse campo e contagens dinâmicas. Entrega rápida não altera preços nem novidades. Imagens continuam coloridas e itens salvos anteriormente na sacola são preservados, sem limpeza do localStorage. A confirmação do pedido e das condições de entrega acontece pelo atendimento; a página não representa estoque automático.
+O campo independente `entregaRapida` define somente o benefício de entrega: **15 produtos** confirmados possuem `entregaRapida: true` e exibem o selo **ENTREGA RÁPIDA**; os **408 demais** possuem `entregaRapida: false`, continuam normalmente compráveis e não recebem selo de estado. Os filtros **Entrega rápida** e **Outros produtos** usam esse campo e contagens dinâmicas. Entrega rápida não altera preços nem novidades. Imagens continuam coloridas e itens salvos anteriormente na sacola são preservados, sem limpeza do localStorage. A confirmação do pedido e das condições de entrega acontece pelo atendimento; a página não representa estoque automático.
 
 A seção **Como comprar** orienta o uso do catálogo, da sacola e do WhatsApp. O Instagram oficial é **[@evelinboutiquedelivery](https://www.instagram.com/evelinboutiquedelivery/)**, também acessível no cabeçalho, no contato e no rodapé.
 
@@ -104,11 +104,11 @@ Para pausar as execuções automáticas e manuais, abra o menu do workflow no Gi
 
 ### Reconciliação do catálogo
 
-A reconciliação compara o catálogo inteiro com os produtos públicos e o histórico para separar produtos presentes, ausentes, faltantes, ambíguos e restauráveis. **O workflow preserva a agenda semanal e executa os módulos de reconciliação antes da publicação restrita. Arquivamento automático permanece desabilitado.** As 16 retiradas controladas anteriores continuam preservadas e não habilitam retiradas futuras por suposição. Cores consolidadas preservam snapshots e links próprios no histórico, sem serem tratadas como ausências da fonte.
+A reconciliação compara o catálogo inteiro com os produtos públicos e o histórico para separar produtos presentes, ausentes, faltantes, ambíguos e restauráveis. **O workflow preserva a agenda semanal e executa os módulos de reconciliação antes da publicação restrita. Arquivamento automático permanece desabilitado.** As 35 retiradas controladas anteriores continuam preservadas e não habilitam retiradas futuras por suposição. Cores consolidadas preservam snapshots e links próprios no histórico, sem serem tratadas como ausências da fonte.
 
 **Arquivamento automático desabilitado:** `reconciliation.automaticArchivingEnabled: false`. O registro periódico de observações também permanece desativado (`persistObservations: false`). O executor usa opções desabilitadas por padrão; o publicador exige autorização já existente no histórico anterior. Esses recursos permanecem desativados na execução do workflow.
 
-O mapa persistente `sourceIdentities`, em `data/catalog-history.json`, cobre os 442 IDs e preserva as identidades arquivadas e consolidadas separadamente. Guarda referências, nomes conhecidos, descrições, grades, imagens-fonte, proveniência e memória temporal; não contém custos, URLs temporárias, cookies ou tokens. A correspondência global permite no máximo um dono para cada grupo da fonte. Fotografias compartilhadas entre peças de tipos diferentes permanecem separadas. Empates, conflitos e variantes não confirmadas ficam para revisão.
+O mapa persistente `sourceIdentities`, em `data/catalog-history.json`, cobre os 423 IDs e preserva as identidades arquivadas e consolidadas separadamente. Guarda referências, nomes conhecidos, descrições, grades, imagens-fonte, proveniência e memória temporal; não contém custos, URLs temporárias, cookies ou tokens. A correspondência global permite no máximo um dono para cada grupo da fonte. Fotografias compartilhadas entre peças de tipos diferentes permanecem separadas. Empates, conflitos e variantes não confirmadas ficam para revisão.
 
 Uma fotografia pode ter bytes diferentes por metadados ou codificação. Além do SHA do arquivo, o comparador verifica o SHA de **todos os pixels RGB decodificados e das dimensões**, combinado com tipo, nome, metadados e histórico. Miniaturas e similaridade visual são apenas diagnósticos; não se amplia um limiar para forçar correspondências. Uma troca real de fotografia exige confirmação por referência e metadados suficientes. O Vestido Fernanda permanece pendente por diferença de acabamento; sua imagem não foi substituída.
 
