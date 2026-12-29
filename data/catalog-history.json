@@ -66393,6 +66393,258 @@
         }
       ],
       "automaticArchivingEnabled": false
+    },
+    {
+      "id": "tamanhos-ausentes-2026-12-29",
+      "at": "2026-12-29T20:50:58.984Z",
+      "added": [],
+      "archived": [],
+      "consolidated": [],
+      "sizeChanges": [
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Cecy\",\"assets/imagens/produtos/vestido-cecy.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Helena\",\"assets/imagens/produtos/blusa-helena.png\"]",
+          "optionId": "v-992fc132dd5ad988",
+          "before": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "50",
+            "54"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Helena\",\"assets/imagens/produtos/blusa-helena.png\"]",
+          "optionId": "v-d4bae5211c6c66b4",
+          "before": [
+            "48",
+            "50",
+            "52",
+            "54"
+          ],
+          "after": [
+            "50",
+            "54"
+          ]
+        },
+        {
+          "productId": "codigo:01409",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Betania\",\"assets/imagens/produtos/blusa-betania.png\"]",
+          "optionId": "v-b105419f3c90b3ba",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Louise\",\"assets/imagens/produtos/vestido-louise.jpg\"]",
+          "optionId": "v-efb57903426ab333",
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Mayara\",\"assets/imagens/produtos/saia-mayara.png\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Blusas\",\"Blusa Flor\",\"assets/imagens/produtos/blusa-flor.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Iza\",\"assets/imagens/produtos/vestido-iza.jpg\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Brenda\",\"assets/imagens/produtos/vestido-brenda.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "M",
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "codigo:00982",
+          "optionId": "v-599b829245ad178e",
+          "before": [
+            "P",
+            "M"
+          ],
+          "after": [
+            "M"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Marina\",\"assets/imagens/produtos/vestido-marina.jpg\"]",
+          "optionId": null,
+          "before": [
+            "M",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "M",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Vestidos\",\"Vestido Amanda\",\"assets/imagens/produtos/vestido-amanda-e87c9361cfaf.jpg\"]",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "G"
+          ]
+        },
+        {
+          "productId": "produto:[\"Conjuntos\",\"Conjunto Pamela\",\"assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg\"]",
+          "optionId": "v-db205e0816201089",
+          "before": [
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "G",
+            "GG"
+          ]
+        },
+        {
+          "productId": "produto:[\"Saias\",\"Saia Rafaela\",\"assets/imagens/produtos/saia-rafaela-65c7afbfd293.png\"]",
+          "optionId": null,
+          "before": [
+            "P",
+            "M",
+            "G",
+            "GG",
+            "EXG"
+          ],
+          "after": [
+            "P",
+            "G",
+            "GG",
+            "EXG"
+          ]
+        },
+        {
+          "productId": "modelo:78c434321ae273c62941010a",
+          "optionId": null,
+          "before": [
+            "PP",
+            "P",
+            "M",
+            "G",
+            "GG"
+          ],
+          "after": [
+            "PP",
+            "P",
+            "M",
+            "GG"
+          ]
+        }
+      ],
+      "automaticArchivingEnabled": false
     }
   ],
   "reviewedFamilyRelations": [

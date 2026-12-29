@@ -458,9 +458,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG",
-        "EXG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -1968,9 +1966,7 @@
       "precoRegular": 189.98,
       "precoBlackFriday": null,
       "tamanhos": [
-        "48",
         "50",
-        "52",
         "54"
       ],
       "cores": null,
@@ -1985,9 +1981,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/blusa-helena.png",
           "tamanhos": [
-            "48",
             "50",
-            "52",
             "54"
           ],
           "codigoFornecedor": null,
@@ -1999,9 +1993,7 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/blusa-helena-variacao-2-714a1c48ab81.png",
           "tamanhos": [
-            "48",
             "50",
-            "52",
             "54"
           ],
           "codigoFornecedor": null,
@@ -4229,7 +4221,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -5224,9 +5215,7 @@
           "tamanhos": [
             "P",
             "M",
-            "G",
-            "GG",
-            "EXG"
+            "G"
           ],
           "codigoFornecedor": null,
           "precoRegular": 151.81,
@@ -5270,7 +5259,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -5289,7 +5277,6 @@
           "tamanhos": [
             "P",
             "M",
-            "G",
             "GG",
             "EXG"
           ],
@@ -5528,8 +5515,7 @@
       "tamanhos": [
         "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -5841,10 +5827,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -6226,7 +6209,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG"
       ],
@@ -6507,7 +6489,6 @@
       "precoRegular": 341.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
         "M",
         "G",
         "GG"
@@ -6961,7 +6942,6 @@
           "nome": "Variação 6",
           "imagem": "assets/imagens/produtos/t-shirt-personalizada-variacao-6-f5f1b1b97059.png",
           "tamanhos": [
-            "P",
             "M"
           ],
           "codigoFornecedor": "00982",
@@ -7070,7 +7050,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "M",
-        "GG",
         "EXG"
       ],
       "cores": null,
@@ -9719,8 +9698,7 @@
         "PP",
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -9741,11 +9719,8 @@
       "precoRegular": 455.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
         "G",
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -9762,7 +9737,6 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg",
           "tamanhos": [
-            "M",
             "G",
             "GG"
           ],
@@ -9872,7 +9846,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -10337,7 +10310,6 @@
         "PP",
         "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
