@@ -1989,10 +1989,10 @@
       }
     ],
     "validation": {
-      "recognizedProducts": 507,
+      "recognizedProducts": 494,
       "productsWithoutImages": 0,
       "structuralFormat": "google-sites-tyJCtd-v1",
-      "observedAt": "2026-11-28T01:08:08.641Z"
+      "observedAt": "2026-12-29T19:32:02.326Z"
     },
     "frontier": {
       "schemaVersion": 1,
