@@ -143,9 +143,11 @@ test('omissões históricas não criam lançamento, campanha ou entrega rápida'
 })
 
 test('grade ausente de uma cor não é emprestada da outra opção do mesmo modelo',()=>{
- const c=runtime(),p=site.products.find(p=>p.slug==='blusa-betania-2')
+ const data=structuredClone(site.products),p=data.find(p=>p.slug==='blusa-betania-2')
  assert.ok(p&&p.variacoes.length===2)
- assert.deepEqual(p.variacoes[0].tamanhos,['50']);assert.equal(p.variacoes[1].tamanhos,null)
+ // Grade sintética: a regra precisa valer mesmo quando nenhuma peça real está sem grade.
+ p.tamanhos=['50'];p.variacoes[0].tamanhos=['50'];p.variacoes[1].tamanhos=null
+ const c=runtime(data)
  const view=c.produtoDaVariacao(p,p.variacoes[1].id)
  assert.equal(c.tamanhoValido(view,'50'),false)
  assert.equal(c.validarSacola([item(p,p.variacoes[1],'50')])[0].tamanho,null)

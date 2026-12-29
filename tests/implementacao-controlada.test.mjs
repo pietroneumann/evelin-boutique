@@ -39,7 +39,7 @@ test('Luiza mantém composição, modelagem e grade próprias por versão técni
     assert.equal(premium.length,2);assert.ok(visco.length>=2)
     for(const v of premium){const shown=c.produtoDaVariacao(p,v.id);assert.match(shown.descricao,/Malha Premium/iu);assert.ok(!/Haglan|Viscolycra/iu.test(shown.descricao))}
     for(const v of visco){const shown=c.produtoDaVariacao(p,v.id);assert.match(shown.descricao,/Viscolycra/iu);assert.match(shown.descricao,/Haglan/iu)}
-    assert.equal(p.variacoes[0].tamanhos,null,'Grade ambígua da opção principal não é completada pelo cadastro legado.')
+    assert.deepEqual(p.variacoes[0].tamanhos,['50','52','54'],'A grade da opção principal vem da página própria dela, não do cadastro legado.')
     assert.ok(p.variacoes.every(v=>v.codigoFornecedor==='01420'&&v.entregaRapida===false))
 })
 
@@ -50,8 +50,8 @@ test('Melissa, Lúcia, Kátia e Marê têm opções próprias sem inventar denom
         assert.ok(p.variacoes.every(v=>/^Variação \d+/.test(v.nome)))
         validateProductVariations(p)
     }
-    assert.deepEqual(find('saia-melissa').variacoes[0].tamanhos,['PP','P','M'])
-    assert.deepEqual(find('saia-melissa').variacoes[1].tamanhos,['PP','P','M','G'])
+    assert.deepEqual(find('saia-melissa').variacoes[0].tamanhos,['PP','P'])
+    assert.deepEqual(find('saia-melissa').variacoes[1].tamanhos,['PP','P','G'])
 })
 
 test('Marly e Karol não ganham código legado ou equivalência técnica por transitividade',()=>{
