@@ -3309,7 +3309,7 @@
       "precoRegular": 227.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "GG"
+        "48"
       ],
       "cores": null,
       "novidade": false,
@@ -8652,7 +8652,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "EXG"
       ],
       "cores": null,
@@ -9044,8 +9043,6 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/vestido-celene-variacao-2-fb57a1756012.jpg",
           "tamanhos": [
-            "P",
-            "M",
             "GG"
           ],
           "codigoFornecedor": null,
@@ -9161,9 +9158,6 @@
       "precoRegular": 398.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "PP",
-        "P",
-        "M",
         "EXG"
       ],
       "cores": null,
@@ -9502,8 +9496,6 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/conjunto-pamela-fe5a78811989.jpg",
           "tamanhos": [
-            "M",
-            "GG",
             "EXG"
           ],
           "codigoFornecedor": null,
@@ -9575,7 +9567,6 @@
       "precoRegular": 303.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
         "GG",
         "EXG"
       ],
@@ -10469,7 +10460,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "G",
         "EXG"
       ],
       "cores": null,
