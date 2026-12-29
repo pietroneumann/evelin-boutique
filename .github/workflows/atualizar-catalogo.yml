@@ -90,7 +90,8 @@ jobs:
 
       - name: Criar commit validado e enviar para o job de publicação restrita
         if: false
-        run: echo 'Publicacao automatica desativada: modo revisao_manual.'
+        run: |
+          echo 'Publicacao automatica desativada: modo revisao_manual.'
 
       - name: Registrar falha sem publicar dados parciais
         if: failure()
