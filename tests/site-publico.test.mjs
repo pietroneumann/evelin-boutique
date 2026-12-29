@@ -20,9 +20,10 @@ test('textos públicos rejeitam custo, fixtures e caminhos locais inclusive em c
 test('arquivos internos, fontes auxiliares e originais nunca são assets públicos válidos',()=>{
  for(const file of ['tests/fonte.test.mjs','fixtures/custo.json','verificacao/resumo.html','data/catalog-history.json','scripts/auditoria.mjs','assets/imagens/foto-original.jpg','debug.log'])assert.throws(()=>auditPublicText(file,''))
 })
-test('artefato final usa só arquivos permitidos e detecta inclusões internas posteriores',async()=>{
+test('artefato final usa só arquivos permitidos e detecta inclusões internas posteriores',async t=>{
  await fs.mkdir('verificacao/testes-site-publico',{recursive:true})
  const temporary=await fs.mkdtemp('verificacao/testes-site-publico/teste-'),directory=path.join(temporary,'publico')
+ t.after(()=>fs.rm(temporary,{recursive:true,force:true,maxRetries:3,retryDelay:300}))
  const result=await buildPublicSite(root,directory)
  assert.equal(result.files,(await publicFiles(root)).length)
  assert.deepEqual(result.manifest.map(f=>f.file),await publicFiles(root))
