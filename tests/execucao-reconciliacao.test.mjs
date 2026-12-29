@@ -229,6 +229,17 @@ test('sem mudança material não regrava catálogo, histórico ou imagens',async
     assert.deepEqual(await filesSnapshot(f.root),before)
 })
 
+test('tamanho que mudou na fonte aparece no relatório sem gravar nada no dry-run',async()=>{
+    const f=await fixture(),alvo=f.products.at(-1),registro=f.history.products.at(-1)
+    alvo.tamanhos=['P','M','G']
+    registro.evidence.occurrences=[{sourceKey:registro.evidence.sourceKeys[0],imageSha256:registro.evidence.imageSha256,role:'primary'}]
+    await fs.writeFile(path.join(f.root,'script.js'),'let produtos = '+JSON.stringify(f.products,null,2)+'\nlet produtosArquivados = []\nconst WHATSAPP_NUMBER = \'5511927322981\'\n')
+    await fs.writeFile(path.join(f.root,'data/catalog-history.json'),JSON.stringify(f.history,null,2)+'\n')
+    const before=await filesSnapshot(f.root),report=await executeUpdate({root:f.root,...sourceTransport(f,f.all),now,dryRun:true})
+    assert.deepEqual(report.alteracoesTamanho,[{id:alvo.identityKey,nome:alvo.nome,slug:alvo.slug,opcao:null,tamanhosLoja:['P','M','G'],tamanhosFonte:['P','M'],saem:['G'],entram:[]}])
+    assert.deepEqual(await filesSnapshot(f.root),before)
+})
+
 test('execução padrão não arquiva mesmo com ausência confirmada e opção histórica permissiva',async()=>{
     const f=await fixture(),transport=sourceTransport(f,f.all.slice(0,3)),before=await filesSnapshot(f.root)
     const report=await executeUpdate({root:f.root,...transport,now})

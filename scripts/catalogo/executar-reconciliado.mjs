@@ -78,7 +78,12 @@ export async function executeReconciledUpdate({root,dryRun=false,fetchImpl=fetch
         await validateImageFiles(root,transition.products,transition.history,result.pending)
         const changed=gradePlan.changes.length>0||result.additions.length>0||transition.changed||Boolean(observationChanged)
         const quarantine=reconciliation.safety.quarantine
-        const report={...baseReport(),...counts,changed,status:reconciliation.safety.status,criticalAmbiguities:quarantine.criticalAmbiguities,quarantinedGroups:quarantine.quarantinedGroups,destructiveOperationsAllowed:reconciliation.safety.destructiveOperationsAllowed,
+        const alteracoesTamanho=gradePlan.changes.map(change=>{
+            const product=transition.products.find(p=>productId(p,transition.products)===change.productId), before=change.before||[]
+            return {id:change.productId,nome:product.nome,slug:product.slug,opcao:product.variacoes?.find(v=>v.id===change.optionId)?.nome??null,
+                tamanhosLoja:before,tamanhosFonte:change.after,saem:before.filter(size=>!change.after.includes(size)),entram:change.after.filter(size=>!before.includes(size))}
+        })
+        const report={...baseReport(),...counts,changed,alteracoesTamanho,status:reconciliation.safety.status,criticalAmbiguities:quarantine.criticalAmbiguities,quarantinedGroups:quarantine.quarantinedGroups,destructiveOperationsAllowed:reconciliation.safety.destructiveOperationsAllowed,
             quarentena:quarantine,novos:result.additions.length,novosLotes:result.batch?1:0,
             variantesNovas:result.additions.filter(addition=>addition.product.variantGroup).length,reutilizados:result.knownCount,
             restaurados:transition.restored.length,arquivados:transition.archived.length,
