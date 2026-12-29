@@ -259,7 +259,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG"
       ],
       "cores": null,
@@ -2251,7 +2250,6 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -5011,9 +5009,7 @@
       "precoRegular": 436.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G"
+        "P"
       ],
       "cores": null,
       "novidade": false,
@@ -5027,8 +5023,7 @@
           "nome": "Variação 1",
           "imagem": "assets/imagens/produtos/chemise-beth.jpg",
           "tamanhos": [
-            "P",
-            "M"
+            "P"
           ],
           "codigoFornecedor": null,
           "precoRegular": 436.81,
@@ -5555,8 +5550,7 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
-        "G"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -6778,8 +6772,7 @@
       "precoRegular": 417.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "GG",
-        "EXG"
+        "GG"
       ],
       "cores": null,
       "novidade": false,
@@ -6888,8 +6881,7 @@
       "tamanhos": [
         "P",
         "M",
-        "G",
-        "GG"
+        "G"
       ],
       "cores": null,
       "novidade": false,
@@ -6906,8 +6898,7 @@
           "tamanhos": [
             "P",
             "M",
-            "G",
-            "GG"
+            "G"
           ],
           "codigoFornecedor": "00982",
           "precoRegular": 94.81,
@@ -6918,7 +6909,6 @@
           "nome": "Variação 2",
           "imagem": "assets/imagens/produtos/t-shirt-personalizada-variacao-2-f7f75ab41907.png",
           "tamanhos": [
-            "P",
             "M"
           ],
           "codigoFornecedor": "00982",
@@ -8847,7 +8837,6 @@
       "precoRegular": 151.81,
       "precoBlackFriday": null,
       "tamanhos": [
-        "48",
         "50",
         "52",
         "54"
@@ -9807,7 +9796,6 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "P",
-        "M",
         "G",
         "GG",
         "EXG"
@@ -9828,7 +9816,6 @@
           "imagem": "assets/imagens/produtos/conjunto-mikaelly-6c6fd8ab173b.jpg",
           "tamanhos": [
             "P",
-            "M",
             "G",
             "GG",
             "EXG"

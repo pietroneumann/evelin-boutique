@@ -144,6 +144,17 @@ test('relatorio manual cobre sem alteracoes, novos, ausentes, preco e duplicidad
     assert.equal(output.alteracoesPreco.length,1);assert.equal(output.possiveisDuplicidades.length,1);assert.ok(output.produtos.some(row=>row.situacao==='novo_na_fonte'))
 })
 
+test('relatorio manual lista tamanhos, mostra a baseline e nao chama de zero o que nao verificou',async()=>{
+    const parent=path.resolve('verificacao/testes-relatorio-manual');await fs.mkdir(parent,{recursive:true});const projectRoot=await fs.mkdtemp(path.join(parent,'caso-'))
+    const ler=async extra=>{const result=await writeReconciliationArtifacts(manualInput(extra),{projectRoot,env:{CATALOG_REPORT_DIR:'verificacao/relatorios'}});return fs.readFile(path.join(projectRoot,result.manualMarkdown),'utf8')}
+    try {
+        const cheio=await ler({quantityGuard:{baselineExpected:494,minimumSafe:483},alteracoesTamanho:[{id:'p1',nome:'Vestido Atual',opcao:'Variação 1',tamanhosLoja:['P','M'],tamanhosFonte:['P'],saem:['M'],entram:[]}]})
+        assert.match(cheio,/Alteracoes de tamanho: 1/u);assert.match(cheio,/\| Vestido Atual \| Variação 1 \| P, M \| P \| M \|  \|/u);assert.match(cheio,/Baseline usada: 494 .*483/u)
+        const vazio=await ler({alteracoesTamanho:[]});assert.match(vazio,/Alteracoes de tamanho: 0/u);assert.match(vazio,/Alteracoes de preco: nao verificado/u);assert.match(vazio,/Alteracoes de imagem: nao verificado/u)
+        assert.match(await ler({}),/Alteracoes de tamanho: nao verificado/u);assert.doesNotMatch(cheio+vazio,/object Object/u)
+    } finally {await fs.rm(projectRoot,{recursive:true,force:true})}
+})
+
 test('relatorio manual bloqueia quantidade baixa e falha de coleta',()=>{
     const errorReport=manualInput({quantityGuard:{baselineExpected:507,authorizedLoss:11,minimumSafe:496,recognized:495,difference:-1,decision:'block'},fonteProblemas:[{code:'FETCH_FAILED'}]})
     const output=buildManualReviewReport(errorReport)
