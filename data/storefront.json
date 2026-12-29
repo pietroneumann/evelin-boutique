@@ -9720,7 +9720,8 @@
       "precoBlackFriday": null,
       "tamanhos": [
         "G",
-        "GG"
+        "GG",
+        "EXG"
       ],
       "cores": null,
       "novidade": false,
@@ -9738,7 +9739,8 @@
           "imagem": "assets/imagens/produtos/conjunto-pamela-fb0960f67f63.jpg",
           "tamanhos": [
             "G",
-            "GG"
+            "GG",
+            "EXG"
           ],
           "codigoFornecedor": null,
           "precoRegular": 455.81,
