@@ -560,25 +560,6 @@
     },
     {
       "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Vestido Jennifer",
-      "codigoFornecedor": null,
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-jennifer.jpg",
-      "identityKey": "produto:[\"Vestidos\",\"Vestido Jennifer\",\"assets/imagens/produtos/vestido-jennifer.jpg\"]",
-      "slug": "vestido-jennifer",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
       "entregaRapida": true,
       "nome": "Vestido Carolina",
       "codigoFornecedor": null,
@@ -801,25 +782,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Vestido Úrsula",
-      "codigoFornecedor": null,
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "50"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-ursula.jpg",
-      "identityKey": "produto:[\"Vestidos\",\"Vestido Úrsula\",\"assets/imagens/produtos/vestido-ursula.jpg\"]",
-      "slug": "vestido-ursula",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Vestido Maitê",
       "codigoFornecedor": "01049",
       "categoria": "Vestidos",
@@ -1023,26 +985,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Vestido Zuleica",
-      "codigoFornecedor": null,
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-zuleica.jpg",
-      "identityKey": "produto:[\"Vestidos\",\"Vestido Zuleica\",\"assets/imagens/produtos/vestido-zuleica.jpg\"]",
-      "slug": "vestido-zuleica",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Vestido Olga",
       "codigoFornecedor": null,
       "categoria": "Vestidos",
@@ -1097,26 +1039,6 @@
       "imagem": "assets/imagens/produtos/vestido-adele.jpg",
       "identityKey": "produto:[\"Vestidos\",\"Vestido Adele\",\"assets/imagens/produtos/vestido-adele.jpg\"]",
       "slug": "vestido-adele",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Vestido Leonora",
-      "codigoFornecedor": null,
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "G",
-        "EXG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-leonora.jpg",
-      "identityKey": "produto:[\"Vestidos\",\"Vestido Leonora\",\"assets/imagens/produtos/vestido-leonora.jpg\"]",
-      "slug": "vestido-leonora",
       "blackFriday": false
     },
     {
@@ -1415,26 +1337,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Vestido Gisele",
-      "codigoFornecedor": null,
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "M",
-        "G"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-gisele.jpg",
-      "identityKey": "produto:[\"Vestidos\",\"Vestido Gisele\",\"assets/imagens/produtos/vestido-gisele.jpg\"]",
-      "slug": "vestido-gisele",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Vestido Aurora",
       "codigoFornecedor": null,
       "categoria": "Vestidos",
@@ -1637,29 +1539,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Vestido Isaura",
-      "codigoFornecedor": "01257",
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG",
-        "EXG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-isaura.jpg",
-      "identityKey": "codigo:01257",
-      "slug": "vestido-isaura",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Vestido Simône",
       "codigoFornecedor": "01350",
       "categoria": "Vestidos",
@@ -1745,26 +1624,6 @@
       "imagem": "assets/imagens/produtos/vestido-suzana.jpg",
       "identityKey": "codigo:01361",
       "slug": "vestido-suzana",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Vestido Mayumi",
-      "codigoFornecedor": "01365",
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P",
-        "G"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-mayumi.jpg",
-      "identityKey": "codigo:01365",
-      "slug": "vestido-mayumi",
       "blackFriday": false
     },
     {
@@ -1904,25 +1763,6 @@
       "imagem": "assets/imagens/produtos/vestido-elizabeth.jpg",
       "identityKey": "codigo:01231",
       "slug": "vestido-elizabeth",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Vestido Silmara",
-      "codigoFornecedor": "00187",
-      "categoria": "Vestidos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "EXG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/vestido-silmara.jpg",
-      "identityKey": "codigo:00187",
-      "slug": "vestido-silmara",
       "blackFriday": false
     },
     {
@@ -3048,47 +2888,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Blusa Thalita",
-      "codigoFornecedor": "00729",
-      "categoria": "Blusas",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P",
-        "M",
-        "GG",
-        "EXG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/blusa-thalita.png",
-      "identityKey": "codigo:00729",
-      "slug": "blusa-thalita",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Blusa Rafaela",
-      "codigoFornecedor": "00994",
-      "categoria": "Blusas",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/blusa-rafaela.png",
-      "identityKey": "codigo:00994",
-      "slug": "blusa-rafaela",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Blusa Daniele",
       "codigoFornecedor": "00913",
       "categoria": "Blusas",
@@ -3122,26 +2921,6 @@
       "imagem": "assets/imagens/produtos/blusa-jasmim.png",
       "identityKey": "codigo:00909",
       "slug": "blusa-jasmim",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Blusa Camily",
-      "codigoFornecedor": "00866",
-      "categoria": "Blusas",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/blusa-camily.png",
-      "identityKey": "codigo:00866",
-      "slug": "blusa-camily",
       "blackFriday": false
     },
     {
@@ -3225,45 +3004,6 @@
       "imagem": "assets/imagens/produtos/blusa-isa.jpg",
       "identityKey": "codigo:01118",
       "slug": "blusa-isa",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Blusa Otília",
-      "codigoFornecedor": "00046",
-      "categoria": "Blusas",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "GG",
-        "EXG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/blusa-otilia.jpg",
-      "identityKey": "codigo:00046",
-      "slug": "blusa-otilia",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Blusa Nayane",
-      "codigoFornecedor": "00388",
-      "categoria": "Blusas",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/blusa-nayane.jpg",
-      "identityKey": "codigo:00388",
-      "slug": "blusa-nayane",
       "blackFriday": false
     },
     {
@@ -4100,28 +3840,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Saia Eliete",
-      "codigoFornecedor": null,
-      "categoria": "Saias",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "P",
-        "M",
-        "G",
-        "GG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/saia-eliete.png",
-      "identityKey": "produto:[\"Saias\",\"Saia Eliete\",\"assets/imagens/produtos/saia-eliete.png\"]",
-      "slug": "saia-eliete",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Saia Camila",
       "codigoFornecedor": null,
       "categoria": "Saias",
@@ -4261,25 +3979,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Saia Celeste",
-      "codigoFornecedor": "01339",
-      "categoria": "Saias",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "G"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/saia-celeste.png",
-      "identityKey": "codigo:01339",
-      "slug": "saia-celeste",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Saia Breda",
       "codigoFornecedor": "01136",
       "categoria": "Saias",
@@ -4329,9 +4028,6 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "P",
-        "M",
-        "G",
         "GG",
         "EXG"
       ],
@@ -4372,9 +4068,7 @@
       "precoRegular": null,
       "precoBlackFriday": null,
       "tamanhos": [
-        "M",
-        "G",
-        "EXG"
+        "M"
       ],
       "cores": null,
       "novidade": false,
@@ -5104,25 +4798,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Conjunto Evilyn",
-      "codigoFornecedor": null,
-      "categoria": "Conjuntos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "GG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/conjunto-evilyn.jpg",
-      "identityKey": "produto:[\"Conjuntos\",\"Conjunto Evilyn\",\"assets/imagens/produtos/conjunto-evilyn.jpg\"]",
-      "slug": "conjunto-evilyn",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Conjunto Nataly",
       "codigoFornecedor": "01267",
       "categoria": "Conjuntos",
@@ -5177,28 +4852,6 @@
       "imagem": "assets/imagens/produtos/conjunto-mariah.jpg",
       "identityKey": "codigo:01392",
       "slug": "conjunto-mariah",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "Conjunto Isabela",
-      "codigoFornecedor": "01401",
-      "categoria": "Conjuntos",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "PP",
-        "P",
-        "M",
-        "G"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/conjunto-isabela.jpg",
-      "identityKey": "codigo:01401",
-      "slug": "conjunto-isabela",
       "blackFriday": false
     },
     {
@@ -5501,26 +5154,6 @@
       "imagem": "assets/imagens/produtos/trijunto-julia.jpg",
       "identityKey": "produto:[\"Outros\",\"Trijunto Julia\",\"assets/imagens/produtos/trijunto-julia.jpg\"]",
       "slug": "trijunto-julia",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
-      "nome": "T-Shirt Sara",
-      "codigoFornecedor": "00612",
-      "categoria": "Outros",
-      "preco": null,
-      "precoRegular": null,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "PP",
-        "P"
-      ],
-      "cores": null,
-      "novidade": false,
-      "imagem": "assets/imagens/produtos/t-shirt-sara.jpg",
-      "identityKey": "codigo:00612",
-      "slug": "t-shirt-sara",
       "blackFriday": false
     },
     {
@@ -8596,26 +8229,6 @@
     {
       "disponivel": true,
       "entregaRapida": false,
-      "nome": "Camisa Aline",
-      "codigoFornecedor": null,
-      "categoria": "Camisas",
-      "preco": null,
-      "precoRegular": 227.81,
-      "precoBlackFriday": null,
-      "tamanhos": [
-        "GG"
-      ],
-      "cores": null,
-      "novidade": false,
-      "ordemCatalogo": 92,
-      "imagem": "assets/imagens/produtos/camisa-aline.jpg",
-      "identityKey": "produto:[\"Camisas\",\"Camisa Aline\",\"assets/imagens/produtos/camisa-aline.jpg\"]",
-      "slug": "camisa-aline",
-      "blackFriday": false
-    },
-    {
-      "disponivel": true,
-      "entregaRapida": false,
       "nome": "Vestido Marieta",
       "codigoFornecedor": null,
       "categoria": "Vestidos",
@@ -11519,6 +11132,10 @@
   ],
   "archivedProducts": [
     {
+      "id": "produto:[\"Vestidos\",\"Vestido Jennifer\",\"assets/imagens/produtos/vestido-jennifer.jpg\"]",
+      "slug": "vestido-jennifer"
+    },
+    {
       "id": "codigo:01391",
       "slug": "vestido-gildete"
     },
@@ -11527,8 +11144,20 @@
       "slug": "vestido-aquila"
     },
     {
+      "id": "produto:[\"Vestidos\",\"Vestido Úrsula\",\"assets/imagens/produtos/vestido-ursula.jpg\"]",
+      "slug": "vestido-ursula"
+    },
+    {
+      "id": "produto:[\"Vestidos\",\"Vestido Zuleica\",\"assets/imagens/produtos/vestido-zuleica.jpg\"]",
+      "slug": "vestido-zuleica"
+    },
+    {
       "id": "codigo:01183",
       "slug": "vestido-compose-rafaela"
+    },
+    {
+      "id": "produto:[\"Vestidos\",\"Vestido Leonora\",\"assets/imagens/produtos/vestido-leonora.jpg\"]",
+      "slug": "vestido-leonora"
     },
     {
       "id": "codigo:01224",
@@ -11543,12 +11172,28 @@
       "slug": "vestido-liliane"
     },
     {
+      "id": "produto:[\"Vestidos\",\"Vestido Gisele\",\"assets/imagens/produtos/vestido-gisele.jpg\"]",
+      "slug": "vestido-gisele"
+    },
+    {
+      "id": "codigo:01257",
+      "slug": "vestido-isaura"
+    },
+    {
+      "id": "codigo:01365",
+      "slug": "vestido-mayumi"
+    },
+    {
       "id": "codigo:01345",
       "slug": "vestido-joyce"
     },
     {
       "id": "codigo:01271",
       "slug": "vestido-thereza"
+    },
+    {
+      "id": "codigo:00187",
+      "slug": "vestido-silmara"
     },
     {
       "id": "codigo:01192",
@@ -11559,16 +11204,52 @@
       "slug": "blusa-paola"
     },
     {
+      "id": "codigo:00729",
+      "slug": "blusa-thalita"
+    },
+    {
+      "id": "codigo:00994",
+      "slug": "blusa-rafaela"
+    },
+    {
+      "id": "codigo:00866",
+      "slug": "blusa-camily"
+    },
+    {
       "id": "codigo:01157",
       "slug": "blusa-sol"
+    },
+    {
+      "id": "codigo:00046",
+      "slug": "blusa-otilia"
     },
     {
       "id": "codigo:00959",
       "slug": "blusa-ludmila"
     },
     {
+      "id": "codigo:00388",
+      "slug": "blusa-nayane"
+    },
+    {
       "id": "codigo:00028",
       "slug": "blusa-lucy"
+    },
+    {
+      "id": "produto:[\"Saias\",\"Saia Eliete\",\"assets/imagens/produtos/saia-eliete.png\"]",
+      "slug": "saia-eliete"
+    },
+    {
+      "id": "codigo:01339",
+      "slug": "saia-celeste"
+    },
+    {
+      "id": "produto:[\"Conjuntos\",\"Conjunto Evilyn\",\"assets/imagens/produtos/conjunto-evilyn.jpg\"]",
+      "slug": "conjunto-evilyn"
+    },
+    {
+      "id": "codigo:01401",
+      "slug": "conjunto-isabela"
     },
     {
       "id": "codigo:01146",
@@ -11581,6 +11262,14 @@
     {
       "id": "codigo:01209",
       "slug": "tubinho-laura"
+    },
+    {
+      "id": "codigo:00612",
+      "slug": "t-shirt-sara"
+    },
+    {
+      "id": "produto:[\"Camisas\",\"Camisa Aline\",\"assets/imagens/produtos/camisa-aline.jpg\"]",
+      "slug": "camisa-aline"
     }
   ],
   "consolidatedProducts": [
