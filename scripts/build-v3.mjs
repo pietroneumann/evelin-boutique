@@ -42,7 +42,7 @@ function allowedFiles(site,assets){
     const products=[...site.products,...site.archivedProducts,...site.consolidatedProducts]
     assert(products.every(p=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(p.slug)))
     return new Set([
-        'index.html','404.html','catalogo/index.html','novidades/index.html','entrega-rapida/index.html',
+        'index.html','404.html','catalogo/index.html','novidades/index.html','entrega-rapida/index.html','privacidade/index.html',
         'catalogo-publico.json','imagens-v3.json','robots.txt','sitemap.xml','script.js','style.css','_headers',
         ...categories.map(c=>'categoria/'+slug(c)+'/index.html'),
         ...products.map(p=>'produto/'+p.slug+'/index.html'),

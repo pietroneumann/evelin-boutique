@@ -1,0 +1,28 @@
+---
+import Store from '../layouts/Store.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+---
+<Store title="Privacidade | Evelin Boutique Delivery" description="O que o site da Evelin Boutique Delivery guarda no seu aparelho e o que é enviado quando você fala com a loja pelo WhatsApp.">
+    <section class="v3-page v3-texto">
+        <Breadcrumbs items={[{name:'Início',href:'/'},{name:'Privacidade',href:'/privacidade/'}]}/>
+        <h1>Privacidade</h1>
+        <p>Atualizada em 30/12/2026.</p>
+        <h2>O que fica no seu aparelho</h2>
+        <p>Seus favoritos, sua sacola e as peças vistas por último ficam guardados no próprio navegador, para você encontrar tudo quando voltar. A loja não recebe essa lista. Para apagar, limpe os dados deste site nas configurações do navegador.</p>
+        <h2>O que o site não faz</h2>
+        <p>O site não tem cadastro, senha nem pagamento. O código da loja não usa cookies, anúncios nem ferramentas de análise de visitas.</p>
+        <h2>Quando você fala com a loja</h2>
+        <p>Ao tocar em um botão do WhatsApp, o aplicativo abre com uma mensagem pronta sobre as peças que você escolheu. Nada é enviado antes de você confirmar. Ao enviar, a loja recebe a mensagem, o seu número e o que mais você escrever, e usa esses dados para responder, combinar o pedido e fazer a entrega.</p>
+        <p>WhatsApp e Instagram são serviços de outras empresas, com regras próprias de privacidade.</p>
+        <h2>Hospedagem</h2>
+        <p>O site é entregue pela Cloudflare, que recebe dados técnicos do acesso, como o endereço IP, para mostrar as páginas e protegê-las.</p>
+        <h2>Seus direitos</h2>
+        <p>Para saber quais dados a loja tem sobre você, corrigir ou pedir a exclusão, fale pelo <a href="https://wa.me/5511927322981?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20meus%20dados." target="_blank" rel="noopener noreferrer">WhatsApp da loja</a>. Não envie senhas nem dados de cartão pela conversa.</p>
+    </section>
+</Store>
+<style>
+    .v3-texto > :not(nav) {max-width:68ch}
+    .v3-texto h2 {margin:1.75rem 0 .5rem;font-size:1.35rem}
+    .v3-texto p {margin:0 0 .75rem;line-height:1.65}
+    .v3-texto p a {text-decoration:underline}
+</style>

@@ -31,7 +31,7 @@ assert.deepEqual(new Set(listed.filter(url=>url.includes('/produto/'))),expected
 const categories=[...new Set(original.products.map(p=>p.categoria))]
 const categoryPath=name=>'/categoria/'+name.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()+'/'
 assert.deepEqual(new Set(listed),new Set([
-    ...expected,...['/','/catalogo/','/novidades/','/entrega-rapida/',...categories.map(categoryPath)].map(url=>host+url),
+    ...expected,...['/','/catalogo/','/novidades/','/entrega-rapida/','/privacidade/',...categories.map(categoryPath)].map(url=>host+url),
 ]))
 const robots=await fs.readFile(path.join(output,'robots.txt'),'utf8')
 assert.equal(robots,'User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml\n')

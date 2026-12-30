@@ -62,6 +62,7 @@ const schema=structured.length ? JSON.stringify(structured).replace(/</g,'\\u003
             <a href="/novidades/">Novidades</a>
             <a href="/entrega-rapida/">Entrega rápida</a>
             {categories.map(name=><a href={categoryPath(name)}>{name}</a>)}
+            <a href="/privacidade/">Privacidade</a>
         </nav>
     </main>
     <Fragment set:html={footer} />
